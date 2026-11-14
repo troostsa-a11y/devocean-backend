@@ -158,9 +158,10 @@
 .meals-page .section p:last-child { margin-bottom: 0; }
 .meals-page .section p strong { color: #1f2937; }
 
-/* Breakfast and dinner columns */
+/* Meal section columns */
 .meals-page .breakfast-layout,
-.meals-page .dinner-layout {
+.meals-page .dinner-layout,
+.meals-page .lunch-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -178,11 +179,13 @@
 .meals-page .breakfast-main,
 .meals-page .breakfast-notes,
 .meals-page .dinner-visual,
-.meals-page .dinner-main {
+.meals-page .dinner-main,
+.meals-page .lunch-main {
   min-width: 0;
 }
 
-.meals-page .dinner-photo {
+.meals-page .dinner-photo,
+.meals-page .lunch-photo {
   display: block;
   width: 100%;
   height: auto;
@@ -225,7 +228,8 @@
 
 @media (min-width: 900px) {
   .meals-page .breakfast-layout,
-  .meals-page .dinner-layout {
+  .meals-page .dinner-layout,
+  .meals-page .lunch-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
   }

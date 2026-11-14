@@ -189,9 +189,22 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
           </section>
 
           {/* Lunch */}
-          <section className="section" aria-labelledby="lunch-title">
-            <h2 className="section-title" id="lunch-title">{g(t, 'lunch.title', 'Barista Coffees, Patisserie & Lunch')}</h2>
-            <p dangerouslySetInnerHTML={{ __html: g(t, 'lunch.p1', 'DEVOCEAN Lodge does not operate a regular lunch service. Ponta do Ouro has numerous cafés, beach bars and restaurants within walking distance of the lodge. We are happy to suggest places based on what is <strong>currently open and what you would like to eat</strong> — just ask us or Marin.') }} />
+          <section className="section lunch-layout" aria-labelledby="lunch-title">
+            <div className="lunch-main">
+              <h2 className="section-title" id="lunch-title">{g(t, 'lunch.title', 'Barista Coffees, Patisserie & Lunch')}</h2>
+              <p dangerouslySetInnerHTML={{ __html: g(t, 'lunch.p1', 'DEVOCEAN Lodge does not operate a regular lunch service. Ponta do Ouro has numerous cafés, beach bars and restaurants within walking distance of the lodge. We are happy to suggest places based on what is <strong>currently open and what you would like to eat</strong> — just ask us or Marin.') }} />
+            </div>
+            <img
+              className="lunch-photo"
+              src="/photos/meals-coffee-and-cake-1200.webp"
+              srcSet="/photos/meals-coffee-and-cake-600.webp 600w, /photos/meals-coffee-and-cake-1200.webp 1200w"
+              sizes="(min-width: 1100px) 510px, (min-width: 900px) 46vw, (max-width: 480px) calc(100vw - 32px), calc(100vw - 48px)"
+              alt={g(t, 'lunch.photoAlt', 'Coffee, cake and ice cream at DEVOCEAN Lodge')}
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
           </section>
 
           {/* Dietary */}
