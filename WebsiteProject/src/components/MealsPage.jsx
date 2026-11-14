@@ -196,12 +196,12 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
             </div>
             <img
               className="lunch-photo"
-              src="/photos/meals-coffee-and-cake-1200.webp"
-              srcSet="/photos/meals-coffee-and-cake-600.webp 600w, /photos/meals-coffee-and-cake-1200.webp 1200w"
+              src="/photos/meals-coffee-and-cake-wide-1200.webp"
+              srcSet="/photos/meals-coffee-and-cake-wide-600.webp 600w, /photos/meals-coffee-and-cake-wide-1200.webp 1200w"
               sizes="(min-width: 1100px) 510px, (min-width: 900px) 46vw, (max-width: 480px) calc(100vw - 32px), calc(100vw - 48px)"
               alt={g(t, 'lunch.photoAlt', 'Coffee, cake and ice cream at DEVOCEAN Lodge')}
               width="1200"
-              height="900"
+              height="690"
               loading="lazy"
               decoding="async"
             />
