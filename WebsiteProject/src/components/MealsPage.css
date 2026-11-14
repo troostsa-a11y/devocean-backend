@@ -191,8 +191,8 @@
   border-radius: 14px;
 }
 
-.meals-page .breakfast-notes > .highlight-box {
-  margin: 0;
+.meals-page .breakfast-main > .highlight-box {
+  margin: 1.5rem 0 0;
 }
 
 .meals-page .breakfast-eggs h3 {
