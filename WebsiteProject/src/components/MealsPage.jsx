@@ -112,12 +112,12 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
                 <p>{g(t, 'breakfast.eggsText', 'Our own indigenous chickens provide fresh eggs daily for your breakfast.')}</p>
                 <img
                   className="breakfast-photo"
-                  src="/photos/breakfast-indigenous-chickens-1200.webp"
-                  srcSet="/photos/breakfast-indigenous-chickens-600.webp 600w, /photos/breakfast-indigenous-chickens-1200.webp 1200w"
+                  src="/photos/breakfast-indigenous-chickens-wide-1200.webp"
+                  srcSet="/photos/breakfast-indigenous-chickens-wide-600.webp 600w, /photos/breakfast-indigenous-chickens-wide-1200.webp 1200w"
                   sizes="(min-width: 1100px) 460px, (min-width: 900px) 45vw, 100vw"
                   alt={g(t, 'breakfast.eggsAlt', 'Our indigenous chickens with their fresh eggs at DEVOCEAN Lodge')}
                   width="1200"
-                  height="904"
+                  height="620"
                   loading="lazy"
                   decoding="async"
                 />
