@@ -1,13 +1,12 @@
 ---
 name: KAYAK Travel Award
-description: Owner-confirmed KAYAK award and the official badge supplied for the lodge.
+description: Owner-confirmed KAYAK award and the decision not to display its badge or backlink.
 ---
 
-DEVOCEAN has received a KAYAK Travel Award. The owner supplied the official badge artwork and property destination:
+DEVOCEAN has received a KAYAK Travel Award. No award year, ranking, or score was specified; do not invent one.
 
-- Badge: https://content.r9cdn.net/seo-res/badges/v5/LIGHT_MEDIUM_TRAVEL_AWARDS.png
-- Destination: https://www.kayak.com/Ponta-d-Ouro-Hotels-Devocean-Resorts.2320616.ksp
+Do not display the KAYAK award badge or its outbound property-listing link unless the owner explicitly requests them again.
 
-**Why:** The owner confirmed the award and supplied the embed for use on the website.
+**Why:** The owner reported no valuable reciprocity and requested disabling both the badge and its link.
 
-**How to apply:** Use the supplied official artwork and destination when displaying this award. No award year, ranking, or score was specified; do not invent one.
+**How to apply:** Keep the existing review badge intact. Do not reintroduce the KAYAK embed during future website changes or redesigns.

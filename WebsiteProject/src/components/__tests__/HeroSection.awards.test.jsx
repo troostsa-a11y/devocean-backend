@@ -12,28 +12,20 @@ function renderHero() {
 }
 
 describe('hero KAYAK Travel Award', () => {
-  it('uses the official badge and opens the supplied property listing safely', () => {
-    const link = renderHero().querySelector('[data-testid="link-kayak-travel-awards"]');
-    expect(link.getAttribute('href')).toBe('https://www.kayak.com/Ponta-d-Ouro-Hotels-Devocean-Resorts.2320616.ksp');
-    expect(link.getAttribute('target')).toBe('_blank');
-    expect(link.relList.contains('noopener')).toBe(true);
-    expect(link.relList.contains('noreferrer')).toBe(true);
-
-    const image = link.querySelector('img');
-    expect(image.getAttribute('src')).toBe('https://content.r9cdn.net/seo-res/badges/v5/LIGHT_MEDIUM_TRAVEL_AWARDS.png');
-    expect(image.getAttribute('alt')).toBe('KAYAK Travel Awards');
-    expect(image.getAttribute('width')).toBe('90');
-    expect(image.getAttribute('height')).toBe('90');
-    expect(image.getAttribute('loading')).toBe('lazy');
+  it('does not render the disabled badge or an outbound KAYAK link', () => {
+    const container = renderHero();
+    expect(container.querySelector('a[href*="kayak.com"]')).toBeNull();
+    expect(container.querySelector('img[src*="content.r9cdn.net/seo-res/badges/"]')).toBeNull();
+    expect(container.querySelector('img[alt*="KAYAK"]')).toBeNull();
   });
 
-  it('keeps the award next to reserved review space and allows wrapping', () => {
-    const link = renderHero().querySelector('[data-testid="link-kayak-travel-awards"]');
-    const row = link.parentElement;
-    expect(row.classList.contains('flex')).toBe(true);
-    expect(row.classList.contains('flex-wrap')).toBe(true);
-    expect(row.classList.contains('items-center')).toBe(true);
-    expect(link.previousElementSibling.classList.contains('w-[250px]')).toBe(true);
-    expect(link.previousElementSibling.classList.contains('min-h-[90px]')).toBe(true);
+  it('preserves the existing review text and widget space', () => {
+    const container = renderHero();
+    const { hero } = getCriticalUI('en-GB');
+    expect(container.textContent).toContain(hero.badge);
+    expect(container.textContent).toContain(hero.clickReviews);
+    const reviewWidget = container.querySelector('#home > div:last-child > div:last-child');
+    expect(reviewWidget.classList.contains('mt-3')).toBe(true);
+    expect(reviewWidget.classList.contains('sm:min-h-[90px]')).toBe(true);
   });
 });
