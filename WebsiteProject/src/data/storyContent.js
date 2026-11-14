@@ -49,7 +49,11 @@ export const STORY_COPY = {
 // arrives. Null deliberately renders a labelled space, not a broken image or a
 // substitute photograph presented as the real garden, dive centre or team.
 export const STORY_PHOTOS = {
-  garden: null,
+  garden: {
+    src: '/photos/story-garden.webp',
+    width: 1600,
+    height: 900,
+  },
   origins: {
     src: '/photos/story-early-days.webp',
     width: 1000,
