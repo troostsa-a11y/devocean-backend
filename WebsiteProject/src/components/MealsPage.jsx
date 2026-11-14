@@ -147,7 +147,7 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
               </div>
               <div className="dinner-main">
                 <p dangerouslySetInnerHTML={{ __html: g(t, 'dinner.p1', 'Our in-house restaurant prepares dinner <strong>exclusively for guests staying at the lodge</strong>. Meals are prepared to order using ingredients purchased fresh each day, so the available choices may vary.') }} />
-                <p dangerouslySetInnerHTML={{ __html: g(t, 'dinner.p2', 'Please order in advance — preferably earlier in the day. <strong>The latest time for placing a dinner order is 20:00</strong>, and the kitchen closes at 21:00.') }} />
+                <p dangerouslySetInnerHTML={{ __html: g(t, 'dinner.p2', 'Please order in advance — preferably earlier in the day. <strong>The latest time for placing a dinner order is 19:00</strong>, and the kitchen closes at 21:00.') }} />
                 <p>{g(t, 'dinner.p3', 'Because we cook specifically for the guests who order, we can concentrate on freshness and quality while avoiding unnecessary food waste.')}</p>
               </div>
             </div>
@@ -156,10 +156,9 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
                 <h3>{g(t, 'dinner.orderTitle', 'How to order')}</h3>
                 <ul>
                   <li>{g(t, 'dinner.order1', 'Let us know your dinner choice during the day')}</li>
-                  <li>{g(t, 'dinner.order2', 'Latest order time: 20:00')}</li>
-                  <li>{g(t, 'dinner.order3', 'Kitchen closes: 21:00')}</li>
+                  <li>{g(t, 'dinner.order2', 'Latest order time: 19:00')} · {g(t, 'dinner.order3', 'Kitchen closes: 21:00')}</li>
                   <li>{g(t, 'dinner.order4', 'Choices may vary with daily market availability')}</li>
-                  <li>{g(t, 'dinner.order5', 'Prepared fresh to order — no set menu')}</li>
+                  <li>{g(t, 'dinner.order5', 'Prepared fresh to order')}</li>
                 </ul>
               </div>
               <div className="card">
@@ -211,7 +210,7 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
               {[
                 ['faq.q1', 'Is breakfast included?',                       'faq.a1', 'Yes. Breakfast is included in the accommodation rate for all stays.'],
                 ['faq.q2', 'What time is breakfast served?',               'faq.a2', 'Breakfast is normally served from 07:30 until 11:00. Earlier or later service can often be arranged when requested beforehand — for example, for an early dive or dolphin swim departure.'],
-                ['faq.q3', 'Can I have dinner at the lodge?',              'faq.a3', 'Yes. Resident guests can order dinner from our in-house restaurant. Please order in advance and no later than 20:00. The kitchen closes at 21:00.'],
+                ['faq.q3', 'Can I have dinner at the lodge?',              'faq.a3', 'Yes. Resident guests can order dinner from our in-house restaurant. Please order in advance and no later than 19:00. The kitchen closes at 21:00.'],
                 ['faq.q4', 'Is the kitchen open to outside visitors?',     'faq.a4', 'No. Our meal service is reserved for guests staying at DEVOCEAN Lodge.'],
                 ['faq.q5', 'Do you serve lunch?',                          'faq.a5', 'We do not offer regular lunch service. We are happy to suggest nearby cafés and restaurants based on what is currently open and what you would like to eat.'],
                 ['faq.q6', 'Can you accommodate dietary requirements?',    'faq.a6', 'Often, yes. Please advise us beforehand so that we can confirm what can be prepared with the ingredients available locally. Our kitchen is small and local supplies vary, but we will always be honest about what we can accommodate.'],
