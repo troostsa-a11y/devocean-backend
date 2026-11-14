@@ -11,7 +11,7 @@ export const STORY_COPY = {
     pending: 'Photograph to follow',
     garden: 'Looking into the garden',
     origins: 'The early dive-centre days',
-    team: 'The DEVOCEAN Lodge team',
+    team: 'Part of the DEVOCEAN Lodge team',
   },
   origins: {
     title: 'How it began',
@@ -59,5 +59,9 @@ export const STORY_PHOTOS = {
     width: 1000,
     height: 563,
   },
-  team: null,
+  team: {
+    src: '/photos/story-lodge-team.webp',
+    width: 1195,
+    height: 896,
+  },
 };
