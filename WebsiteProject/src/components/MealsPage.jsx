@@ -175,7 +175,7 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
             <div className="grid-2">
               <div className="card">
                 <h3>{g(t, 'drinks.hotTitle', 'Hot drinks')}</h3>
-                <p>{g(t, 'drinks.hotText', 'Coffee, tea and hot chocolate are available at the lodge throughout the day.')}</p>
+                <p>{g(t, 'drinks.hotText', 'Instant Coffees, teas and hot chocolate are available for free at the lodge throughout the day.')}</p>
               </div>
               <div className="card">
                 <h3>{g(t, 'drinks.sharedTitle', 'Shared facilities')}</h3>
