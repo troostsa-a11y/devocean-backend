@@ -167,6 +167,14 @@
   gap: 1.5rem;
 }
 
+.meals-page .breakfast-layout {
+  grid-template-areas: "main" "eggs" "early";
+}
+
+.meals-page .breakfast-main {
+  grid-area: main;
+}
+
 .meals-page .breakfast-main,
 .meals-page .breakfast-notes,
 .meals-page .dinner-visual,
@@ -191,6 +199,7 @@
 
 .meals-page .breakfast-notes {
   display: grid;
+  grid-area: eggs;
   gap: 1.5rem;
 }
 
@@ -201,8 +210,9 @@
   border-radius: 14px;
 }
 
-.meals-page .breakfast-main > .highlight-box {
-  margin: 1.5rem 0 0;
+.meals-page .breakfast-layout > .highlight-box {
+  grid-area: early;
+  margin: 0;
 }
 
 .meals-page .breakfast-eggs h3 {
@@ -218,6 +228,12 @@
   .meals-page .dinner-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
+  }
+
+  .meals-page .breakfast-layout {
+    grid-template-areas: "main eggs" "early eggs";
+    grid-template-rows: min-content 1fr;
+    row-gap: 1.5rem;
   }
 
   .meals-page .dinner-main {
