@@ -188,17 +188,17 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
             </div>
           </section>
 
+          {/* Lunch */}
+          <section className="section" aria-labelledby="lunch-title">
+            <h2 className="section-title" id="lunch-title">{g(t, 'lunch.title', 'Barista Coffees, Patisserie & Lunch')}</h2>
+            <p dangerouslySetInnerHTML={{ __html: g(t, 'lunch.p1', 'DEVOCEAN Lodge does not operate a regular lunch service. Ponta do Ouro has numerous cafés, beach bars and restaurants within walking distance of the lodge. We are happy to suggest places based on what is <strong>currently open and what you would like to eat</strong> — just ask us or Marin.') }} />
+          </section>
+
           {/* Dietary */}
           <section className="section" aria-labelledby="dietary-title">
             <h2 className="section-title" id="dietary-title">{g(t, 'dietary.title', 'Dietary Requirements')}</h2>
             <p dangerouslySetInnerHTML={{ __html: g(t, 'dietary.p1', 'Please tell us about any <strong>vegetarian, vegan or other dietary requirements</strong> before arrival, or as early as possible during your stay. Our kitchen is small and local supplies vary, but we will always explain honestly what we can accommodate.') }} />
             <p>{g(t, 'dietary.p2', 'The earlier we know, the better we can plan around what is available locally on the day.')}</p>
-          </section>
-
-          {/* Lunch */}
-          <section className="section" aria-labelledby="lunch-title">
-            <h2 className="section-title" id="lunch-title">{g(t, 'lunch.title', 'Barista Coffees, Patisserie & Lunch')}</h2>
-            <p dangerouslySetInnerHTML={{ __html: g(t, 'lunch.p1', 'DEVOCEAN Lodge does not operate a regular lunch service. Ponta do Ouro has numerous cafés, beach bars and restaurants within walking distance of the lodge. We are happy to suggest places based on what is <strong>currently open and what you would like to eat</strong> — just ask us or Marin.') }} />
           </section>
 
           <hr className="divider" />
