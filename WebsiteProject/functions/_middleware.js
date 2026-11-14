@@ -444,7 +444,7 @@ const ROUTE_META = {
   <h1>Breakfast included.<br/><span style="color:#9e4b13">Dinner prepared for you on demand.</span></h1>
   <p>Every stay at DEVOCEAN Lodge includes breakfast, served in our tropical garden. In the evening, resident guests can pre-order a freshly prepared dinner from our in-house restaurant.</p>
   <h2>Breakfast in the Garden</h2>
-  <p>Breakfast is included in your accommodation rate and is normally served between 08:30 and 11:00 in the tropical garden. Guests can choose from our breakfast menu, with both cooked and lighter options. Fresh Portuguese bread is served daily, accompanied by coffee, tea or hot chocolate. If you have an early dive or dolphin swim, an earlier or later breakfast can usually be arranged.</p>
+  <p>Breakfast is included in your accommodation rate and is normally served between 08:30 and 11:00 in the tropical garden. Guests can choose from our breakfast menu, with both cooked and lighter options. Fresh Mozambican Baquette (Pãozinho) is served daily, accompanied by coffee, tea or hot chocolate. If you have an early dive or dolphin swim, an earlier or later breakfast can usually be arranged.</p>
   <h2>Dinner at DEVOCEAN</h2>
   <p>Our in-house restaurant prepares dinner exclusively for guests staying at the lodge. Please order in advance — latest order time is 20:00, and the kitchen closes at 21:00. Meals are prepared fresh to order using ingredients purchased daily.</p>
   <h2>Dietary Requirements</h2>

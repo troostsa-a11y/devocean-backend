@@ -99,7 +99,7 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
               <span className="badge">{g(t, 'breakfast.badge', 'Included')}</span>
             </h2>
             <p dangerouslySetInnerHTML={{ __html: g(t, 'breakfast.p1', 'Breakfast is <strong>included in your accommodation rate</strong> and is normally served between 07:30 and 11:00 in the tropical garden.') }} />
-            <p>{g(t, 'breakfast.p2', 'Guests can choose from our breakfast menu, with both cooked and lighter options. Fresh Portuguese bread is served daily, accompanied by coffee, tea or hot chocolate.')}</p>
+            <p>{g(t, 'breakfast.p2', 'Guests can choose from our breakfast menu, with both cooked and lighter options. Fresh Mozambican Baquette (Pãozinho) is served daily, accompanied by coffee, tea or hot chocolate.')}</p>
             <div className="highlight-box">
               <h3>{g(t, 'breakfast.boxTitle', 'Early dive or dolphin swim?')}</h3>
               <p dangerouslySetInnerHTML={{ __html: g(t, 'breakfast.boxText', 'If you have an early departure, dive trip, dolphin swim or other morning activity, please speak with us beforehand. An <strong>earlier or later breakfast can usually be arranged</strong>.') }} />
