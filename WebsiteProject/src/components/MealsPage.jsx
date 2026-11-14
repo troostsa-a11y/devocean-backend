@@ -32,12 +32,12 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
     canonical: 'https://devoceanlodge.com/devocean-lodge-meals',
     ogTitle: localTitle,
     ogDescription: localDescription,
-    ogImage: 'https://devoceanlodge.com/photos/gallery/04-desktop.webp',
+    ogImage: 'https://devoceanlodge.com/photos/meals-dinner-table-1200.webp',
     ogUrl: 'https://devoceanlodge.com/devocean-lodge-meals',
     ogType: 'website',
     twitterTitle: localTitle,
     twitterDescription: localDescription,
-    twitterImage: 'https://devoceanlodge.com/photos/gallery/04-desktop.webp',
+    twitterImage: 'https://devoceanlodge.com/photos/meals-dinner-table-1200.webp',
   });
 
 
@@ -71,12 +71,12 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
 
           <div className="hero-img">
             <img
-              src="/photos/gallery/04-hero-1200.webp"
-              srcSet="/photos/gallery/04-hero-800.webp 800w, /photos/gallery/04-hero-1200.webp 1200w"
+              src="/photos/meals-dinner-table-1200.webp"
+              srcSet="/photos/meals-dinner-table-800.webp 800w, /photos/meals-dinner-table-1200.webp 1200w"
               sizes="(max-width: 900px) 100vw, 900px"
-              alt="Breakfast served in the garden at DEVOCEAN Lodge, Ponta do Ouro"
+              alt="Dinner with bread and salad served at DEVOCEAN Lodge, Ponta do Ouro"
               width="1200"
-              height="800"
+              height="900"
               loading="eager"
             />
           </div>
