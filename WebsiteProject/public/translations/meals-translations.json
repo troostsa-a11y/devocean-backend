@@ -25,6 +25,7 @@
     },
     "dinner": {
       "title": "Dinner at DEVOCEAN",
+      "photoAlt": "The restaurant dining area at DEVOCEAN Lodge",
       "badge": "Pre-order",
       "p1": "Our in-house restaurant prepares dinner <strong>exclusively for guests staying at the lodge</strong>. Meals are prepared to order using ingredients purchased fresh each day, so the available choices may vary.",
       "p2": "Please order in advance — preferably earlier in the day. <strong>The latest time for placing a dinner order is 20:00</strong>, and the kitchen closes at 21:00.",
@@ -113,6 +114,7 @@
     },
     "dinner": {
       "title": "Dinner at DEVOCEAN",
+      "photoAlt": "The restaurant dining area at DEVOCEAN Lodge",
       "badge": "Pre-order",
       "p1": "Our in-house restaurant prepares dinner <strong>exclusively for guests staying at the lodge</strong>. Meals are made to order using ingredients bought fresh each day, so the available choices may vary.",
       "p2": "Please order in advance — preferably earlier in the day. <strong>The latest time for placing a dinner order is 20:00</strong>, and the kitchen closes at 21:00.",
@@ -201,6 +203,7 @@
     },
     "dinner": {
       "title": "Jantar no DEVOCEAN",
+      "photoAlt": "A sala de refeições do restaurante do DEVOCEAN Lodge",
       "badge": "Encomenda prévia",
       "p1": "O nosso restaurante próprio prepara o jantar <strong>exclusivamente para os hóspedes alojados no lodge</strong>. As refeições são preparadas por encomenda com ingredientes comprados frescos todos os dias, pelo que as opções disponíveis podem variar.",
       "p2": "Por favor, encomende com antecedência — de preferência mais cedo durante o dia. <strong>A hora limite para encomendar o jantar é as 20:00</strong>, e a cozinha encerra às 21:00.",
@@ -289,6 +292,7 @@
     },
     "dinner": {
       "title": "Jantar no DEVOCEAN",
+      "photoAlt": "A área de refeições do restaurante do DEVOCEAN Lodge",
       "badge": "Encomenda prévia",
       "p1": "Nosso restaurante próprio prepara o jantar <strong>exclusivamente para os hóspedes hospedados no lodge</strong>. As refeições são preparadas sob encomenda com ingredientes comprados frescos todos os dias, por isso as opções disponíveis podem variar.",
       "p2": "Por favor, faça o pedido com antecedência — de preferência mais cedo durante o dia. <strong>O horário limite para pedir o jantar é 20:00</strong>, e a cozinha fecha às 21:00.",
@@ -377,6 +381,7 @@
     },
     "dinner": {
       "title": "Diner bij DEVOCEAN",
+      "photoAlt": "Het restaurant van DEVOCEAN Lodge",
       "badge": "Voorbestelling",
       "p1": "Ons eigen restaurant bereidt het diner <strong>uitsluitend voor gasten die in de lodge verblijven</strong>. Maaltijden worden op bestelling bereid met ingrediënten die elke dag vers worden ingekocht, dus de beschikbare keuzes kunnen variëren.",
       "p2": "Bestel alstublieft van tevoren — bij voorkeur eerder op de dag. <strong>De uiterste tijd om een diner te bestellen is 20:00</strong>, en de keuken sluit om 21:00.",
@@ -465,6 +470,7 @@
     },
     "dinner": {
       "title": "Dîner au DEVOCEAN",
+      "photoAlt": "La salle du restaurant du DEVOCEAN Lodge",
       "badge": "Précommande",
       "p1": "Notre restaurant maison prépare le dîner <strong>exclusivement pour les clients séjournant au lodge</strong>. Les plats sont préparés à la commande avec des ingrédients achetés frais chaque jour, de sorte que les choix disponibles peuvent varier.",
       "p2": "Veuillez commander à l'avance — de préférence plus tôt dans la journée. <strong>L'heure limite pour passer une commande de dîner est 20:00</strong>, et la cuisine ferme à 21:00.",
@@ -553,6 +559,7 @@
     },
     "dinner": {
       "title": "Cena al DEVOCEAN",
+      "photoAlt": "La sala del ristorante del DEVOCEAN Lodge",
       "badge": "Prenotazione",
       "p1": "Il nostro ristorante interno prepara la cena <strong>esclusivamente per gli ospiti che soggiornano al lodge</strong>. I piatti vengono preparati su ordinazione con ingredienti acquistati freschi ogni giorno, quindi le scelte disponibili possono variare.",
       "p2": "Ti preghiamo di ordinare in anticipo — preferibilmente nella prima parte della giornata. <strong>L'orario limite per effettuare l'ordine della cena è le 20:00</strong>, e la cucina chiude alle 21:00.",
@@ -641,6 +648,7 @@
     },
     "dinner": {
       "title": "Abendessen im DEVOCEAN",
+      "photoAlt": "Der Speisebereich des Restaurants in der DEVOCEAN Lodge",
       "badge": "Vorbestellung",
       "p1": "Unser hauseigenes Restaurant bereitet das Abendessen <strong>ausschließlich für Gäste zu, die in der Lodge übernachten</strong>. Die Gerichte werden auf Bestellung mit täglich frisch eingekauften Zutaten zubereitet, sodass die verfügbare Auswahl variieren kann.",
       "p2": "Bitte bestellen Sie im Voraus — am besten früher am Tag. <strong>Die späteste Zeit für eine Abendessensbestellung ist 20:00 Uhr</strong>, und die Küche schließt um 21:00 Uhr.",
@@ -729,6 +737,7 @@
     },
     "dinner": {
       "title": "Cena en DEVOCEAN",
+      "photoAlt": "El comedor del restaurante de DEVOCEAN Lodge",
       "badge": "Por encargo",
       "p1": "Nuestro restaurante interno prepara la cena <strong>exclusivamente para los huéspedes que se alojan en el lodge</strong>. Los platos se preparan al momento con ingredientes comprados frescos cada día, por lo que las opciones disponibles pueden variar.",
       "p2": "Le rogamos que haga su pedido con antelación, preferiblemente a primera hora del día. <strong>La hora límite para pedir la cena es las 20:00</strong>, y la cocina cierra a las 21:00.",
@@ -817,6 +826,7 @@
     },
     "dinner": {
       "title": "Middag på DEVOCEAN",
+      "photoAlt": "Restaurangens matsal på DEVOCEAN Lodge",
       "badge": "Förbeställning",
       "p1": "Vår egen restaurang lagar middag <strong>uteslutande för gäster som bor på lodgen</strong>. Måltiderna tillagas på beställning med ingredienser som köps färska varje dag, så de tillgängliga valen kan variera.",
       "p2": "Vänligen beställ i förväg — helst tidigare under dagen. <strong>Senaste tid för att lägga en middagsbeställning är 20:00</strong>, och köket stänger kl. 21:00.",
@@ -905,6 +915,7 @@
     },
     "dinner": {
       "title": "Kolacja w DEVOCEAN",
+      "photoAlt": "Sala restauracyjna w DEVOCEAN Lodge",
       "badge": "Na zamówienie",
       "p1": "Nasza własna restauracja przygotowuje kolacje <strong>wyłącznie dla gości przebywających w obiekcie</strong>. Posiłki przygotowywane są na zamówienie ze świeżych składników kupowanych każdego dnia, dlatego dostępne opcje mogą się różnić.",
       "p2": "Prosimy o zamawianie z wyprzedzeniem — najlepiej wcześniej w ciągu dnia. <strong>Najpóźniejszy czas na złożenie zamówienia na kolację to 20:00</strong>, a kuchnia zamyka się o 21:00.",
@@ -993,6 +1004,7 @@
     },
     "dinner": {
       "title": "Aandete by DEVOCEAN",
+      "photoAlt": "Die restaurant se eetarea by DEVOCEAN Lodge",
       "badge": "Voorbestelling",
       "p1": "Ons eie restaurant berei aandete <strong>uitsluitlik voor vir gaste wat by die lodge tuisgaan</strong>. Etes word op bestelling voorberei met bestanddele wat elke dag vars aangekoop word, dus die beskikbare keuses kan wissel.",
       "p2": "Bestel asseblief vooraf — verkieslik vroeër in die dag. <strong>Die laatste tyd om 'n aandete-bestelling te plaas is 20:00</strong>, en die kombuis sluit om 21:00.",
@@ -1081,6 +1093,7 @@
     },
     "dinner": {
       "title": "Isidlo Sakusihlwa e-DEVOCEAN",
+      "photoAlt": "Indawo yokudlela yase-DEVOCEAN Lodge",
       "badge": "Yala ngaphambili",
       "p1": "Irestorenti lethu langaphakathi lilungiselela isidlo sakusihlwa <strong>ngokukhethekile izivakashi ezihlala e-lodge</strong>. Ukudla kulungiswa ngokuyalwa kusetshenziswa izithako ezithengwa zisha nsuku zonke, ngakho izinketho ezitholakalayo zingahluka.",
       "p2": "Sicela uyale ngaphambili — ngokungcono ekuseni ngosuku. <strong>Isikhathi sokugcina sokwenza i-oda lesidlo sakusihlwa u-20:00</strong>, futhi ikhishi livalwa ngo-21:00.",
@@ -1169,6 +1182,7 @@
     },
     "dinner": {
       "title": "Chakula cha Jioni katika DEVOCEAN",
+      "photoAlt": "Sehemu ya kulia chakula katika mkahawa wa DEVOCEAN Lodge",
       "badge": "Agiza mapema",
       "p1": "Mgahawa wetu wa ndani huandaa chakula cha jioni <strong>kwa ajili ya wageni wanaolala katika lodge pekee</strong>. Milo huandaliwa kwa kuagiza kwa kutumia viungo vinavyonunuliwa vibichi kila siku, hivyo chaguzi zinazopatikana zinaweza kutofautiana.",
       "p2": "Tafadhali agiza mapema — ikiwezekana mapema mchana. <strong>Muda wa mwisho wa kuweka agizo la chakula cha jioni ni saa 20:00</strong>, na jikoni hufungwa saa 21:00.",
@@ -1257,6 +1271,7 @@
     },
     "dinner": {
       "title": "DEVOCEAN での夕食",
+      "photoAlt": "DEVOCEAN Lodgeのレストランのダイニングエリア",
       "badge": "事前予約",
       "p1": "当館のレストランでは、<strong>ロッジにご宿泊のお客様限定で</strong>夕食をご用意します。お料理は毎日仕入れる新鮮な食材を使ってご注文に応じてお作りするため、その日ご用意できるメニューは異なる場合があります。",
       "p2": "事前にご注文ください — できれば日中の早い時間にお願いします。<strong>夕食のご注文の締め切りは 20:00 です</strong>。キッチンは 21:00 に閉まります。",
@@ -1345,6 +1360,7 @@
     },
     "dinner": {
       "title": "DEVOCEAN 的晚餐",
+      "photoAlt": "DEVOCEAN Lodge餐厅的用餐区",
       "badge": "提前预订",
       "p1": "我们的内部餐厅<strong>仅为入住旅舍的客人</strong>准备晚餐。餐点按订单制作，使用每日新鲜采购的食材，因此可供选择的菜品可能会有所不同。",
       "p2": "请提前预订——最好在当天早些时候。<strong>晚餐点单的最晚时间为 20:00</strong>，厨房于 21:00 关闭。",
@@ -1433,6 +1449,7 @@
     },
     "dinner": {
       "title": "Ужин в DEVOCEAN",
+      "photoAlt": "Обеденная зона ресторана DEVOCEAN Lodge",
       "badge": "Предзаказ",
       "p1": "Наш ресторан готовит ужин <strong>исключительно для гостей, проживающих в лодже</strong>. Блюда готовятся под заказ из продуктов, закупаемых свежими каждый день, поэтому доступный выбор может меняться.",
       "p2": "Пожалуйста, заказывайте заранее — предпочтительно в первой половине дня. <strong>Крайнее время для заказа ужина — 20:00</strong>, а кухня закрывается в 21:00.",
@@ -1521,6 +1538,7 @@
     },
     "dinner": {
       "title": "Večeře v DEVOCEAN",
+      "photoAlt": "Jídelna restaurace v DEVOCEAN Lodge",
       "badge": "Na objednávku",
       "p1": "Naše restaurace připravuje večeři <strong>výhradně pro hosty ubytované v lodge</strong>. Jídla vaříme na objednávku ze surovin nakupovaných čerstvých každý den, takže dostupná nabídka se může měnit.",
       "p2": "Objednávejte prosím předem — nejlépe dříve během dne. <strong>Nejpozdější čas pro objednání večeře je 20:00</strong> a kuchyně zavírá ve 21:00.",
@@ -1609,6 +1627,7 @@
     },
     "dinner": {
       "title": "Večera u DEVOCEAN-u",
+      "photoAlt": "Blagovaonica restorana u DEVOCEAN Lodgeu",
       "badge": "Prednarudžba",
       "p1": "Naš restoran priprema večeru <strong>isključivo za goste koji borave u lodgeu</strong>. Jela se pripremaju po narudžbi od namirnica kupljenih svježih svaki dan, pa se dostupan izbor može mijenjati.",
       "p2": "Molimo naručite unaprijed — po mogućnosti ranije tijekom dana. <strong>Najkasnije vrijeme za narudžbu večere je 20:00</strong>, a kuhinja se zatvara u 21:00.",
@@ -1697,6 +1716,7 @@
     },
     "dinner": {
       "title": "Cina la DEVOCEAN",
+      "photoAlt": "Sala de mese a restaurantului DEVOCEAN Lodge",
       "badge": "Precomandă",
       "p1": "Restaurantul nostru pregătește cina <strong>exclusiv pentru oaspeții cazați la lodge</strong>. Mesele sunt pregătite la comandă din ingrediente cumpărate proaspete în fiecare zi, așa că opțiunile disponibile pot varia.",
       "p2": "Vă rugăm să comandați din timp — de preferat mai devreme în cursul zilei. <strong>Ora limită pentru comanda cinei este 20:00</strong>, iar bucătăria se închide la 21:00.",
@@ -1785,6 +1805,7 @@
     },
     "dinner": {
       "title": "Večera u DEVOCEAN-u",
+      "photoAlt": "Trpezarija restorana u DEVOCEAN Lodge-u",
       "badge": "Prethodna narudžbina",
       "p1": "Naš restoran priprema večeru <strong>isključivo za goste koji borave u lodge-u</strong>. Jela se pripremaju po narudžbini od namirnica kupljenih svežih svakog dana, pa se dostupan izbor može menjati.",
       "p2": "Molimo naručite unapred — po mogućstvu ranije tokom dana. <strong>Najkasnije vreme za narudžbinu večere je 20:00</strong>, a kuhinja se zatvara u 21:00.",
@@ -1873,6 +1894,7 @@
     },
     "dinner": {
       "title": "DEVOCEAN'da Akşam Yemeği",
+      "photoAlt": "DEVOCEAN Lodge restoranının yemek alanı",
       "badge": "Ön sipariş",
       "p1": "Restoranımız akşam yemeğini <strong>yalnızca lodge'da konaklayan misafirler için</strong> hazırlar. Yemekler her gün taze alınan malzemelerle sipariş üzerine hazırlanır, bu nedenle mevcut seçenekler değişebilir.",
       "p2": "Lütfen önceden sipariş verin — tercihen gün içinde erken saatlerde. <strong>Akşam yemeği siparişi için en geç saat 20:00</strong>, mutfak ise 21:00'de kapanır.",

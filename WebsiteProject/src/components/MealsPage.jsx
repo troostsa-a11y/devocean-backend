@@ -127,13 +127,28 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
 
           {/* Dinner */}
           <section className="section" aria-labelledby="dinner-title">
-            <h2 className="section-title" id="dinner-title">
-              <span>{g(t, 'dinner.title', 'Dinner at DEVOCEAN')}</span>
-              <span className="badge">{g(t, 'dinner.badge', 'Pre-order')}</span>
-            </h2>
-            <p dangerouslySetInnerHTML={{ __html: g(t, 'dinner.p1', 'Our in-house restaurant prepares dinner <strong>exclusively for guests staying at the lodge</strong>. Meals are prepared to order using ingredients purchased fresh each day, so the available choices may vary.') }} />
-            <p dangerouslySetInnerHTML={{ __html: g(t, 'dinner.p2', 'Please order in advance — preferably earlier in the day. <strong>The latest time for placing a dinner order is 20:00</strong>, and the kitchen closes at 21:00.') }} />
-            <p>{g(t, 'dinner.p3', 'Because we cook specifically for the guests who order, we can concentrate on freshness and quality while avoiding unnecessary food waste.')}</p>
+            <div className="dinner-layout">
+              <img
+                className="dinner-photo"
+                src="/photos/meals-restaurant-interior-1200.webp"
+                srcSet="/photos/meals-restaurant-interior-600.webp 600w, /photos/meals-restaurant-interior-1200.webp 1200w"
+                sizes="(min-width: 1100px) 510px, (min-width: 900px) 46vw, calc(100vw - 48px)"
+                alt={g(t, 'dinner.photoAlt', 'The restaurant dining area at DEVOCEAN Lodge')}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="dinner-main">
+                <h2 className="section-title" id="dinner-title">
+                  <span>{g(t, 'dinner.title', 'Dinner at DEVOCEAN')}</span>
+                  <span className="badge">{g(t, 'dinner.badge', 'Pre-order')}</span>
+                </h2>
+                <p dangerouslySetInnerHTML={{ __html: g(t, 'dinner.p1', 'Our in-house restaurant prepares dinner <strong>exclusively for guests staying at the lodge</strong>. Meals are prepared to order using ingredients purchased fresh each day, so the available choices may vary.') }} />
+                <p dangerouslySetInnerHTML={{ __html: g(t, 'dinner.p2', 'Please order in advance — preferably earlier in the day. <strong>The latest time for placing a dinner order is 20:00</strong>, and the kitchen closes at 21:00.') }} />
+                <p>{g(t, 'dinner.p3', 'Because we cook specifically for the guests who order, we can concentrate on freshness and quality while avoiding unnecessary food waste.')}</p>
+              </div>
+            </div>
             <div className="grid-2">
               <div className="card">
                 <h3>{g(t, 'dinner.orderTitle', 'How to order')}</h3>
