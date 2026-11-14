@@ -27,6 +27,7 @@
  */
 import { useEffect } from 'react';
 import { localeFromPath, localizedPath } from '../i18n/localeCatalog.js';
+import { STORY_DESCRIPTIONS, STORY_TITLES } from '../data/storyMeta.js';
 
 const OG_PROPERTIES = ['og:title', 'og:description', 'og:image', 'og:url', 'og:type'];
 const TWITTER_NAMES = ['twitter:title', 'twitter:description', 'twitter:image'];
@@ -391,30 +392,7 @@ const META_DESCRIPTIONS = {
       'zu': 'Isibonakaliso sase-Ponta do Ouro - Indawo yomlando nombono omuhle eNingizimu yeMozambique. Ukubona ulwandle ngokuphelele.'
     }
   },
-  story: {
-    'en-US': "Discover DEVOCEAN Lodge's journey since 2015. Family-run, community-focused eco-lodge in Ponta do Ouro with plans for sustainable growth and local impact.",
-    'en-GB': "Discover DEVOCEAN Lodge's journey since 2015. Family-run, community-focused eco-lodge in Ponta do Ouro with plans for sustainable growth and local impact.",
-    'af-ZA': 'Ontdek DEVOCEAN Lodge se reis sedert 2015. Familiegedrewe, gemeenskapsgefokus eco-lodge in Ponta do Ouro met planne vir volhoubare groei en plaaslike impak.',
-    'de-DE': 'Entdecken Sie die Geschichte von DEVOCEAN Lodge seit 2015. Familiengeführtes, gemeinschaftsorientiertes Öko-Lodge in Ponta do Ouro mit nachhaltigem Wachstum.',
-    'es-ES': 'Descubre el viaje de DEVOCEAN Lodge desde 2015. Eco-lodge familiar y comunitario en Ponta do Ouro con planes de crecimiento sostenible e impacto local.',
-    'fr-FR': "Découvrez le parcours de DEVOCEAN Lodge depuis 2015. Éco-lodge familial axé sur la communauté à Ponta do Ouro avec des projets de croissance durable.",
-    'it-IT': 'Scopri il percorso di DEVOCEAN Lodge dal 2015. Eco-lodge a conduzione familiare e orientato alla comunità a Ponta do Ouro, con crescita sostenibile.',
-    'ja-JP': '2015年以来のDEVOCEAN Lodgeの旅を発見。ポンタ・ド・オウロのファミリー経営・地域密着型エコロッジ。持続可能な成長と地域への貢献を目指す。',
-    'nl-NL': 'Ontdek de reis van DEVOCEAN Lodge sinds 2015. Familiebedrijf, gemeenschapsgericht eco-lodge in Ponta do Ouro met plannen voor duurzame groei.',
-    'pl': 'Odkryj historię DEVOCEAN Lodge od 2015 roku. Rodzinne, nastawione na społeczność eco-lodge w Ponta do Ouro z planami zrównoważonego rozwoju.',
-    'ro': 'Descoperiți călătoria DEVOCEAN Lodge din 2015. Eco-lodge familial axat pe comunitate în Ponta do Ouro, cu planuri de creștere durabilă și impact local.',
-    'sr': 'Otkrijte priču DEVOCEAN Lodge od 2015. Porodični, zajednici posvećen eco-lodge u Ponta do Ouro sa planovima za održivi razvoj i lokalni uticaj.',
-    'hr': 'Otkrijte priču DEVOCEAN Lodge od 2015. Obiteljski, zajednici posvećen eco-lodge u Ponta do Ouro s planovima za održivi razvoj i lokalni utjecaj.',
-    'cs': 'Objevte cestu DEVOCEAN Lodge od roku 2015. Rodinný, komunitně zaměřený eco-lodge v Ponta do Ouro s plány udržitelného rozvoje a místního dopadu.',
-    'tr': "DEVOCEAN Lodge'un 2015'ten bu yana yolculuğunu keşfedin. Ponta do Ouro'da aile işletmesi, toplum odaklı eco-lodge. Sürdürülebilir büyüme planları.",
-    'pt-BR': 'Descubra a jornada do DEVOCEAN Lodge desde 2015. Eco-lodge familiar e comunitário em Ponta do Ouro com planos de crescimento sustentável e impacto local.',
-    'pt-PT': 'Descubra a jornada do DEVOCEAN Lodge desde 2015. Eco-lodge familiar e comunitário em Ponta do Ouro com planos de crescimento sustentável e impacto local.',
-    'ru': 'Узнайте историю DEVOCEAN Lodge с 2015 года. Семейный эко-лодж в Понта-ду-Ору с фокусом на сообщество и планами устойчивого развития.',
-    'sv': 'Upptäck DEVOCEAN Lodges resa sedan 2015. Familjedriven, samhällsfokuserad eco-lodge i Ponta do Ouro med planer för hållbar tillväxt och lokalt inflytande.',
-    'sw': 'Gundua safari ya DEVOCEAN Lodge tangu 2015. Eco-lodge inayomilikiwa na familia, inayolenga jamii huko Ponta do Ouro na mipango ya ukuaji endelevu.',
-    'zh-CN': '探索DEVOCEAN Lodge自2015年以来的旅程。蓬塔杜奥罗家族经营、以社区为重的生态旅馆，致力于可持续发展与地方影响。',
-    'zu': 'Thola uhambo lweDEVOCEAN Lodge kusukela ngo-2015. I-eco-lodge eqhutshwa ngumndeni ePonta do Ouro, ekhuthaza umphakathi nokwanda okuqhubekayo.',
-  },
+  story: STORY_DESCRIPTIONS,
   meals: {
     'en-US': 'Breakfast is included at DEVOCEAN Lodge in Ponta do Ouro. Resident guests can also pre-order freshly prepared dinners from our in-house restaurant.',
     'en-GB': 'Breakfast is included at DEVOCEAN Lodge in Ponta do Ouro. Resident guests can also pre-order freshly prepared dinners from our in-house restaurant.',
@@ -539,30 +517,7 @@ const META_TITLES = {
     'zh-CN': 'DEVOCEAN Lodge | 环保海滨住宿，蓬塔杜奥罗，莫桑比克',
     'zu': 'DEVOCEAN Lodge | Indawo Yokuhlala Enobungani Bemvelo Ogwini, Ponta do Ouro, Mozambique',
   },
-  story: {
-    'en-US': 'Our Story | DEVOCEAN Lodge',
-    'en-GB': 'Our Story | DEVOCEAN Lodge',
-    'af-ZA': 'Ons Verhaal | DEVOCEAN Lodge',
-    'de-DE': 'Unsere Geschichte | DEVOCEAN Lodge',
-    'es-ES': 'Nuestra Historia | DEVOCEAN Lodge',
-    'fr-FR': 'Notre Histoire | DEVOCEAN Lodge',
-    'it-IT': 'La Nostra Storia | DEVOCEAN Lodge',
-    'ja-JP': '私たちのストーリー | DEVOCEAN Lodge',
-    'nl-NL': 'Ons Verhaal | DEVOCEAN Lodge',
-    'pl': 'Nasza Historia | DEVOCEAN Lodge',
-    'ro': 'Povestea Noastră | DEVOCEAN Lodge',
-    'sr': 'Naša Priča | DEVOCEAN Lodge',
-    'hr': 'Naša Priča | DEVOCEAN Lodge',
-    'cs': 'Náš Příběh | DEVOCEAN Lodge',
-    'tr': 'Hikayemiz | DEVOCEAN Lodge',
-    'pt-BR': 'Nossa História | DEVOCEAN Lodge',
-    'pt-PT': 'A Nossa História | DEVOCEAN Lodge',
-    'ru': 'Наша История | DEVOCEAN Lodge',
-    'sv': 'Vår Historia | DEVOCEAN Lodge',
-    'sw': 'Hadithi Yetu | DEVOCEAN Lodge',
-    'zh-CN': '我们的故事 | DEVOCEAN Lodge',
-    'zu': 'Indaba Yethu | DEVOCEAN Lodge',
-  },
+  story: STORY_TITLES,
   meals: {
     'en-US': 'Meals at DEVOCEAN Lodge | Breakfast & Guest Dinners',
     'en-GB': 'Meals at DEVOCEAN Lodge | Breakfast & Guest Dinners',

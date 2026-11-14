@@ -40,7 +40,7 @@ export const ROUTE_DESCRIPTIONS = {
     'Why visit Ponta do Ouro? Marine reserve, wild dolphins, humpback whales, world-class diving, big-game fishing and uncrowded beaches in Southern Africa.',
 
   '/story':
-    "Discover DEVOCEAN Lodge's journey since 2015. Family-run, community-focused eco-lodge in Ponta do Ouro with plans for sustainable growth and local impact.",
+    'From a dive centre in 2011 to a family-run garden lodge in Ponta do Ouro. Sean shares the story of DEVOCEAN, its team and its wider work.',
 
   '/gift-vouchers':
     'Give the gift of a stay at DEVOCEAN Lodge in Ponta do Ouro, Mozambique. Gift vouchers available for any accommodation type, valid for 12 months from purchase.',

@@ -1,0 +1,53 @@
+import { ROUTE_DESCRIPTIONS } from '../utils/routeDescriptions.js';
+
+// Shared by the React page and Cloudflare's HTML response. Keep the story's
+// metadata in the selected language before and after React mounts.
+export const STORY_TITLES = {
+  'en-GB': 'Our Story | DEVOCEAN Lodge',
+  'en-US': 'Our Story | DEVOCEAN Lodge',
+  'pt-PT': 'A Nossa História | DEVOCEAN Lodge',
+  'pt-BR': 'Nossa História | DEVOCEAN Lodge',
+  'nl-NL': 'Ons Verhaal | DEVOCEAN Lodge',
+  'fr-FR': 'Notre Histoire | DEVOCEAN Lodge',
+  'it-IT': 'La Nostra Storia | DEVOCEAN Lodge',
+  'de-DE': 'Unsere Geschichte | DEVOCEAN Lodge',
+  'es-ES': 'Nuestra Historia | DEVOCEAN Lodge',
+  sv: 'Vår Historia | DEVOCEAN Lodge',
+  pl: 'Nasza Historia | DEVOCEAN Lodge',
+  'af-ZA': 'Ons Verhaal | DEVOCEAN Lodge',
+  zu: 'Indaba Yethu | DEVOCEAN Lodge',
+  sw: 'Hadithi Yetu | DEVOCEAN Lodge',
+  'ja-JP': '私たちのストーリー | DEVOCEAN Lodge',
+  'zh-CN': '我们的故事 | DEVOCEAN Lodge',
+  ru: 'Наша История | DEVOCEAN Lodge',
+  cs: 'Náš Příběh | DEVOCEAN Lodge',
+  hr: 'Naša Priča | DEVOCEAN Lodge',
+  ro: 'Povestea Noastră | DEVOCEAN Lodge',
+  sr: 'Naša Priča | DEVOCEAN Lodge',
+  tr: 'Hikayemiz | DEVOCEAN Lodge',
+};
+
+export const STORY_DESCRIPTIONS = {
+  'en-GB': ROUTE_DESCRIPTIONS['/story'],
+  'en-US': ROUTE_DESCRIPTIONS['/story'],
+  'pt-PT': 'De um centro de mergulho em 2011 a um lodge familiar na Ponta do Ouro. Sean conta a história do DEVOCEAN, da equipa e dos seus outros projetos.',
+  'pt-BR': 'De um centro de mergulho em 2011 a uma pousada familiar em Ponta do Ouro. Sean conta a história do DEVOCEAN, da equipe e de seus outros projetos.',
+  'nl-NL': 'Van een duikcentrum in 2011 naar een familielodge in Ponta do Ouro. Sean vertelt over DEVOCEAN, het team en hun andere projecten.',
+  'fr-FR': 'D’un centre de plongée en 2011 à un lodge familial à Ponta do Ouro. Sean raconte DEVOCEAN, son équipe et leurs autres projets.',
+  'it-IT': 'Da centro immersioni nel 2011 a lodge familiare a Ponta do Ouro. Sean racconta DEVOCEAN, il team e i progetti oltre il lodge.',
+  'de-DE': 'Vom Tauchzentrum 2011 zur familiengeführten Gartenlodge in Ponta do Ouro. Sean erzählt von DEVOCEAN, dem Team und weiteren Projekten.',
+  'es-ES': 'De centro de buceo en 2011 a lodge familiar en Ponta do Ouro. Sean cuenta la historia de DEVOCEAN, su equipo y sus otros proyectos.',
+  sv: 'Från dykcenter 2011 till familjedriven trädgårdslodge i Ponta do Ouro. Sean berättar om DEVOCEAN, teamet och deras andra projekt.',
+  pl: 'Od centrum nurkowego w 2011 r. do rodzinnego lodge w Ponta do Ouro. Sean opowiada o DEVOCEAN, zespole i innych projektach.',
+  'af-ZA': 'Van ’n duiksentrum in 2011 tot ’n familielodge in Ponta do Ouro. Sean vertel van DEVOCEAN, die span en hul ander projekte.',
+  zu: 'Ukusuka esikhungweni sokutshuza ngo-2011 kuya elodjini lomndeni e-Ponta do Ouro. USean ulandisa nge-DEVOCEAN, ithimba neminye imisebenzi yabo.',
+  sw: 'Kutoka kituo cha mbizi mwaka 2011 hadi lodge ya familia Ponta do Ouro. Sean anasimulia historia ya DEVOCEAN, timu na miradi mingine.',
+  'ja-JP': '2011年のダイビングセンターから、ポンタ・ド・オウロの家族経営のガーデンロッジへ。ショーンがDEVOCEANの歴史、スタッフ、ロッジの外での取り組みを語ります。',
+  'zh-CN': '从2011年的潜水中心到蓬塔杜奥罗的家庭花园旅舍。Sean讲述DEVOCEAN的历史、员工团队以及旅舍之外的工作。',
+  ru: 'От дайв-центра в 2011 году до семейного лоджа в саду Понта-ду-Ору. Шон рассказывает о DEVOCEAN, команде и других проектах.',
+  cs: 'Od potápěčského centra v roce 2011 k rodinné lodge v zahradě v Ponta do Ouro. Sean vypráví o DEVOCEAN, týmu a dalších projektech.',
+  hr: 'Od ronilačkog centra 2011. do obiteljskog lodgea u vrtu u Ponta do Ouru. Sean priča o DEVOCEAN-u, timu i drugim projektima.',
+  ro: 'De la centru de scufundări în 2011 la lodge de familie în Ponta do Ouro. Sean povestește despre DEVOCEAN, echipă și alte proiecte.',
+  sr: 'Od ronilačkog centra 2011. do porodičnog lodgea u bašti u Ponta do Ouru. Sean priča o DEVOCEAN-u, timu i drugim projektima.',
+  tr: '2011’de dalış merkezinden Ponta do Ouro’da bir aile konaklama yerine. Sean, DEVOCEAN’ın, ekibin ve diğer projelerin hikâyesini anlatıyor.',
+};

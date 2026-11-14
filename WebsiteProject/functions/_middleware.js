@@ -1,4 +1,7 @@
 import { ROUTE_DESCRIPTIONS } from '../src/utils/routeDescriptions.js';
+import { STORY_COPY } from '../src/data/storyContent.js';
+import { STORY_DESCRIPTIONS, STORY_TITLES } from '../src/data/storyMeta.js';
+import storyTranslations from '../src/data/storyTranslations.json' with { type: 'json' };
 import { injectLocaleBootstrap } from '../src/i18n/localeBootstrap.js';
 import {
   DEFAULT_LOCALE,
@@ -148,6 +151,75 @@ function buildExperienceStaticHtml(meta) {
 // Each entry supplies the correct initial-HTML signals for that URL.
 // These routes serve English-only content to crawlers (no translated variants).
 // ---------------------------------------------------------------------------
+function escapeStoryHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+}
+
+function storyProjectLink(text, name, href) {
+  const index = text.indexOf(name);
+  if (index < 0) return escapeStoryHtml(text);
+  return `${escapeStoryHtml(text.slice(0, index))}<a href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>${escapeStoryHtml(text.slice(index + name.length))}`;
+}
+
+// The story is owner-authored and fully translated. Use the same copy for
+// no-JavaScript readers and crawlers rather than retaining the old claims.
+function buildStoryStaticHtml(copy, localeCode = DEFAULT_LOCALE) {
+  const internal = (path) => localizedPath(path, localeCode);
+  const p = (text) => `<p>${escapeStoryHtml(text)}</p>`;
+  const heading = (text) => `<h2>${escapeStoryHtml(text)}</h2>`;
+  return `<div id="static-content">
+<section>
+  <h1>${escapeStoryHtml(copy.hero.title)}</h1>
+  ${p(copy.hero.subtitle)}
+  ${p(copy.hero.byline)}
+  ${heading(copy.origins.title)}
+  ${p(copy.origins.p1)}
+  ${p(copy.origins.p2)}
+  ${heading(copy.garden.title)}
+  ${p(copy.garden.p1)}
+  ${p(copy.garden.p2)}
+  ${heading(copy.community.title)}
+  ${p(copy.community.p1)}
+  ${heading(copy.table.title)}
+  ${p(copy.table.p1)}
+  ${p(copy.table.p2)}
+  <p><a href="${internal('/devocean-lodge-meals')}">${escapeStoryHtml(copy.table.linkText)}</a></p>
+  ${heading(copy.wider.title)}
+  <p>${storyProjectLink(copy.wider.p1, 'COOPAgri', 'https://coopagri.org/')}</p>
+  <p>${storyProjectLink(copy.wider.p2, 'Aldeia Sotiba', 'https://aldeiasotiba.org/')}</p>
+  ${heading(copy.cta.title)}
+  <p><a href="${internal('/book-direct')}">${escapeStoryHtml(copy.cta.bookButton)}</a> · <a href="${internal('/ponta-do-ouro-accommodation')}">${escapeStoryHtml(copy.cta.viewButton)}</a></p>
+</section>
+</div><!-- /static-content -->`;
+}
+
+function storyRouteForLocale(localeCode) {
+  const base = ROUTE_META['/story'];
+  const copy = storyTranslations[localeCode] || STORY_COPY;
+  const title = STORY_TITLES[localeCode] || STORY_TITLES[DEFAULT_LOCALE];
+  const description = STORY_DESCRIPTIONS[localeCode] || ROUTE_DESCRIPTIONS['/story'];
+  const url = `${BASE_URL}${localizedPath('/story', localeCode)}`;
+  return {
+    ...base,
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
+    staticHtml: buildStoryStaticHtml(copy, localeCode),
+    jsonLd: base.jsonLd.map((entry) => entry['@type'] === 'AboutPage'
+      ? { ...entry, name: title, description, url, inLanguage: localeCode }
+      : {
+        ...entry,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'DEVOCEAN Lodge', item: `${BASE_URL}${localizedPath('/', localeCode)}` },
+          { '@type': 'ListItem', position: 2, name: title.split(' | ')[0], item: url },
+        ],
+      }),
+  };
+}
+
 const ROUTE_META = {
 
   '/ponta-do-ouro': {
@@ -356,28 +428,14 @@ const ROUTE_META = {
     title: 'Our Story | DEVOCEAN Lodge — Ponta do Ouro, Mozambique',
     description: ROUTE_DESCRIPTIONS['/story'],
     ogTitle: 'Our Story | DEVOCEAN Lodge',
-    ogDescription: 'Family-run eco-lodge in Ponta do Ouro since 2015. Your stay supports sustainable development, local farming, and community projects in southern Mozambique.',
+    ogDescription: 'From a dive centre in 2011 to a family-run garden lodge in Ponta do Ouro. Sean shares the story of DEVOCEAN, its team and its wider work.',
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Our Story | DEVOCEAN Lodge', url: 'https://devoceanlodge.com/story', description: "Discover DEVOCEAN Lodge's journey since 2015. Family-run, community-focused eco-lodge in Ponta do Ouro.", about: { '@type': 'LodgingBusiness', '@id': 'https://devoceanlodge.com/#lodge', name: 'DEVOCEAN Lodge', url: 'https://devoceanlodge.com/', foundingDate: '2015', address: { '@type': 'PostalAddress', addressLocality: 'Ponta do Ouro', addressRegion: 'Matutuíne, Província de Maputo', addressCountry: 'MZ' } } },
+      { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Our Story | DEVOCEAN Lodge', url: 'https://devoceanlodge.com/story', description: ROUTE_DESCRIPTIONS['/story'], author: { '@type': 'Person', name: 'Sean' }, about: { '@type': 'LodgingBusiness', '@id': 'https://devoceanlodge.com/#lodge', name: 'DEVOCEAN Lodge', url: 'https://devoceanlodge.com/', foundingDate: '2015', address: { '@type': 'PostalAddress', addressLocality: 'Ponta do Ouro', addressRegion: 'Matutuíne, Província de Maputo', addressCountry: 'MZ' } } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'DEVOCEAN Lodge', item: 'https://devoceanlodge.com/' }, { '@type': 'ListItem', position: 2, name: 'Our Story', item: 'https://devoceanlodge.com/story' } ] },
     ],
-    staticHtml: `<div id="static-content">
-<section>
-  <h1>Adventure meets sustainability — your stay makes a difference</h1>
-  <p>DEVOCEAN Lodge has been welcoming guests to Ponta do Ouro since 2015. We are a family-run, community-focused eco-lodge with nine accommodation options, blending adventure with comfort while growing alongside our dedicated staff and the local community.</p>
-  <h2>Lake Sotiba Guest Farm</h2>
-  <p>Trusted by local leaders, we are developing a guest farm at Lake Sotiba — a hub for hands-on, sustainable practices in self-reliance and knowledge sharing.</p>
-  <h2>From our land to your plate</h2>
-  <p>Enjoy a breakfast included with every stay, and pre-order a freshly prepared dinner from our in-house kitchen. Our produce connects directly to local agriculture cooperatives.</p>
-  <h2>Your stay creates impact</h2>
-  <p>Every booking supports sustainable development and empowers the local community — bringing our vision of a flourishing, eco-conscious southern Mozambique to life.</p>
-  <p><a href="/book-direct">Book your stay at DEVOCEAN Lodge</a> · <a href="/#stay">View accommodations</a></p>
-</section>
-</div><!-- /static-content -->`,
-    // The /story React hero (.dl-title) renders its title spans in brand
-    // orange — tint the static title to match so the handoff doesn't flip
-    // the headline color.
-    staticCss: '#static-content h1{color:#d2691e}',
+    // Retain the template-literal form expected by the route build guard.
+    staticHtml: `${buildStoryStaticHtml(STORY_COPY)}`,
+    staticCss: '#static-content h1{color:#24291f;font-family:Palatino,Georgia,serif}body{background:#fbf5ec}',
   },
 
   '/gift-vouchers': {
@@ -769,7 +827,9 @@ export async function onRequest(context) {
 
       const expMatch = pathname.match(/^\/experiences\/([a-z]+)$/);
       const expKey = expMatch ? expMatch[1] : null;
-      const route = ROUTE_META[pathname];
+      const route = pathname === '/story'
+        ? storyRouteForLocale(locale.code)
+        : ROUTE_META[pathname];
 
       if (expKey && EXPERIENCE_KEYS.has(expKey)) {
         // ── Experience detail page (all 22 languages fully translated) ───────
@@ -810,7 +870,7 @@ export async function onRequest(context) {
         html = html.replace(HREFLANG_BLOCK_RE, buildHreflang(pagePath));
 
       } else if (route) {
-        // ── Known booking/info route (English-only, no translated variants) ──
+        // ── Known route (Our Story supplies locale-specific copy above) ──────
         html = html.replace(/<title>[^<]*<\/title>/, `<title>${route.title}</title>`);
         html = html.replace(
           /<meta name="description"\s+content="[^"]*"/,

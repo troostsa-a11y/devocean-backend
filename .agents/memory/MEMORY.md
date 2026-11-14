@@ -69,3 +69,4 @@
 - [Breakfast bread identity](breakfast-bread.md) — owner identifies breakfast bread as Mozambican pãozinho, not Portuguese bread.
 - [Breakfast eggs provenance](breakfast-eggs.md) — daily fresh breakfast eggs come from DEVOCEAN's own indigenous chickens; no husbandry certifications were specified.
 - [Daytime drinks and food](complimentary-hot-drinks.md) — distinguish free instant hot drinks from specialty coffees, fresh bakes and lunch ordered through the kitchen.
+- [Shared middleware runtimes](shared-middleware-runtimes.md) — a successful bundle does not prove native Node import compatibility; keep bundled JSON under src.

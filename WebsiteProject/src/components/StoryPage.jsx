@@ -1,28 +1,72 @@
-import { useEffect, useState } from 'react';
 import { useSeoPage, getStoryTitle, getStoryDescription } from '../utils/seoMeta';
+import { STORY_COPY, STORY_PHOTOS } from '../data/storyContent';
+import storyTranslations from '../data/storyTranslations.json';
 import './StoryPage.css';
 
+const MEALS_URL = '/devocean-lodge-meals';
+const ACCOMMODATION_URL = '/ponta-do-ouro-accommodation';
+const COOPAGRI_URL = 'https://coopagri.org/';
+const SOTIBA_URL = 'https://aldeiasotiba.org/';
 
-/** Resolve a dot-path like "hero.title" against the translations object. */
-function g(t, path, fallback = '') {
-  const val = path.split('.').reduce((o, k) => o?.[k], t);
-  return val ?? fallback;
+/** Resolve a dot-path against the locale copy, falling back to the English source. */
+function g(t, path) {
+  const pick = (obj) => path.split('.').reduce((o, k) => o?.[k], obj);
+  const val = pick(t);
+  return typeof val === 'string' && val ? val : pick(STORY_COPY) ?? '';
+}
+
+/** Render a paragraph with the first occurrence of `name` as a safe external link. */
+function LinkedText({ text, name, href }) {
+  const i = text.indexOf(name);
+  const link = (
+    <a className="sp-inline" href={href} target="_blank" rel="noopener noreferrer">
+      {name}
+    </a>
+  );
+  if (i === -1) {
+    return (
+      <>
+        {text} {link}
+      </>
+    );
+  }
+  return (
+    <>
+      {text.slice(0, i)}
+      {link}
+      {text.slice(i + name.length)}
+    </>
+  );
+}
+
+function PhotoSlot({ photo, label, pending, variant }) {
+  return (
+    <figure className={`sp-photo sp-photo--${variant}`}>
+      {photo?.src ? (
+        <img
+          src={photo.src}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt || label}
+          loading={variant === 'garden' ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      ) : (
+        <div className="sp-photo-reserved" role="img" aria-label={`${label}. ${pending}`}>
+          <span className="sp-photo-leaf" aria-hidden="true" />
+          <span className="sp-photo-label" aria-hidden="true">{label}</span>
+          <span className="sp-photo-pending" aria-hidden="true">{pending}</span>
+        </div>
+      )}
+      <figcaption>{label}</figcaption>
+    </figure>
+  );
 }
 
 export default function StoryPage({ lang = 'en-GB', bookUrl = '/book-direct' }) {
-  const [t, setT] = useState(null);
-
-  // Load translations whenever lang changes
-  useEffect(() => {
-    // __BUILD_ID__ is injected by Vite (define) — cache-busts after each deploy
-    fetch(`/translations/story-translations-template.json?v=${typeof __BUILD_ID__ !== 'undefined' ? __BUILD_ID__ : 'dev'}`)
-      .then((r) => r.json())
-      .then((data) => setT(data[lang] || data['en-GB']))
-      .catch(() => {});
-  }, [lang]);
+  const t = storyTranslations?.[lang] || storyTranslations?.['en-GB'] || STORY_COPY;
 
   // SEO — title + meta description
-  // description MUST match ROUTE_META['/story'].description in _middleware.js exactly
   const localTitle = getStoryTitle(lang);
   const localDescription = getStoryDescription(lang);
   useSeoPage({
@@ -39,179 +83,103 @@ export default function StoryPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
     twitterImage: 'https://devoceanlodge.com/images/sustainability-partnership.png',
   });
 
-
-  // Mark hero overlay as seen when visitor navigates back to the homepage
-  // (prevents the 5s intro animation for returning visitors)
-  const markHeroSeen = () => {
-    try {
-      sessionStorage.setItem('devocean-hero-seen', 'true');
-      localStorage.setItem('devocean-hero-seen', 'true');
-    } catch (_) {}
-  };
+  const pending = g(t, 'photos.pending');
 
   return (
     <div className="story-page">
       <main>
-        <section className="dl-wrap" aria-label="Welcome to DEVOCEAN Lodge">
-          {/* Hero */}
-          <div className="dl-hero">
-            <img
-              src="/images/sustainability-partnership.png"
-              alt="Sustainability Partnership"
-              className="dl-hero-icon"
-              loading="eager"
-              fetchpriority="high"
+        <header className="sp-hero">
+          <PhotoSlot
+            photo={STORY_PHOTOS.garden}
+            label={g(t, 'photos.garden')}
+            pending={pending}
+            variant="garden"
+          />
+          <div className="sp-hero-text">
+            <p className="sp-eyebrow">{g(t, 'hero.eyebrow')}</p>
+            <h1 className="sp-title">{g(t, 'hero.title')}</h1>
+            <p className="sp-lede">{g(t, 'hero.subtitle')}</p>
+            <p className="sp-byline">{g(t, 'hero.byline')}</p>
+          </div>
+        </header>
+
+        <div className="sp-wrap">
+          <section className="sp-chapter sp-origins" aria-labelledby="sp-origins">
+            <div className="sp-text">
+              <span className="sp-num" aria-hidden="true">2011</span>
+              <h2 id="sp-origins">{g(t, 'origins.title')}</h2>
+              <p>{g(t, 'origins.p1')}</p>
+              <p>{g(t, 'origins.p2')}</p>
+            </div>
+            <PhotoSlot
+              photo={STORY_PHOTOS.origins}
+              label={g(t, 'photos.origins')}
+              pending={pending}
+              variant="origins"
             />
-            <div className="dl-eyebrow">
-              {g(t, 'hero.eyebrow', 'Since 2015 • Ponta do Ouro')}
+          </section>
+
+          <section className="sp-chapter sp-garden" aria-labelledby="sp-garden">
+            <div className="sp-text">
+              <h2 id="sp-garden">{g(t, 'garden.title')}</h2>
+              <p className="sp-drop">{g(t, 'garden.p1')}</p>
+              <p>{g(t, 'garden.p2')}</p>
             </div>
-            <h1 className="dl-title">
-              <span>{g(t, 'hero.title', 'Adventure meets sustainability')}</span>
-              <br />
-              <span>{g(t, 'hero.titleSpan', 'Your stay makes a difference.')}</span>
-            </h1>
-            <p className="dl-sub">
-              {g(
-                t,
-                'hero.subtitle',
-                'Family-run, community-focused, and growing with purpose. Book direct to support local projects — and enjoy a warm, effortless stay by the beach.',
-              )}
-            </p>
-            <ul className="dl-proofs" role="list" aria-label="Reasons to book">
-              <li>
-                <span className="i-check" aria-hidden="true" />
-                <span>{g(t, 'hero.proofPoints.support', 'Friendly, local support')}</span>
-              </li>
-              <li>
-                <span className="i-check" aria-hidden="true" />
-                <span>{g(t, 'hero.proofPoints.booking', 'Secure, hassle-free booking')}</span>
-              </li>
-              <li>
-                <span className="i-check" aria-hidden="true" />
-                <span>
-                  {g(
-                    t,
-                    'hero.proofPoints.restaurant',
-                    'Breakfast included · Dinner by pre-order',
-                  )}
-                </span>
-              </li>
-            </ul>
-          </div>
+          </section>
 
-          {/* Content grid */}
-          <div className="dl-grid">
-            <article className="dl-card">
-              <h2 className="dl-h2">
-                {g(t, 'cards.today.title', 'Today at DEVOCEAN Lodge')}
-              </h2>
-              <p
-                dangerouslySetInnerHTML={{
-                  __html: g(
-                    t,
-                    'cards.today.content',
-                    'We offer <strong>9 unique accommodation options</strong>, blending adventure with comfort, while continually enhancing the guest experience together with our dedicated staff and the local community.',
-                  ),
-                }}
-              />
-            </article>
+          <section className="sp-chapter sp-community" aria-labelledby="sp-community">
+            <PhotoSlot
+              photo={STORY_PHOTOS.team}
+              label={g(t, 'photos.team')}
+              pending={pending}
+              variant="team"
+            />
+            <div className="sp-text">
+              <h2 id="sp-community">{g(t, 'community.title')}</h2>
+              <p>{g(t, 'community.p1')}</p>
+            </div>
+          </section>
 
-            <article className="dl-card">
-              <h2 className="dl-h2">
-                {g(t, 'cards.sotiba.title', 'Lake Sotiba Guest Farm')}
-              </h2>
-              <p
-                dangerouslySetInnerHTML={{
-                  __html: g(
-                    t,
-                    'cards.sotiba.content',
-                    "Trusted by local leaders, we're developing a guest farm at <strong>Lake Sotiba</strong> — a hub for hands-on, sustainable practices in self-reliance and knowledge sharing.",
-                  ),
-                }}
-              />
+          <section className="sp-chapter sp-table" aria-labelledby="sp-table">
+            <div className="sp-text">
+              <h2 id="sp-table">{g(t, 'table.title')}</h2>
+              <p>{g(t, 'table.p1')}</p>
+              <p>{g(t, 'table.p2')}</p>
+              <a className="sp-arrow-link" href={MEALS_URL}>
+                <span>{g(t, 'table.linkText')}</span>
+                <span className="sp-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </section>
+
+          <section className="sp-chapter sp-wider" aria-labelledby="sp-wider">
+            <div className="sp-text">
+              <h2 id="sp-wider">{g(t, 'wider.title')}</h2>
               <p>
-                <a
-                  href="https://earth.google.com/earth/d/1ciM9i62JNuZjuGklTSpgYC2z7_CsNN3J?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {g(t, 'cards.sotiba.linkText', 'View farm plan on Google Earth →')}
-                </a>
+                <LinkedText text={g(t, 'wider.p1')} name="COOPAgri" href={COOPAGRI_URL} />
               </p>
               <p>
-                <a
-                  href="https://aldeiasotiba.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ALDEIA Sotiba →
-                </a>
+                <LinkedText text={g(t, 'wider.p2')} name="Aldeia Sotiba" href={SOTIBA_URL} />
               </p>
-            </article>
+            </div>
+          </section>
 
-            <article className="dl-card">
-              <h2 className="dl-h2">
-                {g(t, 'cards.farm.title', 'From our land to your plate')}
-              </h2>
-              <p
-                dangerouslySetInnerHTML={{
-                  __html: g(
-                    t,
-                    'cards.farm.content',
-                    'Enjoy a breakfast included with every stay, and pre-order a freshly prepared dinner from our in-house kitchen.',
-                  ),
-                }}
-              />
-              <p>
-                <a href="https://coopagri.org" target="_blank" rel="noopener noreferrer">
-                  COOPAgri →
-                </a>
-              </p>
-            </article>
-
-            <article className="dl-card dl-card-impact">
-              <h2 className="dl-h2">
-                {g(t, 'cards.impact.title', 'Your stay creates impact')}
-              </h2>
-              <p>
-                {g(
-                  t,
-                  'cards.impact.content',
-                  'Every booking supports sustainable development and empowers the local community — bringing our vision of a flourishing, eco-conscious southern Mozambique to life.',
-                )}
-              </p>
-            </article>
-          </div>
-
-          {/* CTA */}
-          <div className="dl-cta">
-            <h2>{g(t, 'cta.title', 'Ready to experience DEVOCEAN Lodge?')}</h2>
-            <p>
-              {g(
-                t,
-                'cta.subtitle',
-                'Choose your perfect accommodation and start your sustainable beach adventure.',
-              )}
-            </p>
-            <div className="dl-cta-buttons">
-              <a
-                href={bookUrl}
-                className="dl-btn dl-btn-primary"
-                data-testid="button-book-now"
-              >
-                {g(t, 'cta.bookButton', 'Book Your Stay')}
+          <section className="sp-cta" aria-labelledby="sp-cta">
+            <h2 id="sp-cta">{g(t, 'cta.title')}</h2>
+            <div className="sp-cta-buttons">
+              <a href={bookUrl} className="sp-btn sp-btn-primary" data-testid="button-book-now">
+                {g(t, 'cta.bookButton')}
               </a>
               <a
-                href="/#stay"
-                className="dl-btn dl-btn-secondary"
+                href={ACCOMMODATION_URL}
+                className="sp-btn sp-btn-secondary"
                 data-testid="link-view-accommodations"
-                onClick={markHeroSeen}
               >
-                {g(t, 'cta.viewButton', 'View Accommodations')}
+                {g(t, 'cta.viewButton')}
               </a>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
     </div>
   );

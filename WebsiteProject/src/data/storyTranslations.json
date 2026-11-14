@@ -1,0 +1,970 @@
+{
+  "en-GB": {
+    "hero": {
+      "eyebrow": "Our Story · Ponta do Ouro",
+      "title": "From a dive centre to a garden lodge",
+      "subtitle": "DEVOCEAN Lodge is a family-run lodge in the heart of Ponta do Ouro, Mozambique. Our tropical garden is about 300 metres from the beach.",
+      "byline": "By Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Photograph to follow",
+      "garden": "Looking into the garden",
+      "origins": "The early dive-centre days",
+      "team": "The DEVOCEAN Lodge team"
+    },
+    "origins": {
+      "title": "How it began",
+      "p1": "In 2011, my son and his partner brought equipment from a diving venture near Cape Town to Ponta do Ouro, where they took over a dive centre. The business proved harder to run than they’d expected. By the end of 2014, they’d decided to step away. I moved to Mozambique in December 2015 and took over, hoping to keep the project going.",
+      "p2": "That early connection to diving and the ocean inspired the name DEVOCEAN Lodge. Over time, as we listened to guests and improved the property a little at a time, giving people a place to stay became our main work."
+    },
+    "garden": {
+      "title": "We built around the garden",
+      "p1": "The palms and Indian almond trees were here before much of the lodge, and they’ve grown considerably over the past decade. As we added accommodation, we worked around them. That’s how the tents, thatched roofs and small roundavels came to sit among the trees.",
+      "p2": "We took down one Safari Tent to make room for another cottage, so we now have nine guest units, each with its own terrace. You can sleep under canvas in a Safari Tent or Comfort Tent, or choose the air-conditioned Garden Cottage or Thatched Chalet. As the lodge grows, we want to keep the shade, the space to sit outside and the time to get to know our guests."
+    },
+    "community": {
+      "title": "Part of Ponta do Ouro",
+      "p1": "Our local team looks after the rooms, the garden and the kitchen. We buy from local suppliers whenever we can. When guests ask where to dive or where to eat, we point them towards the operators, restaurants and markets we know in the village."
+    },
+    "table": {
+      "title": "Around our table",
+      "p1": "Breakfast is included with every stay and served in the garden, with fresh Mozambican bread and eggs from our own hens. If you’re heading out for an early dive, ask us about having breakfast before you leave or when you get back.",
+      "p2": "In the evening, we prepare dinner for guests who order ahead. Our kitchen team is also trying out new dishes for the menu, inspired by the meals I remember best from my years organising expeditions, tours and safaris around the world. We work through the recipes together and adapt them to the ingredients we can find here.",
+      "linkText": "See how breakfast and dinner work"
+    },
+    "wider": {
+      "title": "Our wider work",
+      "p1": "Raising hens and selling eggs gave us firsthand experience of what goes into getting local food to customers. That experience helped shape COOPAgri, a platform that helps small producers and cooperatives organise their farm work and reach local buyers.",
+      "p2": "At Aldeia Sotiba, we’re working towards a guest farm by the lake where visitors from around the world can slow down and experience a simpler rhythm of daily life. We also plan to share what we’ve learned with local residents and students through hands-on work in growing food, raising animals, processing harvests and managing soil and water to keep the land productive over time."
+    },
+    "cta": {
+      "title": "Stay with us in Ponta do Ouro",
+      "bookButton": "Check rates and availability",
+      "viewButton": "Explore the accommodation"
+    }
+  },
+  "en-US": {
+    "hero": {
+      "eyebrow": "Our Story · Ponta do Ouro",
+      "title": "From a dive centre to a garden lodge",
+      "subtitle": "DEVOCEAN Lodge is a family-run lodge in the heart of Ponta do Ouro, Mozambique. Our tropical garden is about 300 metres from the beach.",
+      "byline": "By Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Photograph to follow",
+      "garden": "Looking into the garden",
+      "origins": "The early dive-centre days",
+      "team": "The DEVOCEAN Lodge team"
+    },
+    "origins": {
+      "title": "How it began",
+      "p1": "In 2011, my son and his partner brought equipment from a diving venture near Cape Town to Ponta do Ouro, where they took over a dive centre. The business proved harder to run than they’d expected. By the end of 2014, they’d decided to step away. I moved to Mozambique in December 2015 and took over, hoping to keep the project going.",
+      "p2": "That early connection to diving and the ocean inspired the name DEVOCEAN Lodge. Over time, as we listened to guests and improved the property a little at a time, giving people a place to stay became our main work."
+    },
+    "garden": {
+      "title": "We built around the garden",
+      "p1": "The palms and Indian almond trees were here before much of the lodge, and they’ve grown considerably over the past decade. As we added accommodation, we worked around them. That’s how the tents, thatched roofs and small roundavels came to sit among the trees.",
+      "p2": "We took down one Safari Tent to make room for another cottage, so we now have nine guest units, each with its own terrace. You can sleep under canvas in a Safari Tent or Comfort Tent, or choose the air-conditioned Garden Cottage or Thatched Chalet. As the lodge grows, we want to keep the shade, the space to sit outside and the time to get to know our guests."
+    },
+    "community": {
+      "title": "Part of Ponta do Ouro",
+      "p1": "Our local team looks after the rooms, the garden and the kitchen. We buy from local suppliers whenever we can. When guests ask where to dive or where to eat, we point them towards the operators, restaurants and markets we know in the village."
+    },
+    "table": {
+      "title": "Around our table",
+      "p1": "Breakfast is included with every stay and served in the garden, with fresh Mozambican bread and eggs from our own hens. If you’re heading out for an early dive, ask us about having breakfast before you leave or when you get back.",
+      "p2": "In the evening, we prepare dinner for guests who order ahead. Our kitchen team is also trying out new dishes for the menu, inspired by the meals I remember best from my years organising expeditions, tours and safaris around the world. We work through the recipes together and adapt them to the ingredients we can find here.",
+      "linkText": "See how breakfast and dinner work"
+    },
+    "wider": {
+      "title": "Our wider work",
+      "p1": "Raising hens and selling eggs gave us firsthand experience of what goes into getting local food to customers. That experience helped shape COOPAgri, a platform that helps small producers and cooperatives organise their farm work and reach local buyers.",
+      "p2": "At Aldeia Sotiba, we’re working towards a guest farm by the lake where visitors from around the world can slow down and experience a simpler rhythm of daily life. We also plan to share what we’ve learned with local residents and students through hands-on work in growing food, raising animals, processing harvests and managing soil and water to keep the land productive over time."
+    },
+    "cta": {
+      "title": "Stay with us in Ponta do Ouro",
+      "bookButton": "Check rates and availability",
+      "viewButton": "Explore the accommodation"
+    }
+  },
+  "pt-PT": {
+    "hero": {
+      "eyebrow": "A nossa história · Ponta do Ouro",
+      "title": "De um centro de mergulho a um lodge no jardim",
+      "subtitle": "O DEVOCEAN Lodge é um alojamento familiar no coração da Ponta do Ouro, em Moçambique. O nosso jardim tropical fica a cerca de 300 metros da praia.",
+      "byline": "Por Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografia a adicionar",
+      "garden": "Um olhar para o jardim",
+      "origins": "Os primeiros tempos do centro de mergulho",
+      "team": "A equipa do DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Como tudo começou",
+      "p1": "Em 2011, o meu filho e a sua companheira trouxeram equipamento de um projeto de mergulho perto da Cidade do Cabo para a Ponta do Ouro, onde assumiram um centro de mergulho. Gerir o negócio revelou-se mais difícil do que esperavam. No final de 2014, decidiram afastar-se. Mudei-me para Moçambique em dezembro de 2015 e assumi o negócio, na esperança de dar continuidade ao projeto.",
+      "p2": "Essa ligação inicial ao mergulho e ao oceano inspirou o nome DEVOCEAN Lodge. Com o tempo, à medida que ouvíamos os hóspedes e melhorávamos a propriedade pouco a pouco, proporcionar um lugar onde ficar tornou-se a nossa principal atividade."
+    },
+    "garden": {
+      "title": "Construímos à volta do jardim",
+      "p1": "As palmeiras e as amendoeiras-da-índia já cá estavam antes de grande parte do lodge e cresceram bastante na última década. À medida que acrescentávamos alojamentos, adaptámo-los às árvores. Foi assim que as tendas, os telhados de colmo e os pequenos rondavéis ficaram entre as árvores.",
+      "p2": "Retirámos uma Safari Tent para dar lugar a outra casa, pelo que temos agora nove unidades de alojamento, cada uma com o seu terraço. Pode dormir sob a lona de uma Safari Tent ou Comfort Tent, ou escolher a Garden Cottage ou o Thatched Chalet, com ar condicionado. À medida que o lodge cresce, queremos preservar a sombra, o espaço para estar ao ar livre e o tempo para conhecer os nossos hóspedes."
+    },
+    "community": {
+      "title": "Parte da Ponta do Ouro",
+      "p1": "A nossa equipa local cuida dos quartos, do jardim e da cozinha. Compramos a fornecedores locais sempre que possível. Quando os hóspedes perguntam onde mergulhar ou comer, indicamos os operadores, restaurantes e mercados que conhecemos na vila."
+    },
+    "table": {
+      "title": "À nossa mesa",
+      "p1": "O pequeno-almoço está incluído em todas as estadias e é servido no jardim, com pão moçambicano fresco e ovos das nossas próprias galinhas. Se vai sair cedo para mergulhar, pergunte-nos sobre tomar o pequeno-almoço antes de sair ou quando regressar.",
+      "p2": "À noite, preparamos jantar para os hóspedes que encomendam com antecedência. A nossa equipa de cozinha também está a experimentar novos pratos para a ementa, inspirados nas refeições de que melhor me lembro dos meus anos a organizar expedições, viagens e safaris pelo mundo. Trabalhamos as receitas em conjunto e adaptamo-las aos ingredientes que conseguimos encontrar aqui.",
+      "linkText": "Saiba como funcionam o pequeno-almoço e o jantar"
+    },
+    "wider": {
+      "title": "O nosso trabalho para além do lodge",
+      "p1": "Criar galinhas e vender ovos deu-nos experiência direta do que é necessário para fazer chegar alimentos locais aos clientes. Essa experiência ajudou a dar forma à COOPAgri, uma plataforma que ajuda pequenos produtores e cooperativas a organizar o trabalho agrícola e a chegar aos compradores locais.",
+      "p2": "Na Aldeia Sotiba, estamos a trabalhar para criar uma quinta de hóspedes junto ao lago, onde visitantes de todo o mundo possam abrandar e experimentar um ritmo de vida mais simples. Também planeamos partilhar o que aprendemos com residentes locais e estudantes, através de atividades práticas de cultivo, criação de animais, transformação das colheitas e gestão do solo e da água, para manter a terra produtiva ao longo do tempo."
+    },
+    "cta": {
+      "title": "Fique connosco na Ponta do Ouro",
+      "bookButton": "Consultar preços e disponibilidade",
+      "viewButton": "Conhecer os alojamentos"
+    }
+  },
+  "pt-BR": {
+    "hero": {
+      "eyebrow": "Nossa história · Ponta do Ouro",
+      "title": "De um centro de mergulho a uma pousada no jardim",
+      "subtitle": "O DEVOCEAN Lodge é uma pousada familiar no coração de Ponta do Ouro, em Moçambique. Nosso jardim tropical fica a cerca de 300 metros da praia.",
+      "byline": "Por Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografia a adicionar",
+      "garden": "Um olhar para o jardim",
+      "origins": "Os primeiros tempos do centro de mergulho",
+      "team": "A equipe do DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Como tudo começou",
+      "p1": "Em 2011, meu filho e sua companheira trouxeram equipamentos de um empreendimento de mergulho perto da Cidade do Cabo para Ponta do Ouro, onde assumiram um centro de mergulho. Administrar o negócio se mostrou mais difícil do que esperavam. No final de 2014, decidiram se afastar. Mudei-me para Moçambique em dezembro de 2015 e assumi o negócio, na esperança de manter o projeto.",
+      "p2": "Essa ligação inicial com o mergulho e o oceano inspirou o nome DEVOCEAN Lodge. Com o tempo, enquanto ouvíamos os hóspedes e melhorávamos a propriedade aos poucos, oferecer um lugar para se hospedar passou a ser nossa principal atividade."
+    },
+    "garden": {
+      "title": "Construímos ao redor do jardim",
+      "p1": "As palmeiras e as amendoeiras-da-praia já estavam aqui antes de boa parte da pousada e cresceram bastante na última década. Conforme acrescentávamos acomodações, adaptávamos as construções às árvores. Foi assim que as tendas, os telhados de palha e os pequenos rondavéis ficaram entre elas.",
+      "p2": "Retiramos uma Safari Tent para dar lugar a outra casa, por isso agora temos nove unidades de hospedagem, cada uma com seu próprio terraço. Você pode dormir sob a lona de uma Safari Tent ou Comfort Tent, ou escolher a Garden Cottage ou o Thatched Chalet, com ar-condicionado. À medida que a pousada cresce, queremos preservar a sombra, o espaço para ficar ao ar livre e o tempo para conhecer nossos hóspedes."
+    },
+    "community": {
+      "title": "Parte de Ponta do Ouro",
+      "p1": "Nossa equipe local cuida dos quartos, do jardim e da cozinha. Compramos de fornecedores locais sempre que possível. Quando os hóspedes perguntam onde mergulhar ou comer, indicamos os operadores, restaurantes e mercados que conhecemos na vila."
+    },
+    "table": {
+      "title": "À nossa mesa",
+      "p1": "O café da manhã está incluído em todas as estadias e é servido no jardim, com pão moçambicano fresco e ovos das nossas próprias galinhas. Se você for sair cedo para mergulhar, pergunte sobre tomar café antes de sair ou quando voltar.",
+      "p2": "À noite, preparamos jantar para os hóspedes que fazem o pedido com antecedência. Nossa equipe de cozinha também está experimentando novos pratos para o cardápio, inspirados nas refeições de que mais me lembro dos meus anos organizando expedições, passeios e safáris pelo mundo. Trabalhamos juntos nas receitas e as adaptamos aos ingredientes que conseguimos encontrar aqui.",
+      "linkText": "Saiba como funcionam o café da manhã e o jantar"
+    },
+    "wider": {
+      "title": "Nosso trabalho além da pousada",
+      "p1": "Criar galinhas e vender ovos nos deu experiência direta do que é preciso para levar alimentos locais aos clientes. Essa experiência ajudou a dar forma à COOPAgri, uma plataforma que ajuda pequenos produtores e cooperativas a organizar o trabalho no campo e alcançar compradores locais.",
+      "p2": "Na Aldeia Sotiba, estamos trabalhando para criar uma fazenda de hospedagem à beira do lago, onde visitantes do mundo todo possam desacelerar e experimentar um ritmo de vida mais simples. Também planejamos compartilhar o que aprendemos com moradores locais e estudantes, por meio de atividades práticas de cultivo, criação de animais, processamento das colheitas e manejo do solo e da água, para manter a terra produtiva ao longo do tempo."
+    },
+    "cta": {
+      "title": "Hospede-se conosco em Ponta do Ouro",
+      "bookButton": "Consultar tarifas e disponibilidade",
+      "viewButton": "Conhecer as acomodações"
+    }
+  },
+  "nl-NL": {
+    "hero": {
+      "eyebrow": "Ons verhaal · Ponta do Ouro",
+      "title": "Van duikcentrum naar een lodge in het groen",
+      "subtitle": "DEVOCEAN Lodge is een familiebedrijf in het hart van Ponta do Ouro, Mozambique. Onze tropische tuin ligt op ongeveer 300 meter van het strand.",
+      "byline": "Door Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Foto volgt",
+      "garden": "Een blik de tuin in",
+      "origins": "De beginjaren van het duikcentrum",
+      "team": "Het team van DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Hoe het begon",
+      "p1": "In 2011 brachten mijn zoon en zijn partner materiaal van een duikonderneming bij Kaapstad naar Ponta do Ouro, waar ze een duikcentrum overnamen. Het bedrijf bleek lastiger te runnen dan ze hadden verwacht. Eind 2014 besloten ze ermee te stoppen. Ik verhuisde in december 2015 naar Mozambique en nam het over, in de hoop het project voort te zetten.",
+      "p2": "Die vroege band met het duiken en de oceaan inspireerde de naam DEVOCEAN Lodge. Terwijl we naar onze gasten luisterden en het terrein stap voor stap verbeterden, werd gasten een plek bieden om te verblijven steeds meer ons belangrijkste werk."
+    },
+    "garden": {
+      "title": "We bouwden om de tuin heen",
+      "p1": "De palmen en tropische amandelbomen stonden hier al voordat een groot deel van de lodge er was en zijn de afgelopen tien jaar flink gegroeid. Bij het toevoegen van accommodaties bouwden we om de bomen heen. Zo kregen de tenten, rieten daken en kleine rondavels hun plek tussen het groen.",
+      "p2": "We hebben één Safari Tent afgebroken om ruimte te maken voor een extra cottage, waardoor we nu negen gastenverblijven hebben, elk met een eigen terras. Je kunt onder het tentdoek slapen in een Safari Tent of Comfort Tent, of kiezen voor de Garden Cottage of Thatched Chalet met airconditioning. Terwijl de lodge groeit, willen we de schaduw, de ruimte om buiten te zitten en de tijd om onze gasten te leren kennen behouden."
+    },
+    "community": {
+      "title": "Onderdeel van Ponta do Ouro",
+      "p1": "Ons lokale team zorgt voor de kamers, de tuin en de keuken. We kopen waar mogelijk bij lokale leveranciers. Als gasten vragen waar ze kunnen duiken of eten, verwijzen we hen naar de duikcentra, restaurants en markten die we in het dorp kennen."
+    },
+    "table": {
+      "title": "Bij ons aan tafel",
+      "p1": "Het ontbijt is bij elk verblijf inbegrepen en wordt in de tuin geserveerd, met vers Mozambikaans brood en eieren van onze eigen kippen. Ga je vroeg duiken, vraag ons dan of je voor vertrek of bij terugkomst kunt ontbijten.",
+      "p2": "’s Avonds bereiden we het diner voor gasten die vooraf bestellen. Ons keukenteam probeert ook nieuwe gerechten voor het menu uit, geïnspireerd op maaltijden die me zijn bijgebleven uit de jaren waarin ik expedities, rondreizen en safari’s over de hele wereld organiseerde. We werken de recepten samen uit en passen ze aan de ingrediënten aan die we hier kunnen vinden.",
+      "linkText": "Lees hoe ontbijt en diner werken"
+    },
+    "wider": {
+      "title": "Ons werk buiten de lodge",
+      "p1": "Door kippen te houden en eieren te verkopen, ervoeren we zelf wat erbij komt kijken om lokaal voedsel bij klanten te krijgen. Die ervaring hielp COOPAgri vorm te geven: een platform dat kleine producenten en coöperaties helpt hun werk op het land te organiseren en lokale kopers te bereiken.",
+      "p2": "Bij Aldeia Sotiba werken we aan een gastenboerderij aan het meer, waar bezoekers van over de hele wereld kunnen vertragen en een eenvoudiger dagelijks ritme kunnen ervaren. We willen onze kennis ook delen met lokale bewoners en studenten door samen praktisch aan de slag te gaan met voedsel verbouwen, dieren houden, oogsten verwerken en bodem- en waterbeheer, zodat het land ook op langere termijn productief blijft."
+    },
+    "cta": {
+      "title": "Verblijf bij ons in Ponta do Ouro",
+      "bookButton": "Bekijk prijzen en beschikbaarheid",
+      "viewButton": "Ontdek de accommodaties"
+    }
+  },
+  "fr-FR": {
+    "hero": {
+      "eyebrow": "Notre histoire · Ponta do Ouro",
+      "title": "D’un centre de plongée à un lodge dans un jardin",
+      "subtitle": "DEVOCEAN Lodge est un établissement familial au cœur de Ponta do Ouro, au Mozambique. Notre jardin tropical se trouve à environ 300 mètres de la plage.",
+      "byline": "Par Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Photographie à venir",
+      "garden": "Un regard sur le jardin",
+      "origins": "Les débuts du centre de plongée",
+      "team": "L’équipe de DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Comment tout a commencé",
+      "p1": "En 2011, mon fils et sa compagne ont apporté à Ponta do Ouro le matériel d’une entreprise de plongée située près du Cap et y ont repris un centre de plongée. L’activité s’est révélée plus difficile à gérer que prévu. Fin 2014, ils ont décidé de se retirer. Je me suis installé au Mozambique en décembre 2015 et j’ai repris l’affaire, dans l’espoir de poursuivre le projet.",
+      "p2": "Ce lien initial avec la plongée et l’océan a inspiré le nom DEVOCEAN Lodge. Au fil du temps, en écoutant nos hôtes et en améliorant peu à peu la propriété, offrir un lieu où séjourner est devenu notre activité principale."
+    },
+    "garden": {
+      "title": "Nous avons construit autour du jardin",
+      "p1": "Les palmiers et les badamiers étaient là avant une grande partie du lodge et ont beaucoup grandi ces dix dernières années. En ajoutant des hébergements, nous avons construit autour d’eux. C’est ainsi que les tentes, les toits de chaume et les petits rondavels ont trouvé leur place parmi les arbres.",
+      "p2": "Nous avons démonté une Safari Tent pour faire place à un autre cottage : nous comptons donc désormais neuf hébergements, chacun avec sa terrasse. Vous pouvez dormir sous la toile d’une Safari Tent ou d’une Comfort Tent, ou choisir le Garden Cottage ou le Thatched Chalet climatisés. À mesure que le lodge grandit, nous tenons à préserver l’ombre, l’espace pour s’asseoir dehors et le temps de connaître nos hôtes."
+    },
+    "community": {
+      "title": "Une partie de Ponta do Ouro",
+      "p1": "Notre équipe locale s’occupe des chambres, du jardin et de la cuisine. Nous achetons auprès de fournisseurs locaux chaque fois que possible. Quand nos hôtes nous demandent où plonger ou manger, nous leur indiquons les prestataires, restaurants et marchés que nous connaissons au village."
+    },
+    "table": {
+      "title": "Autour de notre table",
+      "p1": "Le petit-déjeuner est inclus dans chaque séjour et servi dans le jardin, avec du pain mozambicain frais et les œufs de nos propres poules. Si vous partez plonger tôt, demandez-nous à prendre votre petit-déjeuner avant votre départ ou à votre retour.",
+      "p2": "Le soir, nous préparons le dîner pour les hôtes qui commandent à l’avance. Notre équipe en cuisine essaie aussi de nouveaux plats pour la carte, inspirés des repas qui m’ont le plus marqué pendant mes années à organiser des expéditions, circuits et safaris à travers le monde. Nous travaillons les recettes ensemble et les adaptons aux ingrédients que nous trouvons ici.",
+      "linkText": "Découvrez le fonctionnement du petit-déjeuner et du dîner"
+    },
+    "wider": {
+      "title": "Nos activités au-delà du lodge",
+      "p1": "Élever des poules et vendre des œufs nous a permis de comprendre concrètement ce qu’implique l’acheminement de produits alimentaires locaux jusqu’aux clients. Cette expérience a contribué à façonner COOPAgri, une plateforme qui aide les petits producteurs et les coopératives à organiser leur travail agricole et à trouver des acheteurs locaux.",
+      "p2": "À Aldeia Sotiba, nous travaillons à la création d’une ferme d’accueil au bord du lac, où les visiteurs du monde entier pourront ralentir et découvrir un quotidien plus simple. Nous prévoyons aussi de partager nos connaissances avec les habitants et les étudiants, à travers des activités pratiques de culture, d’élevage, de transformation des récoltes et de gestion des sols et de l’eau, afin que les terres restent productives au fil du temps."
+    },
+    "cta": {
+      "title": "Séjournez chez nous à Ponta do Ouro",
+      "bookButton": "Voir les tarifs et disponibilités",
+      "viewButton": "Découvrir les hébergements"
+    }
+  },
+  "de-DE": {
+    "hero": {
+      "eyebrow": "Unsere Geschichte · Ponta do Ouro",
+      "title": "Von der Tauchbasis zur Lodge im Garten",
+      "subtitle": "DEVOCEAN Lodge ist eine familiengeführte Lodge im Herzen von Ponta do Ouro, Mosambik. Unser tropischer Garten liegt etwa 300 Meter vom Strand entfernt.",
+      "byline": "Von Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Foto folgt",
+      "garden": "Ein Blick in den Garten",
+      "origins": "Die Anfangsjahre der Tauchbasis",
+      "team": "Das Team der DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Wie alles begann",
+      "p1": "2011 brachten mein Sohn und seine Partnerin die Ausrüstung eines Tauchunternehmens in der Nähe von Kapstadt nach Ponta do Ouro und übernahmen dort eine Tauchbasis. Der Betrieb erwies sich als schwieriger als erwartet. Ende 2014 beschlossen sie, sich zurückzuziehen. Im Dezember 2015 zog ich nach Mosambik und übernahm das Unternehmen, in der Hoffnung, das Projekt weiterzuführen.",
+      "p2": "Diese frühe Verbindung zum Tauchen und zum Meer inspirierte den Namen DEVOCEAN Lodge. Mit der Zeit hörten wir unseren Gästen zu und verbesserten das Anwesen Schritt für Schritt. Menschen einen Ort zum Übernachten zu bieten, wurde so zu unserer Hauptaufgabe."
+    },
+    "garden": {
+      "title": "Wir bauten um den Garten herum",
+      "p1": "Die Palmen und Seemandelbäume waren schon vor einem großen Teil der Lodge hier und sind im vergangenen Jahrzehnt deutlich gewachsen. Als wir weitere Unterkünfte hinzufügten, bauten wir um sie herum. So fanden die Zelte, Reetdächer und kleinen Rundhäuser ihren Platz zwischen den Bäumen.",
+      "p2": "Wir haben ein Safari Tent abgebaut, um Platz für ein weiteres Cottage zu schaffen. Heute haben wir neun Gästeunterkünfte, jede mit eigener Terrasse. Sie können unter dem Zeltdach eines Safari Tent oder Comfort Tent schlafen oder sich für das klimatisierte Garden Cottage oder Thatched Chalet entscheiden. Auch wenn die Lodge wächst, möchten wir den Schatten, den Platz zum Draußensitzen und die Zeit für unsere Gäste bewahren."
+    },
+    "community": {
+      "title": "Ein Teil von Ponta do Ouro",
+      "p1": "Unser Team aus der Region kümmert sich um die Zimmer, den Garten und die Küche. Wenn möglich, kaufen wir bei örtlichen Lieferanten ein. Fragen Gäste nach Tauchmöglichkeiten oder gutem Essen, empfehlen wir Anbieter, Restaurants und Märkte, die wir im Dorf kennen."
+    },
+    "table": {
+      "title": "An unserem Tisch",
+      "p1": "Das Frühstück ist bei jedem Aufenthalt inbegriffen und wird im Garten serviert, mit frischem mosambikanischem Brot und Eiern von unseren eigenen Hühnern. Wenn Sie früh zum Tauchen aufbrechen, fragen Sie uns nach einem Frühstück vor der Abfahrt oder nach Ihrer Rückkehr.",
+      "p2": "Abends bereiten wir das Abendessen für Gäste zu, die im Voraus bestellen. Unser Küchenteam probiert auch neue Gerichte für die Speisekarte aus. Die Anregungen stammen aus Mahlzeiten, an die ich mich aus meinen Jahren als Organisator von Expeditionen, Rundreisen und Safaris weltweit besonders gut erinnere. Wir erarbeiten die Rezepte gemeinsam und passen sie an die hier verfügbaren Zutaten an.",
+      "linkText": "So funktionieren Frühstück und Abendessen"
+    },
+    "wider": {
+      "title": "Unsere Arbeit über die Lodge hinaus",
+      "p1": "Durch die Hühnerhaltung und den Verkauf von Eiern haben wir selbst erfahren, was nötig ist, um lokale Lebensmittel zu den Kunden zu bringen. Diese Erfahrung half bei der Gestaltung von COOPAgri, einer Plattform, die kleine Erzeuger und Genossenschaften bei der Organisation ihrer landwirtschaftlichen Arbeit und beim Erreichen örtlicher Käufer unterstützt.",
+      "p2": "Bei Aldeia Sotiba arbeiten wir an einem Gästehof am See, an dem Besucher aus aller Welt zur Ruhe kommen und einen einfacheren Alltag erleben können. Außerdem möchten wir unser Wissen mit Anwohnern und Studierenden teilen: durch praktische Arbeit beim Lebensmittelanbau, bei der Tierhaltung, der Verarbeitung von Ernten sowie beim Boden- und Wassermanagement, damit das Land dauerhaft ertragreich bleibt."
+    },
+    "cta": {
+      "title": "Übernachten Sie bei uns in Ponta do Ouro",
+      "bookButton": "Preise und Verfügbarkeit prüfen",
+      "viewButton": "Unterkünfte entdecken"
+    }
+  },
+  "it-IT": {
+    "hero": {
+      "eyebrow": "La nostra storia · Ponta do Ouro",
+      "title": "Da centro immersioni a lodge nel giardino",
+      "subtitle": "DEVOCEAN Lodge è una struttura a conduzione familiare nel cuore di Ponta do Ouro, in Mozambico. Il nostro giardino tropicale si trova a circa 300 metri dalla spiaggia.",
+      "byline": "Di Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografia in arrivo",
+      "garden": "Uno sguardo nel giardino",
+      "origins": "I primi anni del centro immersioni",
+      "team": "Il team di DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Come tutto è cominciato",
+      "p1": "Nel 2011, mio figlio e la sua compagna portarono a Ponta do Ouro l’attrezzatura di un’attività subacquea vicino a Città del Capo e rilevarono un centro immersioni. Gestire l’attività si rivelò più difficile del previsto. Alla fine del 2014 decisero di ritirarsi. Mi trasferii in Mozambico nel dicembre 2015 e subentrai, sperando di portare avanti il progetto.",
+      "p2": "Quel primo legame con le immersioni e l’oceano ispirò il nome DEVOCEAN Lodge. Con il tempo, ascoltando gli ospiti e migliorando la proprietà un passo alla volta, offrire un luogo dove soggiornare divenne la nostra attività principale."
+    },
+    "garden": {
+      "title": "Abbiamo costruito intorno al giardino",
+      "p1": "Le palme e i mandorli indiani erano qui prima di gran parte del lodge e sono cresciuti molto nell’ultimo decennio. Man mano che aggiungevamo alloggi, costruivamo rispettando la loro posizione. È così che le tende, i tetti di paglia e i piccoli rondavel hanno trovato posto tra gli alberi.",
+      "p2": "Abbiamo smontato una Safari Tent per fare spazio a un altro cottage, quindi oggi abbiamo nove alloggi, ciascuno con la propria terrazza. Potete dormire sotto la tela di una Safari Tent o Comfort Tent, oppure scegliere il Garden Cottage o il Thatched Chalet climatizzati. Mentre il lodge cresce, vogliamo mantenere l’ombra, lo spazio per stare all’aperto e il tempo per conoscere i nostri ospiti."
+    },
+    "community": {
+      "title": "Parte di Ponta do Ouro",
+      "p1": "Il nostro team locale si prende cura delle camere, del giardino e della cucina. Acquistiamo da fornitori locali ogni volta che possiamo. Quando gli ospiti chiedono dove immergersi o mangiare, consigliamo gli operatori, i ristoranti e i mercati che conosciamo nel villaggio."
+    },
+    "table": {
+      "title": "Intorno alla nostra tavola",
+      "p1": "La colazione è inclusa in ogni soggiorno e servita in giardino, con pane mozambicano fresco e uova delle nostre galline. Se partite presto per un’immersione, chiedeteci di fare colazione prima di uscire o al vostro ritorno.",
+      "p2": "La sera prepariamo la cena per gli ospiti che ordinano in anticipo. Il nostro team di cucina sta anche provando nuovi piatti per il menù, ispirati ai pasti che ricordo meglio dai miei anni trascorsi a organizzare spedizioni, viaggi e safari in tutto il mondo. Sviluppiamo insieme le ricette e le adattiamo agli ingredienti che riusciamo a trovare qui.",
+      "linkText": "Scoprite come funzionano colazione e cena"
+    },
+    "wider": {
+      "title": "Il nostro lavoro oltre il lodge",
+      "p1": "Allevare galline e vendere uova ci ha fatto capire in prima persona cosa comporta far arrivare il cibo locale ai clienti. Questa esperienza ha contribuito a dare forma a COOPAgri, una piattaforma che aiuta piccoli produttori e cooperative a organizzare il lavoro agricolo e a raggiungere gli acquirenti locali.",
+      "p2": "Ad Aldeia Sotiba stiamo lavorando a una fattoria con ospitalità sul lago, dove visitatori da tutto il mondo possano rallentare e vivere un ritmo quotidiano più semplice. Vogliamo anche condividere ciò che abbiamo imparato con residenti e studenti attraverso attività pratiche di coltivazione, allevamento, trasformazione dei raccolti e gestione del suolo e dell’acqua, per mantenere la terra produttiva nel tempo."
+    },
+    "cta": {
+      "title": "Soggiornate da noi a Ponta do Ouro",
+      "bookButton": "Verifica tariffe e disponibilità",
+      "viewButton": "Scopri gli alloggi"
+    }
+  },
+  "es-ES": {
+    "hero": {
+      "eyebrow": "Nuestra historia · Ponta do Ouro",
+      "title": "De un centro de buceo a un lodge en el jardín",
+      "subtitle": "DEVOCEAN Lodge es un alojamiento familiar en el corazón de Ponta do Ouro, Mozambique. Nuestro jardín tropical está a unos 300 metros de la playa.",
+      "byline": "Por Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografía pendiente",
+      "garden": "Una mirada al jardín",
+      "origins": "Los primeros años del centro de buceo",
+      "team": "El equipo de DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Cómo empezó todo",
+      "p1": "En 2011, mi hijo y su pareja trajeron a Ponta do Ouro el equipo de un negocio de buceo cerca de Ciudad del Cabo y se hicieron cargo de un centro de buceo. Gestionar el negocio resultó más difícil de lo esperado. A finales de 2014 decidieron dejarlo. Me mudé a Mozambique en diciembre de 2015 y asumí la gestión, con la esperanza de mantener el proyecto.",
+      "p2": "Aquella primera conexión con el buceo y el océano inspiró el nombre DEVOCEAN Lodge. Con el tiempo, al escuchar a los huéspedes y mejorar la propiedad poco a poco, ofrecer un lugar donde alojarse se convirtió en nuestra actividad principal."
+    },
+    "garden": {
+      "title": "Construimos alrededor del jardín",
+      "p1": "Las palmeras y los almendros de la India estaban aquí antes que gran parte del lodge y han crecido mucho en la última década. Al añadir alojamientos, construimos a su alrededor. Así fue como las tiendas, los tejados de paja y los pequeños rondavels quedaron entre los árboles.",
+      "p2": "Desmontamos una Safari Tent para dejar sitio a otra casita, por lo que ahora tenemos nueve alojamientos, cada uno con su propia terraza. Puede dormir bajo la lona de una Safari Tent o Comfort Tent, o elegir el Garden Cottage o el Thatched Chalet con aire acondicionado. A medida que el lodge crece, queremos conservar la sombra, el espacio para sentarse al aire libre y el tiempo para conocer a nuestros huéspedes."
+    },
+    "community": {
+      "title": "Parte de Ponta do Ouro",
+      "p1": "Nuestro equipo local cuida de las habitaciones, el jardín y la cocina. Compramos a proveedores locales siempre que podemos. Cuando los huéspedes preguntan dónde bucear o comer, les recomendamos los operadores, restaurantes y mercados que conocemos en el pueblo."
+    },
+    "table": {
+      "title": "Alrededor de nuestra mesa",
+      "p1": "El desayuno está incluido en todas las estancias y se sirve en el jardín, con pan mozambiqueño fresco y huevos de nuestras propias gallinas. Si sale temprano a bucear, pregúntenos por la posibilidad de desayunar antes de salir o al volver.",
+      "p2": "Por la noche preparamos la cena para los huéspedes que encargan con antelación. Nuestro equipo de cocina también prueba platos nuevos para la carta, inspirados en las comidas que mejor recuerdo de mis años organizando expediciones, viajes y safaris por todo el mundo. Trabajamos juntos las recetas y las adaptamos a los ingredientes que encontramos aquí.",
+      "linkText": "Descubra cómo funcionan el desayuno y la cena"
+    },
+    "wider": {
+      "title": "Nuestro trabajo más allá del lodge",
+      "p1": "Criar gallinas y vender huevos nos permitió conocer de primera mano lo que supone llevar alimentos locales a los clientes. Esa experiencia ayudó a dar forma a COOPAgri, una plataforma que ayuda a pequeños productores y cooperativas a organizar su trabajo agrícola y llegar a compradores locales.",
+      "p2": "En Aldeia Sotiba estamos trabajando para crear una granja con alojamiento junto al lago, donde visitantes de todo el mundo puedan bajar el ritmo y vivir un día a día más sencillo. También queremos compartir lo aprendido con los vecinos y estudiantes mediante actividades prácticas de cultivo, cría de animales, transformación de cosechas y gestión del suelo y el agua, para que la tierra siga siendo productiva con el paso del tiempo."
+    },
+    "cta": {
+      "title": "Alójese con nosotros en Ponta do Ouro",
+      "bookButton": "Ver precios y disponibilidad",
+      "viewButton": "Descubrir los alojamientos"
+    }
+  },
+  "sv": {
+    "hero": {
+      "eyebrow": "Vår berättelse · Ponta do Ouro",
+      "title": "Från dykcenter till lodge i en trädgård",
+      "subtitle": "DEVOCEAN Lodge är ett familjedrivet boende i hjärtat av Ponta do Ouro i Moçambique. Vår tropiska trädgård ligger cirka 300 meter från stranden.",
+      "byline": "Av Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografi kommer",
+      "garden": "En blick in i trädgården",
+      "origins": "Dykcentrets första år",
+      "team": "Teamet på DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Så började det",
+      "p1": "År 2011 tog min son och hans partner med sig utrustning från en dykverksamhet nära Kapstaden till Ponta do Ouro, där de tog över ett dykcenter. Verksamheten visade sig svårare att driva än de hade räknat med. I slutet av 2014 bestämde de sig för att lämna den. Jag flyttade till Moçambique i december 2015 och tog över, i hopp om att kunna driva projektet vidare.",
+      "p2": "Den tidiga kopplingen till dykning och havet gav inspiration till namnet DEVOCEAN Lodge. Med tiden lyssnade vi på gästerna och förbättrade platsen lite i taget. Att ge människor någonstans att bo blev vår huvudsakliga verksamhet."
+    },
+    "garden": {
+      "title": "Vi byggde runt trädgården",
+      "p1": "Palmerna och de indiska mandelträden fanns här före stora delar av lodgen och har vuxit rejält under det senaste årtiondet. När vi lade till fler boenden byggde vi runt dem. På så sätt fick tälten, halmtaken och de små runda husen sin plats bland träden.",
+      "p2": "Vi tog ner ett Safari Tent för att ge plats åt ytterligare en stuga, så nu har vi nio gästboenden, vart och ett med egen terrass. Du kan sova under tältduk i ett Safari Tent eller Comfort Tent, eller välja ett luftkonditionerat Garden Cottage eller Thatched Chalet. När lodgen växer vill vi behålla skuggan, utrymmet att sitta ute och tiden att lära känna våra gäster."
+    },
+    "community": {
+      "title": "En del av Ponta do Ouro",
+      "p1": "Vårt lokala team tar hand om rummen, trädgården och köket. Vi handlar av lokala leverantörer när vi kan. När gäster frågar var de kan dyka eller äta tipsar vi om de arrangörer, restauranger och marknader vi känner till i byn."
+    },
+    "table": {
+      "title": "Runt vårt bord",
+      "p1": "Frukost ingår i alla vistelser och serveras i trädgården, med färskt moçambikiskt bröd och ägg från våra egna höns. Om du ska iväg på ett tidigt dyk kan du fråga om frukost före avresan eller när du kommer tillbaka.",
+      "p2": "På kvällen lagar vi middag till gäster som beställer i förväg. Vårt köksteam provar också nya rätter till menyn, inspirerade av de måltider jag minns bäst från mina år med att organisera expeditioner, resor och safarier runt om i världen. Vi arbetar igenom recepten tillsammans och anpassar dem till de råvaror vi kan hitta här.",
+      "linkText": "Läs om hur frukost och middag fungerar"
+    },
+    "wider": {
+      "title": "Vårt arbete utanför lodgen",
+      "p1": "Att föda upp höns och sälja ägg gav oss egna erfarenheter av vad som krävs för att få lokal mat till kunderna. Det bidrog till att forma COOPAgri, en plattform som hjälper små producenter och kooperativ att organisera jordbruksarbetet och nå lokala köpare.",
+      "p2": "I Aldeia Sotiba arbetar vi för att skapa en gästgård vid sjön, där besökare från hela världen kan sakta ner och uppleva en enklare vardagsrytm. Vi planerar också att dela våra erfarenheter med lokalbefolkning och studenter genom praktiskt arbete med odling, djurhållning, förädling av skördar och skötsel av jord och vatten, så att marken förblir produktiv över tid."
+    },
+    "cta": {
+      "title": "Bo hos oss i Ponta do Ouro",
+      "bookButton": "Se priser och tillgänglighet",
+      "viewButton": "Utforska boendena"
+    }
+  },
+  "pl": {
+    "hero": {
+      "eyebrow": "Nasza historia · Ponta do Ouro",
+      "title": "Od centrum nurkowego do lodge w ogrodzie",
+      "subtitle": "DEVOCEAN Lodge to rodzinny obiekt w sercu Ponta do Ouro w Mozambiku. Nasz tropikalny ogród znajduje się około 300 metrów od plaży.",
+      "byline": "Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Zdjęcie wkrótce",
+      "garden": "Spojrzenie w głąb ogrodu",
+      "origins": "Początki centrum nurkowego",
+      "team": "Zespół DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Jak to się zaczęło",
+      "p1": "W 2011 roku mój syn i jego partnerka przywieźli do Ponta do Ouro sprzęt z działalności nurkowej prowadzonej w pobliżu Kapsztadu i przejęli tu centrum nurkowe. Prowadzenie firmy okazało się trudniejsze, niż oczekiwali. Pod koniec 2014 roku postanowili się wycofać. W grudniu 2015 roku przeprowadziłem się do Mozambiku i przejąłem działalność, mając nadzieję kontynuować ten projekt.",
+      "p2": "Ten wczesny związek z nurkowaniem i oceanem zainspirował nazwę DEVOCEAN Lodge. Z czasem słuchaliśmy gości i stopniowo ulepszaliśmy obiekt, a zapewnianie ludziom miejsca na pobyt stało się naszym głównym zajęciem."
+    },
+    "garden": {
+      "title": "Budowaliśmy wokół ogrodu",
+      "p1": "Palmy i migdałeczniki rosły tu, zanim powstała znaczna część lodge, i przez ostatnią dekadę bardzo urosły. Dodając kolejne miejsca noclegowe, dostosowywaliśmy zabudowę do drzew. Tak właśnie namioty, strzechy i niewielkie okrągłe domki znalazły się wśród zieleni.",
+      "p2": "Zdemontowaliśmy jeden Safari Tent, aby zrobić miejsce na kolejny domek, więc teraz mamy dziewięć obiektów noclegowych, każdy z własnym tarasem. Można spać pod płótnem w Safari Tent lub Comfort Tent albo wybrać klimatyzowany Garden Cottage lub Thatched Chalet. Wraz z rozwojem lodge chcemy zachować cień, miejsce do odpoczynku na zewnątrz i czas na poznawanie naszych gości."
+    },
+    "community": {
+      "title": "Część Ponta do Ouro",
+      "p1": "Nasz miejscowy zespół dba o pokoje, ogród i kuchnię. W miarę możliwości kupujemy od lokalnych dostawców. Kiedy goście pytają, gdzie nurkować lub zjeść, polecamy znanych nam organizatorów, restauracje i targi w wiosce."
+    },
+    "table": {
+      "title": "Przy naszym stole",
+      "p1": "Śniadanie jest wliczone w każdy pobyt i podawane w ogrodzie, ze świeżym mozambickim pieczywem oraz jajkami od naszych kur. Jeśli wybierasz się na wczesne nurkowanie, zapytaj o śniadanie przed wyjściem lub po powrocie.",
+      "p2": "Wieczorem przygotowujemy kolację dla gości, którzy zamówią ją wcześniej. Nasz zespół kuchenny próbuje też nowych dań do menu, inspirowanych posiłkami, które najlepiej pamiętam z lat organizowania wypraw, wycieczek i safari na całym świecie. Wspólnie opracowujemy przepisy i dostosowujemy je do składników, które możemy tu znaleźć.",
+      "linkText": "Dowiedz się, jak organizujemy śniadania i kolacje"
+    },
+    "wider": {
+      "title": "Nasza działalność poza lodge",
+      "p1": "Hodowla kur i sprzedaż jajek pozwoliły nam z pierwszej ręki poznać drogę lokalnej żywności do klientów. To doświadczenie pomogło ukształtować COOPAgri, platformę wspierającą drobnych producentów i spółdzielnie w organizacji pracy na roli oraz docieraniu do miejscowych nabywców.",
+      "p2": "W Aldeia Sotiba pracujemy nad gospodarstwem gościnnym nad jeziorem, w którym przybysze z całego świata będą mogli zwolnić i doświadczyć prostszego rytmu codzienności. Planujemy też dzielić się wiedzą z mieszkańcami i studentami poprzez praktyczną pracę przy uprawach, hodowli zwierząt, przetwarzaniu zbiorów oraz gospodarowaniu glebą i wodą, aby ziemia pozostawała produktywna przez długie lata."
+    },
+    "cta": {
+      "title": "Zatrzymaj się u nas w Ponta do Ouro",
+      "bookButton": "Sprawdź ceny i dostępność",
+      "viewButton": "Poznaj zakwaterowanie"
+    }
+  },
+  "af-ZA": {
+    "hero": {
+      "eyebrow": "Ons verhaal · Ponta do Ouro",
+      "title": "Van ’n duiksentrum tot ’n lodge in die tuin",
+      "subtitle": "DEVOCEAN Lodge is ’n familiebestuurde lodge in die hartjie van Ponta do Ouro, Mosambiek. Ons tropiese tuin is sowat 300 meter van die strand af.",
+      "byline": "Deur Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Foto volg",
+      "garden": "’n Kykie die tuin in",
+      "origins": "Die duiksentrum se beginjare",
+      "team": "Die DEVOCEAN Lodge-span"
+    },
+    "origins": {
+      "title": "Hoe dit begin het",
+      "p1": "In 2011 het my seun en sy lewensmaat toerusting van ’n duikonderneming naby Kaapstad na Ponta do Ouro gebring, waar hulle ’n duiksentrum oorgeneem het. Die onderneming was moeiliker om te bestuur as wat hulle verwag het. Teen die einde van 2014 het hulle besluit om dit te laat vaar. Ek het in Desember 2015 na Mosambiek verhuis en oorgeneem, in die hoop om die projek aan die gang te hou.",
+      "p2": "Daardie vroeë verbintenis met duik en die see het die naam DEVOCEAN Lodge geïnspireer. Mettertyd, terwyl ons na gaste geluister en die eiendom bietjie vir bietjie verbeter het, het die verskaffing van verblyf ons hoofwerk geword."
+    },
+    "garden": {
+      "title": "Ons het om die tuin gebou",
+      "p1": "Die palms en Indiese amandelbome was hier voordat ’n groot deel van die lodge bestaan het, en hulle het die afgelope dekade aansienlik gegroei. Namate ons verblyf bygevoeg het, het ons om hulle gebou. So het die tente, grasdakke en klein rondawels hul plek tussen die bome gekry.",
+      "p2": "Ons het een Safari Tent afgebreek om plek vir nog ’n kothuis te maak, en het nou nege gaste-eenhede, elk met ’n eie terras. Jy kan onder seil in ’n Safari Tent of Comfort Tent slaap, of die Garden Cottage of Thatched Chalet met lugversorging kies. Namate die lodge groei, wil ons die skaduwee, die plek om buite te sit en die tyd om ons gaste te leer ken, behou."
+    },
+    "community": {
+      "title": "Deel van Ponta do Ouro",
+      "p1": "Ons plaaslike span sorg vir die kamers, die tuin en die kombuis. Ons koop waar moontlik by plaaslike verskaffers. Wanneer gaste vra waar hulle kan duik of eet, verwys ons hulle na die operateurs, restaurante en markte wat ons in die dorp ken."
+    },
+    "table": {
+      "title": "Om ons tafel",
+      "p1": "Ontbyt is by elke verblyf ingesluit en word in die tuin bedien, met vars Mosambiekse brood en eiers van ons eie henne. As jy vroeg gaan duik, vra ons oor ontbyt voor jy vertrek of wanneer jy terugkom.",
+      "p2": "Saans berei ons aandete voor vir gaste wat vooraf bestel. Ons kombuisspan beproef ook nuwe geregte vir die spyskaart, geïnspireer deur maaltye wat ek die beste onthou uit my jare van ekspedisies, toere en safari’s regoor die wêreld organiseer. Ons werk saam deur die resepte en pas dit aan by die bestanddele wat ons hier kan kry.",
+      "linkText": "Lees hoe ontbyt en aandete werk"
+    },
+    "wider": {
+      "title": "Ons werk buite die lodge",
+      "p1": "Deur henne aan te hou en eiers te verkoop, het ons self ervaar wat dit verg om plaaslike kos by klante uit te kry. Daardie ervaring het COOPAgri help vorm, ’n platform wat klein produsente en koöperasies help om hul plaaswerk te organiseer en plaaslike kopers te bereik.",
+      "p2": "By Aldeia Sotiba werk ons aan ’n gasteplaas langs die meer waar besoekers van oor die wêreld kan ontspan en ’n eenvoudiger daaglikse ritme beleef. Ons beplan ook om ons kennis met plaaslike inwoners en studente te deel deur praktiese werk met voedselverbouing, veeteelt, oesverwerking en die bestuur van grond en water, sodat die land op lang termyn produktief bly."
+    },
+    "cta": {
+      "title": "Bly by ons in Ponta do Ouro",
+      "bookButton": "Bekyk tariewe en beskikbaarheid",
+      "viewButton": "Verken die verblyf"
+    }
+  },
+  "zu": {
+    "hero": {
+      "eyebrow": "Indaba yethu · Ponta do Ouro",
+      "title": "Ukusuka esikhungweni sokutshuza kuya elodjini lasengadini",
+      "subtitle": "I-DEVOCEAN Lodge iyindawo yokuhlala ephethwe umndeni enkabeni ye-Ponta do Ouro, eMozambique. Ingadi yethu yasezindaweni ezishisayo iqhele ngamamitha angaba ngu-300 ukusuka ebhishi.",
+      "byline": "NguSean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Isithombe sisazolandelwa",
+      "garden": "Ukubuka ngaphakathi engadini",
+      "origins": "Izinsuku zokuqala zesikhungo sokutshuza",
+      "team": "Ithimba lase-DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Kwaqala kanjani",
+      "p1": "Ngo-2011, indodana yami nomlingani wayo baletha izinto zokusebenza ezivela ebhizinisini lokutshuza eliseduze neKapa baya e-Ponta do Ouro, lapho bathatha khona isikhungo sokutshuza. Ukuphatha leli bhizinisi kwaba nzima kunalokho ababekulindele. Ekupheleni kuka-2014, banquma ukulishiya. Ngathuthela eMozambique ngoDisemba 2015 ngalithatha, ngethemba lokuqhubekisela lo msebenzi phambili.",
+      "p2": "Lobo budlelwano bokuqala nokutshuza nolwandle yibo obaphefumulela igama elithi DEVOCEAN Lodge. Ngokuhamba kwesikhathi, silalela izivakashi futhi sithuthukisa indawo kancane kancane, ukunikeza abantu indawo yokuhlala kwaba umsebenzi wethu omkhulu."
+    },
+    "garden": {
+      "title": "Sakha sizungeze ingadi",
+      "p1": "Izihlahla zesundu nezom-alimondi waseNdiya zazilapha ngaphambi kokwakhiwa kwengxenye enkulu yelodji, futhi sezikhule kakhulu kule minyaka eyishumi edlule. Njengoba senezela izindawo zokuhlala, sasakha sizizungeza. Yingakho amatende, uphahla lotshani nezindlu ezincane eziyindilinga kutholakala phakathi kwezihlahla.",
+      "p2": "Sadiliza i-Safari Tent eyodwa ukuze senzele enye ikotishi indawo, ngakho manje sinezindawo zokuhlala eziyisishiyagalolunye, ngayinye inovulandi wayo. Ungalala ngaphansi kwendwangu ku-Safari Tent noma ku-Comfort Tent, noma ukhethe i-Garden Cottage noma i-Thatched Chalet enomshini wokupholisa umoya. Njengoba ilodji likhula, sifuna ukugcina umthunzi, indawo yokuhlala ngaphandle nesikhathi sokwazi izivakashi zethu."
+    },
+    "community": {
+      "title": "Siyingxenye ye-Ponta do Ouro",
+      "p1": "Ithimba lethu lendawo linakekela amakamelo, ingadi nekhishi. Sithenga kubahlinzeki bendawo noma nini lapho sikwazi khona. Uma izivakashi zibuza ukuthi zingatshuza noma zidle kuphi, sizincoma kubaqhubi bemisebenzi, ezindaweni zokudlela nasezimakethe esizaziyo edolobhaneni."
+    },
+    "table": {
+      "title": "Etafuleni lethu",
+      "p1": "Ukudla kwasekuseni kufakiwe kukho konke ukuhlala futhi kuphakelwa engadini, nesinkwa esisha saseMozambique namaqanda ezinkukhu zethu. Uma uyotshuza ekuseni kakhulu, sicela usibuze ngokudla kwasekuseni ngaphambi kokuhamba noma lapho ubuya.",
+      "p2": "Kusihlwa, siphekela izivakashi ezi-ode kusengaphambili ukudla kwakusihlwa. Ithimba lethu lasekhishini lizama nezitsha ezintsha zemenyu, liphefumulelwe ukudla engikukhumbula kahle eminyakeni yami yokuhlela imikhankaso, izinkambo nama-safari emhlabeni wonke. Sisebenza ndawonye ekuphekeni futhi sikuvumelanisa nezithako esizithola lapha.",
+      "linkText": "Bheka ukuthi ukudla kwasekuseni nokwakusihlwa kusebenza kanjani"
+    },
+    "wider": {
+      "title": "Umsebenzi wethu ongaphandle kwelodji",
+      "p1": "Ukufuya izinkukhu nokuthengisa amaqanda kwasifundisa mathupha ukuthi kudingekani ukuze ukudla kwendawo kufinyelele kumakhasimende. Lokho kwasiza ekwakhiweni kwe-COOPAgri, inkundla esiza abakhiqizi abancane namadlelandawonye ukuhlela umsebenzi wabo wasepulazini nokufinyelela kubathengi bendawo.",
+      "p2": "E-Aldeia Sotiba, sisebenzela ukwakha ipulazi lokwamukela izivakashi elingasechibini, lapho abantu abavela emhlabeni wonke bengaphumula futhi bajabulele impilo yansuku zonke elula. Sihlela nokwabelana esikufundile nabahlali bendawo nabafundi ngokusebenza ndawonye ekutshaleni ukudla, ekufuyeni izilwane, ekucubunguleni isivuno nasekunakekeleni umhlabathi namanzi ukuze umhlaba uqhubeke ukhiqiza ngokuhamba kwesikhathi."
+    },
+    "cta": {
+      "title": "Hlala nathi e-Ponta do Ouro",
+      "bookButton": "Bheka amanani nokutholakala",
+      "viewButton": "Hlola izindawo zokuhlala"
+    }
+  },
+  "sw": {
+    "hero": {
+      "eyebrow": "Historia yetu · Ponta do Ouro",
+      "title": "Kutoka kituo cha kupiga mbizi hadi lodge ya bustanini",
+      "subtitle": "DEVOCEAN Lodge ni lodge inayoendeshwa na familia katikati ya Ponta do Ouro, Msumbiji. Bustani yetu ya kitropiki iko takribani mita 300 kutoka ufukweni.",
+      "byline": "Na Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Picha itaongezwa",
+      "garden": "Mtazamo kuelekea bustanini",
+      "origins": "Siku za mwanzo za kituo cha kupiga mbizi",
+      "team": "Timu ya DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Jinsi ilivyoanza",
+      "p1": "Mwaka 2011, mwanangu na mwenzi wake walileta vifaa kutoka biashara ya kupiga mbizi karibu na Cape Town hadi Ponta do Ouro, ambako walichukua usimamizi wa kituo cha kupiga mbizi. Biashara ilikuwa ngumu zaidi kuendesha kuliko walivyotarajia. Kufikia mwisho wa 2014, walikuwa wameamua kuiacha. Nilihamia Msumbiji Desemba 2015 na kuchukua usimamizi, nikitumaini kuendeleza mradi.",
+      "p2": "Uhusiano huo wa awali na kupiga mbizi pamoja na bahari ndio ulioleta wazo la jina DEVOCEAN Lodge. Kadiri muda ulivyopita, tukisikiliza wageni na kuboresha eneo hatua kwa hatua, kuwapa watu mahali pa kukaa kukawa kazi yetu kuu."
+    },
+    "garden": {
+      "title": "Tulijenga kuizunguka bustani",
+      "p1": "Mitende na mikungu ilikuwepo kabla ya sehemu kubwa ya lodge, na imekua sana katika miaka kumi iliyopita. Tulipoongeza malazi, tulijenga tukizingatia miti hiyo. Hivyo ndivyo mahema, paa za nyasi na nyumba ndogo za mviringo zilivyopata nafasi katikati ya miti.",
+      "p2": "Tuliondoa Safari Tent moja ili kupisha nyumba nyingine, kwa hiyo sasa tuna vitengo tisa vya malazi, kila kimoja kikiwa na baraza lake. Unaweza kulala chini ya turubai katika Safari Tent au Comfort Tent, au kuchagua Garden Cottage au Thatched Chalet yenye kiyoyozi. Lodge inapokua, tunataka kuhifadhi kivuli, nafasi ya kukaa nje na muda wa kuwafahamu wageni wetu."
+    },
+    "community": {
+      "title": "Sehemu ya Ponta do Ouro",
+      "p1": "Timu yetu ya wenyeji hutunza vyumba, bustani na jiko. Tunanunua kutoka kwa wauzaji wa eneo hili kila tunapoweza. Wageni wanapouliza mahali pa kupiga mbizi au kula, tunawaelekeza kwa waendeshaji wa shughuli, migahawa na masoko tunayoyafahamu kijijini."
+    },
+    "table": {
+      "title": "Mezani petu",
+      "p1": "Kifungua kinywa kinajumuishwa katika kila ukaaji na hutolewa bustanini, pamoja na mkate safi wa Msumbiji na mayai kutoka kwa kuku wetu. Ikiwa unatoka mapema kwenda kupiga mbizi, tuulize kuhusu kupata kifungua kinywa kabla ya kuondoka au utakaporudi.",
+      "p2": "Jioni tunaandaa chakula kwa wageni wanaoagiza mapema. Timu yetu ya jikoni pia inajaribu mapishi mapya ya menyu, ikipata msukumo kutoka kwa milo ninayoikumbuka zaidi katika miaka yangu ya kuandaa misafara, ziara na safari za porini duniani kote. Tunafanyia kazi mapishi pamoja na kuyabadilisha kulingana na viungo tunavyoweza kupata hapa.",
+      "linkText": "Angalia jinsi kifungua kinywa na chakula cha jioni vinavyopangwa"
+    },
+    "wider": {
+      "title": "Kazi yetu nje ya lodge",
+      "p1": "Kufuga kuku na kuuza mayai kulitupa uzoefu wa moja kwa moja wa kazi inayohitajika kufikisha chakula cha eneo hili kwa wateja. Uzoefu huo ulisaidia kuunda COOPAgri, jukwaa linalosaidia wazalishaji wadogo na vyama vya ushirika kupanga kazi za mashambani na kuwafikia wanunuzi wa eneo lao.",
+      "p2": "Katika Aldeia Sotiba, tunafanya kazi kuelekea kuanzisha shamba la wageni kando ya ziwa, ambako wageni kutoka duniani kote wanaweza kupunguza kasi ya maisha na kufurahia ratiba rahisi ya kila siku. Pia tunapanga kushiriki tuliyojifunza na wenyeji pamoja na wanafunzi kupitia kazi za vitendo za kukuza chakula, kufuga wanyama, kusindika mavuno na kutunza udongo na maji ili ardhi iendelee kuzalisha kwa muda mrefu."
+    },
+    "cta": {
+      "title": "Kaa nasi Ponta do Ouro",
+      "bookButton": "Angalia bei na upatikanaji",
+      "viewButton": "Gundua malazi"
+    }
+  },
+  "ja-JP": {
+    "hero": {
+      "eyebrow": "私たちの物語 · ポンタ・ド・オウロ",
+      "title": "ダイビングセンターから、庭の中のロッジへ",
+      "subtitle": "DEVOCEAN Lodgeは、モザンビークのポンタ・ド・オウロ中心部にある家族経営のロッジです。熱帯の庭は、ビーチから約300メートルの場所にあります。",
+      "byline": "ショーン（DEVOCEAN Lodge）"
+    },
+    "photos": {
+      "pending": "写真は後日掲載予定",
+      "garden": "庭を見渡す風景",
+      "origins": "ダイビングセンターの創業当時",
+      "team": "DEVOCEAN Lodgeのスタッフ"
+    },
+    "origins": {
+      "title": "始まりの話",
+      "p1": "2011年、息子とそのパートナーが、ケープタウン近郊のダイビング事業で使っていた器材をポンタ・ド・オウロへ運び、ここでダイビングセンターを引き継ぎました。しかし、経営は予想以上に難しく、2014年末には手を引くことを決めました。私は2015年12月にモザンビークへ移り、この取り組みを続けたいとの思いから事業を引き継ぎました。",
+      "p2": "その頃のダイビングと海とのつながりから、DEVOCEAN Lodgeという名前が生まれました。お客様の声に耳を傾け、少しずつ施設を整えるうちに、滞在する場所を提供することが私たちの主な仕事になっていきました。"
+    },
+    "garden": {
+      "title": "庭を生かして建ててきました",
+      "p1": "ヤシやモモタマナの木々は、ロッジの多くの建物よりも前からここにあり、この10年ほどで大きく育ちました。宿泊施設を増やす際には、それらの木々を避けて建ててきました。こうして、テントや茅葺き屋根、小さな円形の家々が木々の間に並ぶようになりました。",
+      "p2": "新しいコテージの場所を確保するためにSafari Tentを1棟取り外し、現在は専用テラス付きの宿泊ユニットが9棟あります。テント泊を楽しめるSafari TentやComfort Tentのほか、エアコン付きのGarden CottageやThatched Chaletも選べます。ロッジが成長しても、木陰、外でくつろげる空間、そしてお客様と知り合う時間を大切にしていきたいと思っています。"
+    },
+    "community": {
+      "title": "ポンタ・ド・オウロの一員として",
+      "p1": "地元のスタッフが客室、庭、キッチンを支えています。仕入れも、できる限り地元の業者から行っています。ダイビングや食事について尋ねられたら、村で私たちが知っている事業者やレストラン、市場をご紹介しています。"
+    },
+    "table": {
+      "title": "私たちの食卓を囲んで",
+      "p1": "すべてのご宿泊に朝食が含まれています。庭で、新鮮なモザンビークのパンと自分たちで飼っている鶏の卵をお出しします。早朝のダイビングに出かける方は、出発前または戻ってからの朝食についてご相談ください。",
+      "p2": "夜は、事前にご注文いただいたお客様のために夕食を作ります。キッチンのスタッフと新しいメニューも試しています。長年、世界各地の遠征やツアー、サファリを企画してきた中で、とりわけ記憶に残った食事がそのヒントです。一緒にレシピを検討し、ここで手に入る食材に合わせて工夫しています。",
+      "linkText": "朝食と夕食について詳しく見る"
+    },
+    "wider": {
+      "title": "ロッジの外での取り組み",
+      "p1": "鶏を育て、卵を販売したことで、地元の食べ物をお客様に届けるまでに何が必要かを実際に学びました。その経験がCOOPAgriの構想に生かされています。小規模生産者や協同組合が農作業を整理し、地元の買い手につながるためのプラットフォームです。",
+      "p2": "Aldeia Sotibaでは、湖畔のゲストファームの実現に向けて取り組んでいます。世界各地からの訪問者が歩みを緩め、もっと素朴な日常のリズムを体験できる場所を目指しています。また、食べ物の栽培、家畜の飼育、収穫物の加工、土地の生産力を長く保つための土壌・水管理など、実践的な活動を通して、学んだことを地域の住民や学生と分かち合う計画です。"
+    },
+    "cta": {
+      "title": "ポンタ・ド・オウロで私たちのロッジへ",
+      "bookButton": "料金と空室を確認",
+      "viewButton": "宿泊施設を見る"
+    }
+  },
+  "zh-CN": {
+    "hero": {
+      "eyebrow": "我们的故事 · 蓬塔杜奥罗",
+      "title": "从潜水中心到花园旅舍",
+      "subtitle": "DEVOCEAN Lodge是一家位于莫桑比克蓬塔杜奥罗中心的家庭经营旅舍。我们的热带花园距离海滩约300米。",
+      "byline": "作者：Sean，DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "照片待添加",
+      "garden": "望向花园",
+      "origins": "潜水中心的早期时光",
+      "team": "DEVOCEAN Lodge员工团队"
+    },
+    "origins": {
+      "title": "故事的开始",
+      "p1": "2011年，我儿子和他的伴侣把开普敦附近一家潜水项目的设备带到蓬塔杜奥罗，在这里接手了一家潜水中心。经营这门生意比他们预想的更难。到2014年底，他们决定退出。我于2015年12月搬到莫桑比克并接手了业务，希望能让这个项目继续下去。",
+      "p2": "DEVOCEAN Lodge的名字就源于早年与潜水和海洋的这份联系。随着时间推移，我们倾听客人的意见，一点一点改善这里，为人们提供住宿逐渐成为我们的主要工作。"
+    },
+    "garden": {
+      "title": "围绕花园而建",
+      "p1": "在旅舍的大部分建筑出现之前，棕榈树和榄仁树就已经在这里了，过去十年间它们长大了许多。增加住宿空间时，我们尽量绕开这些树木建造。于是，帐篷、茅草屋顶和小圆屋便安放在了树木之间。",
+      "p2": "我们拆除了一顶Safari Tent，为另一间小屋腾出空间，因此现在共有九个住宿单元，每个都有自己的露台。您可以选择在Safari Tent或Comfort Tent里体验帐篷住宿，也可以入住配有空调的Garden Cottage或Thatched Chalet。随着旅舍发展，我们希望保留树荫、户外休憩的空间，以及与客人相识交流的时间。"
+    },
+    "community": {
+      "title": "蓬塔杜奥罗的一部分",
+      "p1": "我们的本地团队负责客房、花园和厨房。只要条件允许，我们就向当地供应商采购。客人询问在哪里潜水或用餐时，我们会推荐村里自己熟悉的活动运营商、餐馆和市场。"
+    },
+    "table": {
+      "title": "围坐在我们的餐桌旁",
+      "p1": "每次入住都包含早餐，在花园中享用，供应新鲜的莫桑比克面包和自家母鸡产的鸡蛋。如果您要一早出发潜水，可以向我们咨询出发前或返回后用早餐的安排。",
+      "p2": "晚上，我们为提前点餐的住客准备晚餐。厨房团队也在尝试为菜单开发新菜，灵感来自我多年来在世界各地组织探险、旅行和野生动物游览时最难忘的餐食。我们一起研究食谱，再根据这里能找到的食材加以调整。",
+      "linkText": "了解早餐和晚餐的安排"
+    },
+    "wider": {
+      "title": "旅舍之外的工作",
+      "p1": "饲养母鸡和销售鸡蛋，让我们亲身了解将本地食物送到顾客手中需要付出哪些努力。这段经历帮助形成了COOPAgri的平台构想，协助小型生产者和合作社安排农务，并接触本地买家。",
+      "p2": "在Aldeia Sotiba，我们正朝着建设湖畔客用农场的目标努力，希望世界各地的访客能在这里放慢脚步，体验更简单的日常生活节奏。我们还计划通过种植粮食、饲养动物、加工收成，以及管理土壤和水资源等实践活动，与当地居民和学生分享所学，让土地长久保持生产力。"
+    },
+    "cta": {
+      "title": "来蓬塔杜奥罗与我们小住",
+      "bookButton": "查看价格与空房",
+      "viewButton": "了解住宿选择"
+    }
+  },
+  "ru": {
+    "hero": {
+      "eyebrow": "Наша история · Понта-ду-Ору",
+      "title": "От дайв-центра до лоджа в саду",
+      "subtitle": "DEVOCEAN Lodge — семейный лодж в самом сердце Понта-ду-Ору, Мозамбик. Наш тропический сад находится примерно в 300 метрах от пляжа.",
+      "byline": "Шон, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Фотография появится позже",
+      "garden": "Взгляд в сад",
+      "origins": "Первые годы дайв-центра",
+      "team": "Команда DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Как всё начиналось",
+      "p1": "В 2011 году мой сын и его партнёрша привезли в Понта-ду-Ору оборудование из дайвинг-проекта неподалёку от Кейптауна и взяли здесь в управление дайв-центр. Вести дело оказалось труднее, чем они ожидали. К концу 2014 года они решили отойти от него. В декабре 2015 года я переехал в Мозамбик и принял управление, надеясь сохранить проект.",
+      "p2": "Именно эта ранняя связь с дайвингом и океаном вдохновила название DEVOCEAN Lodge. Со временем, прислушиваясь к гостям и понемногу улучшая территорию, мы сделали размещение гостей своим основным делом."
+    },
+    "garden": {
+      "title": "Мы строили вокруг сада",
+      "p1": "Пальмы и индийские миндальные деревья росли здесь ещё до появления большей части лоджа и заметно подросли за последнее десятилетие. Добавляя новые места для проживания, мы обходили деревья. Так среди них появились палатки, соломенные крыши и небольшие круглые домики.",
+      "p2": "Мы разобрали одну Safari Tent, чтобы освободить место для ещё одного коттеджа, и теперь у нас девять гостевых объектов, каждый со своей террасой. Можно спать под парусиной в Safari Tent или Comfort Tent либо выбрать Garden Cottage или Thatched Chalet с кондиционером. По мере развития лоджа мы хотим сохранить тень, пространство для отдыха на воздухе и время, чтобы знакомиться с нашими гостями."
+    },
+    "community": {
+      "title": "Часть Понта-ду-Ору",
+      "p1": "Наша местная команда ухаживает за комнатами, садом и кухней. По возможности мы закупаем продукты и товары у местных поставщиков. Когда гости спрашивают, где понырять или поесть, мы рекомендуем знакомых нам организаторов, рестораны и рынки в посёлке."
+    },
+    "table": {
+      "title": "За нашим столом",
+      "p1": "Завтрак включён в каждое проживание и подаётся в саду: свежий мозамбикский хлеб и яйца от наших собственных кур. Если вы отправляетесь на раннее погружение, спросите нас о завтраке до отъезда или после возвращения.",
+      "p2": "По вечерам мы готовим ужин для гостей, заказавших его заранее. Наша кухонная команда также пробует новые блюда для меню, вдохновлённые едой, которая особенно запомнилась мне за годы организации экспедиций, туров и сафари по всему миру. Мы вместе работаем над рецептами и адаптируем их к ингредиентам, которые можем найти здесь.",
+      "linkText": "Узнайте, как организованы завтраки и ужины"
+    },
+    "wider": {
+      "title": "Наша работа за пределами лоджа",
+      "p1": "Разведение кур и продажа яиц позволили нам на собственном опыте понять, что нужно, чтобы местные продукты попали к покупателям. Этот опыт помог сформировать COOPAgri — платформу, которая помогает небольшим производителям и кооперативам организовывать сельскохозяйственную работу и находить местных покупателей.",
+      "p2": "В Aldeia Sotiba мы работаем над созданием гостевой фермы у озера, где посетители со всего мира смогут замедлиться и почувствовать более простой ритм повседневной жизни. Мы также планируем делиться полученными знаниями с местными жителями и студентами через практическую работу по выращиванию продуктов, разведению животных, переработке урожая и управлению почвой и водой, чтобы земля оставалась плодородной в долгосрочной перспективе."
+    },
+    "cta": {
+      "title": "Остановитесь у нас в Понта-ду-Ору",
+      "bookButton": "Посмотреть цены и наличие мест",
+      "viewButton": "Узнать о вариантах проживания"
+    }
+  },
+  "cs": {
+    "hero": {
+      "eyebrow": "Náš příběh · Ponta do Ouro",
+      "title": "Od potápěčského centra k lodge v zahradě",
+      "subtitle": "DEVOCEAN Lodge je rodinné ubytování v srdci Ponta do Ouro v Mosambiku. Naše tropická zahrada leží přibližně 300 metrů od pláže.",
+      "byline": "Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografii doplníme",
+      "garden": "Pohled do zahrady",
+      "origins": "Začátky potápěčského centra",
+      "team": "Tým DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Jak to začalo",
+      "p1": "V roce 2011 přivezli můj syn a jeho partnerka do Ponta do Ouro vybavení z potápěčského podniku poblíž Kapského Města a převzali zde potápěčské centrum. Vést podnik se ukázalo být těžší, než čekali. Koncem roku 2014 se rozhodli odejít. V prosinci 2015 jsem se přestěhoval do Mosambiku a převzal vedení v naději, že projekt udržím v chodu.",
+      "p2": "Právě toto počáteční spojení s potápěním a oceánem inspirovalo název DEVOCEAN Lodge. Postupně jsme naslouchali hostům a po malých krocích zlepšovali areál. Poskytování místa k pobytu se tak stalo naší hlavní činností."
+    },
+    "garden": {
+      "title": "Stavěli jsme kolem zahrady",
+      "p1": "Palmy a indické mandlovníky tu byly dřív než velká část lodge a za posledních deset let výrazně vyrostly. Při přidávání ubytování jsme stavěli kolem nich. Tak se stany, doškové střechy a malé kruhové domky ocitly mezi stromy.",
+      "p2": "Jeden Safari Tent jsme odstranili, abychom udělali místo další chatce. Dnes proto máme devět ubytovacích jednotek, každou s vlastní terasou. Můžete spát pod plátnem v Safari Tent nebo Comfort Tent, nebo si vybrat klimatizovaný Garden Cottage či Thatched Chalet. I když se lodge rozrůstá, chceme zachovat stín, prostor k venkovnímu posezení a čas na poznávání našich hostů."
+    },
+    "community": {
+      "title": "Součást Ponta do Ouro",
+      "p1": "Náš místní tým se stará o pokoje, zahradu a kuchyni. Kdykoli můžeme, nakupujeme od místních dodavatelů. Když se hosté ptají, kde se potápět nebo najíst, doporučujeme jim provozovatele, restaurace a trhy, které v obci známe."
+    },
+    "table": {
+      "title": "U našeho stolu",
+      "p1": "Snídaně je součástí každého pobytu a podává se v zahradě, s čerstvým mosambickým chlebem a vejci od našich slepic. Pokud vyrážíte brzy na potápění, zeptejte se nás na snídani před odjezdem nebo po návratu.",
+      "p2": "Večer připravujeme večeři pro hosty, kteří si ji objednají předem. Náš kuchyňský tým také zkouší nová jídla do nabídky, inspirovaná pokrmy, na které nejraději vzpomínám z let, kdy jsem organizoval expedice, zájezdy a safari po celém světě. Recepty společně zkoušíme a upravujeme podle surovin, které tu najdeme.",
+      "linkText": "Zjistěte, jak fungují snídaně a večeře"
+    },
+    "wider": {
+      "title": "Naše práce mimo lodge",
+      "p1": "Chov slepic a prodej vajec nám daly přímou zkušenost s tím, co obnáší dostat místní potraviny k zákazníkům. Tato zkušenost pomohla utvářet COOPAgri, platformu, která pomáhá drobným producentům a družstvům organizovat práci na farmě a oslovovat místní kupující.",
+      "p2": "V Aldeia Sotiba pracujeme na vzniku hostinské farmy u jezera, kde by návštěvníci z celého světa mohli zpomalit a poznat jednodušší rytmus každodenního života. Plánujeme také sdílet získané zkušenosti s místními obyvateli a studenty prostřednictvím praktické práce při pěstování potravin, chovu zvířat, zpracování úrody a hospodaření s půdou a vodou, aby krajina zůstala dlouhodobě produktivní."
+    },
+    "cta": {
+      "title": "Ubytujte se u nás v Ponta do Ouro",
+      "bookButton": "Zjistit ceny a dostupnost",
+      "viewButton": "Prohlédnout ubytování"
+    }
+  },
+  "hr": {
+    "hero": {
+      "eyebrow": "Naša priča · Ponta do Ouro",
+      "title": "Od ronilačkog centra do lodgea u vrtu",
+      "subtitle": "DEVOCEAN Lodge obiteljski je smještaj u srcu mjesta Ponta do Ouro u Mozambiku. Naš tropski vrt udaljen je oko 300 metara od plaže.",
+      "byline": "Piše Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografija stiže uskoro",
+      "garden": "Pogled u vrt",
+      "origins": "Prvi dani ronilačkog centra",
+      "team": "Tim DEVOCEAN Lodgea"
+    },
+    "origins": {
+      "title": "Kako je sve počelo",
+      "p1": "Godine 2011. moj sin i njegova partnerica donijeli su opremu iz ronilačkog pothvata blizu Cape Towna u Ponta do Ouro, gdje su preuzeli ronilački centar. Vođenje posla pokazalo se težim nego što su očekivali. Krajem 2014. odlučili su odustati. U prosincu 2015. preselio sam se u Mozambik i preuzeo posao, nadajući se da ću nastaviti projekt.",
+      "p2": "Ta rana povezanost s ronjenjem i oceanom nadahnula je naziv DEVOCEAN Lodge. S vremenom smo slušali goste i pomalo uređivali imanje, pa nam je pružanje mjesta za boravak postalo glavni posao."
+    },
+    "garden": {
+      "title": "Gradili smo oko vrta",
+      "p1": "Palme i indijski bademi bili su ovdje prije velikog dijela lodgea, a tijekom proteklog desetljeća znatno su narasli. Dodajući smještaj, gradili smo oko njih. Tako su šatori, slamnati krovovi i male okrugle kućice našli svoje mjesto među stablima.",
+      "p2": "Uklonili smo jedan Safari Tent kako bismo napravili mjesta za još jednu kućicu, pa sada imamo devet smještajnih jedinica, svaku s vlastitom terasom. Možete spavati pod platnom u Safari Tentu ili Comfort Tentu ili odabrati klimatizirani Garden Cottage ili Thatched Chalet. Dok lodge raste, želimo sačuvati hlad, prostor za sjedenje na otvorenom i vrijeme za upoznavanje gostiju."
+    },
+    "community": {
+      "title": "Dio Ponta do Oura",
+      "p1": "Naš lokalni tim brine se o sobama, vrtu i kuhinji. Kad god možemo, kupujemo od lokalnih dobavljača. Kada gosti pitaju gdje roniti ili jesti, upućujemo ih na organizatore, restorane i tržnice koje poznajemo u mjestu."
+    },
+    "table": {
+      "title": "Za našim stolom",
+      "p1": "Doručak je uključen u svaki boravak i poslužuje se u vrtu, uz svježi mozambički kruh i jaja naših kokoši. Ako rano krećete na ronjenje, pitajte nas za doručak prije odlaska ili nakon povratka.",
+      "p2": "Navečer pripremamo večeru za goste koji naruče unaprijed. Naš kuhinjski tim isprobava i nova jela za jelovnik, nadahnuta obrocima kojih se najbolje sjećam iz godina organiziranja ekspedicija, putovanja i safarija širom svijeta. Zajedno razrađujemo recepte i prilagođavamo ih sastojcima koje ovdje možemo pronaći.",
+      "linkText": "Saznajte kako organiziramo doručak i večeru"
+    },
+    "wider": {
+      "title": "Naš rad izvan lodgea",
+      "p1": "Uzgoj kokoši i prodaja jaja dali su nam izravno iskustvo u tome što je potrebno da lokalna hrana stigne do kupaca. To je iskustvo pomoglo oblikovati COOPAgri, platformu koja malim proizvođačima i zadrugama pomaže organizirati rad na gospodarstvu i doći do lokalnih kupaca.",
+      "p2": "U Aldeia Sotiba radimo na stvaranju gospodarstva za goste uz jezero, gdje bi posjetitelji iz cijelog svijeta mogli usporiti i doživjeti jednostavniji ritam svakodnevice. Također planiramo dijeliti naučeno s lokalnim stanovništvom i studentima kroz praktičan rad u uzgoju hrane i životinja, preradi uroda te upravljanju tlom i vodom, kako bi zemlja dugoročno ostala produktivna."
+    },
+    "cta": {
+      "title": "Odsjednite kod nas u Ponta do Ouru",
+      "bookButton": "Provjerite cijene i raspoloživost",
+      "viewButton": "Istražite smještaj"
+    }
+  },
+  "ro": {
+    "hero": {
+      "eyebrow": "Povestea noastră · Ponta do Ouro",
+      "title": "De la un centru de scufundări la un lodge în grădină",
+      "subtitle": "DEVOCEAN Lodge este o unitate de cazare de familie în inima localității Ponta do Ouro, Mozambic. Grădina noastră tropicală se află la aproximativ 300 de metri de plajă.",
+      "byline": "De Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografie în curând",
+      "garden": "O privire spre grădină",
+      "origins": "Primii ani ai centrului de scufundări",
+      "team": "Echipa DEVOCEAN Lodge"
+    },
+    "origins": {
+      "title": "Cum a început totul",
+      "p1": "În 2011, fiul meu și partenera sa au adus în Ponta do Ouro echipamente de la o afacere de scufundări din apropiere de Cape Town și au preluat aici un centru de scufundări. Administrarea afacerii s-a dovedit mai dificilă decât se așteptau. La sfârșitul lui 2014 au decis să se retragă. M-am mutat în Mozambic în decembrie 2015 și am preluat afacerea, sperând să pot continua proiectul.",
+      "p2": "Acea legătură timpurie cu scufundările și oceanul a inspirat numele DEVOCEAN Lodge. Cu timpul, ascultând oaspeții și îmbunătățind proprietatea puțin câte puțin, oferirea unui loc de cazare a devenit activitatea noastră principală."
+    },
+    "garden": {
+      "title": "Am construit în jurul grădinii",
+      "p1": "Palmierii și migdalii indieni erau aici înaintea unei mari părți a lodge-ului și au crescut mult în ultimul deceniu. Când am adăugat spații de cazare, am construit în jurul lor. Așa au ajuns corturile, acoperișurile de stuf și căsuțele rotunde printre copaci.",
+      "p2": "Am demontat un Safari Tent pentru a face loc încă unei căsuțe, așa că acum avem nouă unități de cazare, fiecare cu terasa sa. Puteți dormi sub pânză într-un Safari Tent sau Comfort Tent, ori puteți alege Garden Cottage sau Thatched Chalet cu aer condiționat. Pe măsură ce lodge-ul crește, vrem să păstrăm umbra, spațiul de stat afară și timpul de a ne cunoaște oaspeții."
+    },
+    "community": {
+      "title": "Parte din Ponta do Ouro",
+      "p1": "Echipa noastră locală se ocupă de camere, grădină și bucătărie. Cumpărăm de la furnizori locali ori de câte ori putem. Când oaspeții întreabă unde să se scufunde sau să mănânce, îi îndrumăm spre operatorii, restaurantele și piețele pe care le cunoaștem în localitate."
+    },
+    "table": {
+      "title": "În jurul mesei noastre",
+      "p1": "Micul dejun este inclus în fiecare sejur și se servește în grădină, cu pâine mozambicană proaspătă și ouă de la găinile noastre. Dacă plecați devreme la scufundări, întrebați-ne despre micul dejun înainte de plecare sau la întoarcere.",
+      "p2": "Seara pregătim cina pentru oaspeții care comandă în avans. Echipa noastră din bucătărie încearcă și preparate noi pentru meniu, inspirate de mesele pe care mi le amintesc cel mai bine din anii în care am organizat expediții, excursii și safari în întreaga lume. Lucrăm împreună la rețete și le adaptăm ingredientelor pe care le putem găsi aici.",
+      "linkText": "Aflați cum organizăm micul dejun și cina"
+    },
+    "wider": {
+      "title": "Activitatea noastră dincolo de lodge",
+      "p1": "Creșterea găinilor și vânzarea ouălor ne-au oferit experiență directă despre ce presupune aducerea alimentelor locale la clienți. Această experiență a contribuit la formarea COOPAgri, o platformă care ajută micii producători și cooperativele să își organizeze munca agricolă și să ajungă la cumpărătorii locali.",
+      "p2": "La Aldeia Sotiba lucrăm pentru a crea o fermă cu cazare lângă lac, unde vizitatori din întreaga lume să poată încetini ritmul și să trăiască un cotidian mai simplu. De asemenea, plănuim să împărtășim ce am învățat cu localnicii și studenții, prin activități practice de cultivare a hranei, creștere a animalelor, prelucrare a recoltelor și gestionare a solului și apei, astfel încât pământul să rămână productiv în timp."
+    },
+    "cta": {
+      "title": "Stați la noi în Ponta do Ouro",
+      "bookButton": "Verificați tarifele și disponibilitatea",
+      "viewButton": "Descoperiți cazarea"
+    }
+  },
+  "sr": {
+    "hero": {
+      "eyebrow": "Naša priča · Ponta do Ouro",
+      "title": "Od ronilačkog centra do lodgea u bašti",
+      "subtitle": "DEVOCEAN Lodge je porodični smeštaj u srcu mesta Ponta do Ouro u Mozambiku. Naša tropska bašta nalazi se oko 300 metara od plaže.",
+      "byline": "Piše Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotografija stiže uskoro",
+      "garden": "Pogled u baštu",
+      "origins": "Prvi dani ronilačkog centra",
+      "team": "Tim DEVOCEAN Lodgea"
+    },
+    "origins": {
+      "title": "Kako je sve počelo",
+      "p1": "Godine 2011. moj sin i njegova partnerka doneli su opremu iz ronilačkog poduhvata blizu Kejptauna u Ponta do Ouro, gde su preuzeli ronilački centar. Vođenje posla pokazalo se težim nego što su očekivali. Krajem 2014. odlučili su da odustanu. U decembru 2015. preselio sam se u Mozambik i preuzeo posao, nadajući se da ću nastaviti projekat.",
+      "p2": "Ta rana povezanost s ronjenjem i okeanom nadahnula je naziv DEVOCEAN Lodge. Vremenom smo slušali goste i pomalo uređivali imanje, pa nam je pružanje mesta za boravak postalo glavni posao."
+    },
+    "garden": {
+      "title": "Gradili smo oko bašte",
+      "p1": "Palme i indijski bademi bili su ovde pre velikog dela lodgea i tokom protekle decenije znatno su porasli. Dodajući smeštaj, gradili smo oko njih. Tako su šatori, slamnati krovovi i male okrugle kućice našli svoje mesto među drvećem.",
+      "p2": "Uklonili smo jedan Safari Tent da bismo napravili mesta za još jednu kućicu, pa sada imamo devet smeštajnih jedinica, svaku sa sopstvenom terasom. Možete spavati pod platnom u Safari Tentu ili Comfort Tentu ili odabrati klimatizovani Garden Cottage ili Thatched Chalet. Dok lodge raste, želimo da sačuvamo hlad, prostor za sedenje napolju i vreme za upoznavanje gostiju."
+    },
+    "community": {
+      "title": "Deo Ponta do Oura",
+      "p1": "Naš lokalni tim brine o sobama, bašti i kuhinji. Kad god možemo, kupujemo od lokalnih dobavljača. Kada gosti pitaju gde da rone ili jedu, upućujemo ih na organizatore, restorane i pijace koje poznajemo u mestu."
+    },
+    "table": {
+      "title": "Za našim stolom",
+      "p1": "Doručak je uključen u svaki boravak i služi se u bašti, uz svež mozambički hleb i jaja naših kokošaka. Ako rano krećete na ronjenje, pitajte nas za doručak pre polaska ili po povratku.",
+      "p2": "Uveče pripremamo večeru za goste koji naruče unapred. Naš kuhinjski tim isprobava i nova jela za jelovnik, inspirisana obrocima kojih se najbolje sećam iz godina organizovanja ekspedicija, putovanja i safarija širom sveta. Zajedno razrađujemo recepte i prilagođavamo ih sastojcima koje ovde možemo da pronađemo.",
+      "linkText": "Saznajte kako organizujemo doručak i večeru"
+    },
+    "wider": {
+      "title": "Naš rad izvan lodgea",
+      "p1": "Uzgoj kokošaka i prodaja jaja dali su nam neposredno iskustvo u tome šta je potrebno da lokalna hrana stigne do kupaca. To iskustvo je pomoglo da nastane COOPAgri, platforma koja malim proizvođačima i zadrugama pomaže da organizuju rad na gazdinstvu i dođu do lokalnih kupaca.",
+      "p2": "U Aldeia Sotiba radimo na stvaranju gazdinstva za goste pored jezera, gde bi posetioci iz celog sveta mogli da uspore i iskuse jednostavniji ritam svakodnevice. Takođe planiramo da delimo naučeno sa lokalnim stanovništvom i studentima kroz praktičan rad u uzgoju hrane i životinja, preradi letine i upravljanju zemljištem i vodom, kako bi zemlja dugoročno ostala produktivna."
+    },
+    "cta": {
+      "title": "Odsednite kod nas u Ponta do Ouru",
+      "bookButton": "Proverite cene i raspoloživost",
+      "viewButton": "Istražite smeštaj"
+    }
+  },
+  "tr": {
+    "hero": {
+      "eyebrow": "Hikâyemiz · Ponta do Ouro",
+      "title": "Bir dalış merkezinden bahçe içindeki bir konaklama yerine",
+      "subtitle": "DEVOCEAN Lodge, Mozambik’in Ponta do Ouro kasabasının merkezinde aile tarafından işletilen bir konaklama yeridir. Tropik bahçemiz plaja yaklaşık 300 metre uzaklıktadır.",
+      "byline": "Sean, DEVOCEAN Lodge"
+    },
+    "photos": {
+      "pending": "Fotoğraf eklenecek",
+      "garden": "Bahçeye bir bakış",
+      "origins": "Dalış merkezinin ilk yılları",
+      "team": "DEVOCEAN Lodge ekibi"
+    },
+    "origins": {
+      "title": "Her şey nasıl başladı",
+      "p1": "2011’de oğlum ve partneri, Cape Town yakınlarındaki bir dalış girişiminin ekipmanlarını Ponta do Ouro’ya getirerek burada bir dalış merkezini devraldı. İşletmeyi yönetmek beklediklerinden daha zor çıktı. 2014’ün sonunda ayrılmaya karar verdiler. Aralık 2015’te Mozambik’e taşındım ve projeyi sürdürmek umuduyla işletmeyi devraldım.",
+      "p2": "Dalış ve okyanusla kurulan bu ilk bağ, DEVOCEAN Lodge adına ilham verdi. Zamanla misafirleri dinleyip tesisi adım adım geliştirirken insanlara kalacak bir yer sunmak asıl işimiz hâline geldi."
+    },
+    "garden": {
+      "title": "Bahçenin etrafına inşa ettik",
+      "p1": "Palmiyeler ve Hint bademi ağaçları, tesisin büyük bölümü yapılmadan önce de buradaydı ve son on yılda epey büyüdüler. Yeni konaklama birimleri eklerken ağaçların etrafına inşa ettik. Çadırlar, saz çatılar ve küçük yuvarlak evler böylece ağaçların arasına yerleşti.",
+      "p2": "Bir başka kır evine yer açmak için bir Safari Tent’i kaldırdık; bu nedenle artık her biri kendi terasına sahip dokuz konaklama birimimiz var. Safari Tent veya Comfort Tent’te çadır bezi altında uyuyabilir ya da klimalı Garden Cottage veya Thatched Chalet’yi seçebilirsiniz. Tesis büyürken gölgeyi, dışarıda oturacak alanları ve misafirlerimizi tanımaya ayırdığımız zamanı korumak istiyoruz."
+    },
+    "community": {
+      "title": "Ponta do Ouro’nun bir parçası",
+      "p1": "Yerel ekibimiz odalarla, bahçeyle ve mutfakla ilgileniyor. Mümkün olduğunca yerel tedarikçilerden alışveriş yapıyoruz. Misafirler nerede dalış yapabileceklerini veya yemek yiyebileceklerini sorduğunda kasabada tanıdığımız işletmecileri, restoranları ve pazarları öneriyoruz."
+    },
+    "table": {
+      "title": "Soframızın etrafında",
+      "p1": "Kahvaltı her konaklamaya dahildir ve bahçede, taze Mozambik ekmeği ve kendi tavuklarımızın yumurtalarıyla servis edilir. Erken dalışa çıkacaksanız ayrılmadan önce veya döndüğünüzde kahvaltı yapma imkânını bize sorun.",
+      "p2": "Akşamları, önceden sipariş veren misafirler için akşam yemeği hazırlıyoruz. Mutfak ekibimiz menü için yeni yemekler de deniyor. Bunlar, dünyanın dört bir yanında keşif gezileri, turlar ve safariler düzenlediğim yıllardan en iyi hatırladığım yemeklerden ilham alıyor. Tarifleri birlikte çalışıyor ve burada bulabildiğimiz malzemelere uyarlıyoruz.",
+      "linkText": "Kahvaltı ve akşam yemeğinin nasıl işlediğini öğrenin"
+    },
+    "wider": {
+      "title": "Tesis dışındaki çalışmalarımız",
+      "p1": "Tavuk yetiştirmek ve yumurta satmak, yerel gıdayı müşterilere ulaştırmak için neler gerektiğini doğrudan deneyimlememizi sağladı. Bu deneyim, küçük üreticilerin ve kooperatiflerin tarım işlerini düzenlemesine ve yerel alıcılara ulaşmasına yardımcı olan COOPAgri platformunun şekillenmesine katkıda bulundu.",
+      "p2": "Aldeia Sotiba’da, dünyanın dört bir yanından gelen ziyaretçilerin yavaşlayıp daha sade bir günlük yaşamı deneyimleyebileceği, göl kenarında bir misafir çiftliği kurmak için çalışıyoruz. Ayrıca gıda yetiştirme, hayvan bakımı, hasadı işleme ve toprağın uzun vadede verimli kalması için toprak ve su yönetimi gibi uygulamalı çalışmalarla öğrendiklerimizi yerel halk ve öğrencilerle paylaşmayı planlıyoruz."
+    },
+    "cta": {
+      "title": "Ponta do Ouro’da bizimle konaklayın",
+      "bookButton": "Fiyatları ve müsaitliği kontrol edin",
+      "viewButton": "Konaklama seçeneklerini keşfedin"
+    }
+  }
+}
