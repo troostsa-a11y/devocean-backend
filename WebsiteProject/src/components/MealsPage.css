@@ -158,6 +158,45 @@
 .meals-page .section p:last-child { margin-bottom: 0; }
 .meals-page .section p strong { color: #1f2937; }
 
+/* Fresh-egg breakfast feature */
+.meals-page .breakfast-eggs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  margin: 1.5rem 0;
+  background: #fff;
+  border: 1px solid rgba(158,75,19,0.2);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.meals-page .breakfast-eggs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.meals-page .breakfast-eggs-copy {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.meals-page .breakfast-eggs h3 {
+  color: #9e4b13;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .meals-page .breakfast-eggs {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+
+  .meals-page .breakfast-eggs-copy { padding: 2rem; }
+}
+
 /* Grid */
 .meals-page .grid-2 {
   display: grid;

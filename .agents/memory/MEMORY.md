@@ -67,3 +67,4 @@
 - [Linked-secret visibility](linked-secret-visibility.md) — missing secret metadata alone does not establish that an Account Secret is unlinked; confirm the app link before recreating a duplicate.
 - [KAYAK Travel Award](property-awards.md) — owner disabled both the badge and backlink due to lack of reciprocal value; do not reintroduce them.
 - [Breakfast bread identity](breakfast-bread.md) — owner identifies breakfast bread as Mozambican pãozinho, not Portuguese bread.
+- [Breakfast eggs provenance](breakfast-eggs.md) — daily fresh breakfast eggs come from DEVOCEAN's own indigenous chickens; no husbandry certifications were specified.
