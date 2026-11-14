@@ -93,32 +93,35 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
           <hr className="divider" />
 
           {/* Breakfast */}
-          <section className="section" aria-labelledby="breakfast-title">
-            <h2 className="section-title" id="breakfast-title">
-              <span>{g(t, 'breakfast.title', 'Breakfast in the Garden')}</span>
-              <span className="badge">{g(t, 'breakfast.badge', 'Included')}</span>
-            </h2>
-            <p dangerouslySetInnerHTML={{ __html: g(t, 'breakfast.p1', 'Breakfast is <strong>included in your accommodation rate</strong> and is normally served between 07:30 and 11:00 in the tropical garden.') }} />
-            <p>{g(t, 'breakfast.p2', 'Guests can choose from our breakfast menu, with both cooked and lighter options. Fresh Mozambican Baquette (Pãozinho) is served daily, accompanied by coffee, tea or hot chocolate.')}</p>
-            <div className="breakfast-eggs" aria-labelledby="breakfast-eggs-title">
+          <section className="section breakfast-layout" aria-labelledby="breakfast-title">
+            <div className="breakfast-main">
+              <h2 className="section-title" id="breakfast-title">
+                <span>{g(t, 'breakfast.title', 'Breakfast in the Garden')}</span>
+                <span className="badge">{g(t, 'breakfast.badge', 'Included')}</span>
+              </h2>
+              <p dangerouslySetInnerHTML={{ __html: g(t, 'breakfast.p1', 'Breakfast is <strong>included in your accommodation rate</strong> and is normally served between 07:30 and 11:00 in the tropical garden.') }} />
+              <p>{g(t, 'breakfast.p2', 'Guests can choose from our breakfast menu, with both cooked and lighter options. Fresh Mozambican Baquette (Pãozinho) is served daily, accompanied by coffee, tea or hot chocolate.')}</p>
               <img
+                className="breakfast-photo"
                 src="/photos/breakfast-indigenous-chickens-1200.webp"
                 srcSet="/photos/breakfast-indigenous-chickens-600.webp 600w, /photos/breakfast-indigenous-chickens-1200.webp 1200w"
-                sizes="(min-width: 1100px) 540px, (min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1100px) 510px, (min-width: 900px) 50vw, 100vw"
                 alt={g(t, 'breakfast.eggsAlt', 'Our indigenous chickens with their fresh eggs at DEVOCEAN Lodge')}
                 width="1200"
                 height="904"
                 loading="lazy"
                 decoding="async"
               />
-              <div className="breakfast-eggs-copy">
+            </div>
+            <div className="breakfast-notes">
+              <div className="breakfast-eggs" aria-labelledby="breakfast-eggs-title">
                 <h3 id="breakfast-eggs-title">{g(t, 'breakfast.eggsTitle', 'Fresh eggs, every day')}</h3>
                 <p>{g(t, 'breakfast.eggsText', 'Our own indigenous chickens provide fresh eggs daily for your breakfast.')}</p>
               </div>
-            </div>
-            <div className="highlight-box">
-              <h3>{g(t, 'breakfast.boxTitle', 'Early dive or dolphin swim?')}</h3>
-              <p dangerouslySetInnerHTML={{ __html: g(t, 'breakfast.boxText', 'If you have an early departure, dive trip, dolphin swim or other morning activity, please speak with us beforehand. An <strong>earlier or later breakfast can usually be arranged</strong>.') }} />
+              <div className="highlight-box">
+                <h3>{g(t, 'breakfast.boxTitle', 'Early dive or dolphin swim?')}</h3>
+                <p dangerouslySetInnerHTML={{ __html: g(t, 'breakfast.boxText', 'If you have an early departure, dive trip, dolphin swim or other morning activity, please speak with us beforehand. An <strong>earlier or later breakfast can usually be arranged</strong>.') }} />
+              </div>
             </div>
           </section>
 

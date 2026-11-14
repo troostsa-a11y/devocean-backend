@@ -158,27 +158,41 @@
 .meals-page .section p:last-child { margin-bottom: 0; }
 .meals-page .section p strong { color: #1f2937; }
 
-/* Fresh-egg breakfast feature */
-.meals-page .breakfast-eggs {
+/* Breakfast content and supporting notes */
+.meals-page .breakfast-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  margin: 1.5rem 0;
-  background: #fff;
-  border: 1px solid rgba(158,75,19,0.2);
-  border-radius: 14px;
-  overflow: hidden;
+  align-items: start;
+  gap: 1.5rem;
 }
 
-.meals-page .breakfast-eggs img {
+.meals-page .breakfast-main,
+.meals-page .breakfast-notes {
+  min-width: 0;
+}
+
+.meals-page .breakfast-photo {
   display: block;
   width: 100%;
   height: auto;
+  margin-top: 1.25rem;
+  border-radius: 14px;
 }
 
-.meals-page .breakfast-eggs-copy {
-  min-width: 0;
+.meals-page .breakfast-notes {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.meals-page .breakfast-eggs {
   padding: 1.5rem;
+  background: #fff;
+  border: 1px solid rgba(158,75,19,0.2);
+  border-radius: 14px;
+}
+
+.meals-page .breakfast-notes > .highlight-box {
+  margin: 0;
 }
 
 .meals-page .breakfast-eggs h3 {
@@ -189,12 +203,11 @@
   margin: 0 0 0.75rem;
 }
 
-@media (min-width: 768px) {
-  .meals-page .breakfast-eggs {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+@media (min-width: 900px) {
+  .meals-page .breakfast-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
   }
-
-  .meals-page .breakfast-eggs-copy { padding: 2rem; }
 }
 
 /* Grid */
