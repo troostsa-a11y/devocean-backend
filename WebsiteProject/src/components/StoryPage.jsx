@@ -106,7 +106,6 @@ export default function StoryPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
         <div className="sp-wrap">
           <section className="sp-chapter sp-origins" aria-labelledby="sp-origins">
             <div className="sp-text">
-              <span className="sp-num" aria-hidden="true">2011</span>
               <h2 id="sp-origins">{g(t, 'origins.title')}</h2>
               <p>{g(t, 'origins.p1')}</p>
               <p>{g(t, 'origins.p2')}</p>
