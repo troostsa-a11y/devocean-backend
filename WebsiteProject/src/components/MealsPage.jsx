@@ -225,7 +225,7 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
                 ['faq.q2', 'What time is breakfast served?',               'faq.a2', 'Breakfast is normally served from 07:30 until 11:00. Earlier or later service can often be arranged when requested beforehand — for example, for an early dive or dolphin swim departure.'],
                 ['faq.q3', 'Can I have dinner at the lodge?',              'faq.a3', 'Yes. Resident guests can order dinner from our in-house restaurant. Please order in advance and no later than 19:00. The kitchen closes at 21:00.'],
                 ['faq.q4', 'Is the kitchen open to outside visitors?',     'faq.a4', 'No. Our meal service is reserved for guests staying at DEVOCEAN Lodge.'],
-                ['faq.q5', 'Do you serve lunch?',                          'faq.a5', 'We do not offer regular lunch service. We are happy to suggest nearby cafés and restaurants based on what is currently open and what you would like to eat.'],
+                ['faq.q5', 'Do you serve lunch?',                          'faq.a5', 'Yes. Lunch, specialty coffees and freshly baked treats can be ordered during the day. Share your wishes with the kitchen staff, who will do their best to serve you according to availability.'],
                 ['faq.q6', 'Can you accommodate dietary requirements?',    'faq.a6', 'Often, yes. Please advise us beforehand so that we can confirm what can be prepared with the ingredients available locally. Our kitchen is small and local supplies vary, but we will always be honest about what we can accommodate.'],
               ].map(([qk, qfb, ak, afb]) => (
                 <li key={qk} className="faq-item">

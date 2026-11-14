@@ -70,7 +70,7 @@
       "q4": "Is the kitchen open to outside visitors?",
       "a4": "No. Our meal service is reserved for guests staying at DEVOCEAN Lodge.",
       "q5": "Do you serve lunch?",
-      "a5": "We do not offer regular lunch service. We are happy to suggest nearby cafés and restaurants based on what is currently open and what you would like to eat.",
+      "a5": "Yes. Lunch, specialty coffees and freshly baked treats can be ordered during the day. Share your wishes with the kitchen staff, who will do their best to serve you according to availability.",
       "q6": "Can you accommodate dietary requirements?",
       "a6": "Often, yes. Please advise us beforehand so that we can confirm what can be prepared with the ingredients available locally. Our kitchen is small and local supplies vary, but we will always be honest about what we can accommodate."
     },
@@ -160,7 +160,7 @@
       "q4": "Is the kitchen open to outside visitors?",
       "a4": "No. Our meal service is reserved for guests staying at DEVOCEAN Lodge.",
       "q5": "Do you serve lunch?",
-      "a5": "We do not offer regular lunch service. We are happy to suggest nearby cafés and restaurants based on what is currently open and what you would like to eat.",
+      "a5": "Yes. Lunch, specialty coffees and freshly baked treats can be ordered during the day. Share your wishes with the kitchen staff, who will do their best to serve you according to availability.",
       "q6": "Can you accommodate dietary requirements?",
       "a6": "Often, yes. Please let us know beforehand so that we can confirm what can be prepared with the ingredients available locally. Our kitchen is small and local supplies vary, but we will always be honest about what we can accommodate."
     },
@@ -250,7 +250,7 @@
       "q4": "A cozinha está aberta a visitantes externos?",
       "a4": "Não. O nosso serviço de refeições está reservado aos hóspedes alojados no DEVOCEAN Lodge.",
       "q5": "Servem almoço?",
-      "a5": "Não disponibilizamos serviço regular de almoço. Teremos todo o gosto em sugerir cafés e restaurantes nas proximidades com base no que está atualmente aberto e no que gostaria de comer.",
+      "a5": "Sim. O almoço, os cafés de especialidade e os doces acabados de cozer podem ser pedidos durante o dia. Partilhe os seus desejos com a equipa da cozinha, que fará o possível para o servir de acordo com a disponibilidade.",
       "q6": "Conseguem satisfazer requisitos alimentares?",
       "a6": "Frequentemente, sim. Por favor, avise-nos previamente para que possamos confirmar o que pode ser preparado com os ingredientes disponíveis localmente. A nossa cozinha é pequena e os fornecimentos locais variam, mas seremos sempre honestos sobre o que conseguimos satisfazer."
     },
@@ -340,7 +340,7 @@
       "q4": "A cozinha está aberta a visitantes externos?",
       "a4": "Não. Nosso serviço de refeições é reservado aos hóspedes hospedados no DEVOCEAN Lodge.",
       "q5": "Vocês servem almoço?",
-      "a5": "Não oferecemos serviço regular de almoço. Teremos prazer em sugerir cafés e restaurantes próximos com base no que está atualmente aberto e no que você gostaria de comer.",
+      "a5": "Sim. O almoço, os cafés especiais e os quitutes recém-assados podem ser pedidos durante o dia. Compartilhe seus desejos com a equipe da cozinha, que fará o possível para atender você de acordo com a disponibilidade.",
       "q6": "Vocês conseguem atender restrições alimentares?",
       "a6": "Muitas vezes, sim. Por favor, avise-nos com antecedência para que possamos confirmar o que pode ser preparado com os ingredientes disponíveis localmente. Nossa cozinha é pequena e os fornecimentos locais variam, mas sempre seremos honestos sobre o que conseguimos atender."
     },
@@ -430,7 +430,7 @@
       "q4": "Is de keuken toegankelijk voor externe bezoekers?",
       "a4": "Nee. Onze maaltijdservice is voorbehouden aan gasten die in DEVOCEAN Lodge verblijven.",
       "q5": "Serveren jullie lunch?",
-      "a5": "We bieden geen reguliere lunchservice. We stellen graag nabijgelegen cafés en restaurants voor op basis van wat er op dat moment open is en wat u zou willen eten.",
+      "a5": "Ja. Lunch, speciale koffies en versgebakken lekkernijen kunnen overdag worden besteld. Deel uw wensen met het keukenpersoneel, dat u zo goed mogelijk zal helpen, afhankelijk van wat beschikbaar is.",
       "q6": "Kunnen jullie rekening houden met dieetwensen?",
       "a6": "Vaak wel, ja. Laat het ons alstublieft vooraf weten, zodat we kunnen bevestigen wat er bereid kan worden met de lokaal beschikbare ingrediënten. Onze keuken is klein en de lokale voorraad wisselt, maar we zijn altijd eerlijk over wat we kunnen verzorgen."
     },
@@ -520,7 +520,7 @@
       "q4": "La cuisine est-elle ouverte aux visiteurs extérieurs ?",
       "a4": "Non. Notre service de restauration est réservé aux clients séjournant au DEVOCEAN Lodge.",
       "q5": "Servez-vous le déjeuner ?",
-      "a5": "Nous ne proposons pas de service de déjeuner régulier. Nous serons ravis de vous suggérer des cafés et restaurants à proximité selon ce qui est actuellement ouvert et ce que vous souhaitez manger.",
+      "a5": "Oui. Le déjeuner, les cafés de spécialité et les pâtisseries fraîchement cuites peuvent être commandés pendant la journée. Faites part de vos envies au personnel de cuisine, qui fera de son mieux pour vous servir selon les disponibilités.",
       "q6": "Pouvez-vous répondre à des besoins alimentaires particuliers ?",
       "a6": "Souvent, oui. Veuillez nous en informer à l'avance afin que nous puissions confirmer ce qui peut être préparé avec les ingrédients disponibles localement. Notre cuisine est petite et les approvisionnements locaux varient, mais nous serons toujours honnêtes sur ce que nous pouvons proposer."
     },
@@ -610,7 +610,7 @@
       "q4": "La cucina è aperta ai visitatori esterni?",
       "a4": "No. Il nostro servizio di ristorazione è riservato agli ospiti che soggiornano al DEVOCEAN Lodge.",
       "q5": "Servite il pranzo?",
-      "a5": "Non offriamo un servizio di pranzo regolare. Saremo lieti di consigliarti caffè e ristoranti nelle vicinanze in base a ciò che è attualmente aperto e a ciò che desideri mangiare.",
+      "a5": "Sì. Pranzo, caffè speciali e dolci appena sfornati possono essere ordinati durante il giorno. Comunicate i vostri desideri al personale di cucina, che farà del suo meglio per servirvi in base alla disponibilità.",
       "q6": "Potete soddisfare esigenze alimentari particolari?",
       "a6": "Spesso sì. Ti preghiamo di avvisarci in anticipo affinché possiamo confermare cosa può essere preparato con gli ingredienti disponibili localmente. La nostra cucina è piccola e le forniture locali variano, ma saremo sempre onesti su ciò che possiamo offrire."
     },
@@ -700,7 +700,7 @@
       "q4": "Ist die Küche für externe Besucher geöffnet?",
       "a4": "Nein. Unser Verpflegungsservice ist Gästen vorbehalten, die in der DEVOCEAN Lodge übernachten.",
       "q5": "Servieren Sie Mittagessen?",
-      "a5": "Wir bieten keinen regelmäßigen Mittagsservice an. Wir empfehlen Ihnen gerne nahegelegene Cafés und Restaurants, je nachdem, was gerade geöffnet ist und was Sie essen möchten.",
+      "a5": "Ja. Mittagessen, Kaffeespezialitäten und frisch gebackene Leckereien können tagsüber bestellt werden. Teilen Sie dem Küchenpersonal Ihre Wünsche mit, und es wird Sie im Rahmen seiner Möglichkeiten bestmöglich bedienen.",
       "q6": "Können Sie besondere Ernährungsbedürfnisse berücksichtigen?",
       "a6": "Oft ja. Bitte informieren Sie uns vorab, damit wir bestätigen können, was mit den lokal verfügbaren Zutaten zubereitet werden kann. Unsere Küche ist klein und das lokale Angebot variiert, aber wir sind stets ehrlich darüber, was wir ermöglichen können."
     },
@@ -790,7 +790,7 @@
       "q4": "¿Está la cocina abierta a visitantes externos?",
       "a4": "No. Nuestro servicio de comidas está reservado a los huéspedes que se alojan en DEVOCEAN Lodge.",
       "q5": "¿Sirven almuerzo?",
-      "a5": "No ofrecemos un servicio de almuerzo habitual. Estaremos encantados de sugerirle cafés y restaurantes cercanos según lo que esté abierto en ese momento y lo que le apetezca comer.",
+      "a5": "Sí. Durante el día se pueden pedir almuerzo, cafés de especialidad y dulces recién horneados. Comunique sus deseos al personal de cocina, que hará todo lo posible por atenderle según la disponibilidad.",
       "q6": "¿Pueden atender necesidades alimentarias especiales?",
       "a6": "A menudo, sí. Le rogamos que nos avise de antemano para que podamos confirmar qué se puede preparar con los ingredientes disponibles localmente. Nuestra cocina es pequeña y el suministro local varía, pero siempre seremos sinceros sobre lo que podemos ofrecer."
     },
@@ -880,7 +880,7 @@
       "q4": "Är köket öppet för utomstående besökare?",
       "a4": "Nej. Vår måltidsservering är reserverad för gäster som bor på DEVOCEAN Lodge.",
       "q5": "Serverar ni lunch?",
-      "a5": "Vi erbjuder ingen ordinarie lunchservering. Vi tipsar gärna om närliggande kaféer och restauranger baserat på vad som är öppet just nu och vad du vill äta.",
+      "a5": "Ja. Lunch, specialkaffe och nybakade godsaker kan beställas under dagen. Berätta för kökspersonalen vad du önskar, så gör de sitt bästa för att hjälpa dig utifrån vad som finns tillgängligt.",
       "q6": "Kan ni tillgodose kostbehov?",
       "a6": "Ofta, ja. Meddela oss gärna i förväg så att vi kan bekräfta vad som kan tillagas med de ingredienser som finns lokalt. Vårt kök är litet och de lokala leveranserna varierar, men vi är alltid ärliga om vad vi kan tillgodose."
     },
@@ -970,7 +970,7 @@
       "q4": "Czy kuchnia jest otwarta dla gości z zewnątrz?",
       "a4": "Nie. Nasza obsługa posiłków jest zarezerwowana dla gości przebywających w DEVOCEAN Lodge.",
       "q5": "Czy serwujecie obiady?",
-      "a5": "Nie prowadzimy regularnej obsługi obiadów. Chętnie zaproponujemy pobliskie kawiarnie i restauracje w oparciu o to, co jest obecnie otwarte i na co masz ochotę.",
+      "a5": "Tak. Obiad, kawy speciality i świeżo pieczone przysmaki można zamawiać w ciągu dnia. Przekaż swoje życzenia personelowi kuchni, który postara się obsłużyć Cię jak najlepiej w miarę dostępnych możliwości.",
       "q6": "Czy możecie uwzględnić wymagania dietetyczne?",
       "a6": "Często tak. Prosimy o wcześniejsze poinformowanie nas, abyśmy mogli potwierdzić, co można przygotować z dostępnych lokalnie składników. Nasza kuchnia jest niewielka, a lokalne dostawy bywają różne, ale zawsze będziemy szczerzy co do tego, co możemy zapewnić."
     },
@@ -1060,7 +1060,7 @@
       "q4": "Is die kombuis oop vir buitebesoekers?",
       "a4": "Nee. Ons etediens is gereserveer vir gaste wat by DEVOCEAN Lodge tuisgaan.",
       "q5": "Bedien julle middagete?",
-      "a5": "Ons bied nie 'n gereelde middagete-diens aan nie. Ons stel graag nabygeleë koffiewinkels en restaurante voor gebaseer op wat tans oop is en wat jy wil eet.",
+      "a5": "Ja. Middagete, spesialiteitskoffies en varsgebakte lekkernye kan deur die dag bestel word. Deel jou wense met die kombuispersoneel, en hulle sal jou so goed moontlik bedien, na gelang van wat beskikbaar is.",
       "q6": "Kan julle dieetvereistes akkommodeer?",
       "a6": "Dikwels, ja. Laat ons asseblief vooraf weet sodat ons kan bevestig wat met die plaaslik beskikbare bestanddele voorberei kan word. Ons kombuis is klein en plaaslike voorrade wissel, maar ons sal altyd eerlik wees oor wat ons kan akkommodeer."
     },
@@ -1150,7 +1150,7 @@
       "q4": "Ingabe ikhishi livulekile kubavakashi bangaphandle?",
       "a4": "Cha. Insizakalo yethu yokudla igodlelwe izivakashi ezihlala e-DEVOCEAN Lodge.",
       "q5": "Ingabe niphakela isidlo sasemini?",
-      "a5": "Asinayo insizakalo evamile yesidlo sasemini. Sijabulela ukusikisela amakhofi nezindawo zokudlela eziseduze ngokusekelwe kulokho okuvuliwe njengamanje nalokho ofuna ukukudla.",
+      "a5": "Yebo. Ungakwazi uku-oda isidlo sasemini, amakhofi akhethekile nezibiliboco ezisanda kubhakwa phakathi nosuku. Yazisa abasebenzi basekhishini ngezifiso zakho, futhi bazokwenza konke okusemandleni abo ukukusiza ngokwalokho okutholakalayo.",
       "q6": "Ningazihlanganisa yini izidingo zokudla?",
       "a6": "Ngokuvamile, yebo. Sicela usazise ngaphambili ukuze siqinisekise ukuthi yini engalungiswa ngezithako ezitholakala endaweni. Ikhishi lethu lincane futhi izinsiza zasendaweni ziyahluka, kodwa sizohlala sithembekile ngalokho esingakuhlanganisa."
     },
@@ -1240,7 +1240,7 @@
       "q4": "Je, jikoni liko wazi kwa wageni wa nje?",
       "a4": "Hapana. Huduma yetu ya milo imehifadhiwa kwa wageni wanaolala katika DEVOCEAN Lodge.",
       "q5": "Je, mnatoa chakula cha mchana?",
-      "a5": "Hatutoi huduma ya kawaida ya chakula cha mchana. Tunafurahi kupendekeza mikahawa na migahawa iliyo karibu kulingana na kile kilicho wazi kwa sasa na kile ungependa kula.",
+      "a5": "Ndiyo. Chakula cha mchana, kahawa maalumu na vitafunio vilivyookwa hivi punde vinaweza kuagizwa wakati wa mchana. Waambie wafanyakazi wa jikoni unachotamani, nao watajitahidi kukuhudumia kulingana na kilichopo.",
       "q6": "Je, mnaweza kukidhi mahitaji ya lishe?",
       "a6": "Mara nyingi, ndiyo. Tafadhali tuarifu kabla ili tuweze kuthibitisha kile kinachoweza kuandaliwa kwa viungo vinavyopatikana ndani ya eneo. Jikoni letu ni dogo na bidhaa za ndani hutofautiana, lakini daima tutakuwa waaminifu kuhusu kile tunachoweza kukidhi."
     },
@@ -1330,7 +1330,7 @@
       "q4": "キッチンは外部のお客様も利用できますか？",
       "a4": "いいえ。私たちの食事サービスは DEVOCEAN Lodge にご宿泊のお客様専用です。",
       "q5": "ランチは提供していますか？",
-      "a5": "通常のランチサービスは行っておりません。現在営業中のお店やお召し上がりになりたいものに合わせて、近くのカフェやレストランを喜んでおすすめします。",
+      "a5": "はい。日中はランチ、スペシャルティコーヒー、焼きたてのお菓子をご注文いただけます。キッチンスタッフにご希望をお伝えいただければ、その時の状況に応じてできる限り対応いたします。",
       "q6": "食事制限に対応できますか？",
       "a6": "多くの場合、対応可能です。事前にお知らせいただければ、地元で入手できる食材で何をご用意できるか確認します。当館のキッチンは小さく、地元の仕入れ状況は変わりますが、対応可能な内容については常に正直にお伝えします。"
     },
@@ -1420,7 +1420,7 @@
       "q4": "厨房对外来访客开放吗？",
       "a4": "不开放。我们的餐饮服务仅供入住 DEVOCEAN Lodge 的客人享用。",
       "q5": "你们提供午餐吗？",
-      "a5": "我们不提供常规午餐服务。我们很乐意根据当前营业情况和您想吃的菜品，为您推荐附近的咖啡馆和餐厅。",
+      "a5": "是的。白天可以点购午餐、精品咖啡和新鲜出炉的点心。向厨房工作人员说明您的需求，他们会根据实际供应情况尽力为您服务。",
       "q6": "你们能满足饮食需求吗？",
       "a6": "通常可以。请提前告知我们，以便我们确认可用当地食材准备哪些菜品。我们的厨房规模较小，当地食材供应各异，但我们始终会诚实地说明能够满足的范围。"
     },
@@ -1510,7 +1510,7 @@
       "q4": "Открыта ли кухня для посторонних посетителей?",
       "a4": "Нет. Наше питание предназначено только для гостей, проживающих в DEVOCEAN Lodge.",
       "q5": "Подаёте ли вы обед?",
-      "a5": "Мы не предоставляем регулярное обслуживание обедов. Мы с радостью посоветуем ближайшие кафе и рестораны исходя из того, что открыто в данный момент и что вы хотели бы поесть.",
+      "a5": "Да. В течение дня можно заказать обед, спешелти-кофе и свежую выпечку. Сообщите свои пожелания сотрудникам кухни, и они постараются обслужить вас наилучшим образом с учётом имеющихся возможностей.",
       "q6": "Можете ли вы учесть особенности питания?",
       "a6": "Часто да. Пожалуйста, сообщите нам заранее, чтобы мы могли подтвердить, что можно приготовить из доступных на месте продуктов. Наша кухня небольшая, а местные поставки меняются, но мы всегда будем честны в том, что можем предложить."
     },
@@ -1600,7 +1600,7 @@
       "q4": "Je kuchyně otevřená i externím návštěvníkům?",
       "a4": "Ne. Naše stravovací služby jsou vyhrazeny hostům ubytovaným v DEVOCEAN Lodge.",
       "q5": "Podáváte obědy?",
-      "a5": "Pravidelné obědy nenabízíme. Rádi vám doporučíme blízké kavárny a restaurace podle toho, co je právě otevřené a na co máte chuť.",
+      "a5": "Ano. Během dne si můžete objednat oběd, výběrovou kávu a čerstvě upečené dobroty. Sdělte svá přání personálu kuchyně, který se vám podle aktuálních možností pokusí co nejlépe vyhovět.",
       "q6": "Dokážete vyhovět dietním požadavkům?",
       "a6": "Často ano. Dejte nám prosím vědět předem, abychom mohli potvrdit, co lze připravit z místně dostupných surovin. Naše kuchyně je malá a zásobování se mění, ale vždy budeme upřímní ohledně toho, co dokážeme zajistit."
     },
@@ -1690,7 +1690,7 @@
       "q4": "Je li kuhinja otvorena vanjskim posjetiteljima?",
       "a4": "Ne. Naša usluga objeda rezervirana je za goste koji borave u DEVOCEAN Lodgeu.",
       "q5": "Poslužujete li ručak?",
-      "a5": "Ne nudimo redovnu uslugu ručka. Rado ćemo predložiti obližnje kafiće i restorane ovisno o tome što je trenutno otvoreno i što biste željeli jesti.",
+      "a5": "Da. Ručak, specijalne kave i svježe pečene slastice možete naručiti tijekom dana. Recite svoje želje kuhinjskom osoblju, koje će vas uslužiti najbolje što može, ovisno o raspoloživim mogućnostima.",
       "q6": "Možete li udovoljiti prehrambenim potrebama?",
       "a6": "Često da. Molimo javite nam unaprijed kako bismo potvrdili što se može pripremiti od lokalno dostupnih namirnica. Naša je kuhinja mala i opskrba varira, ali uvijek ćemo biti iskreni o tome što možemo osigurati."
     },
@@ -1780,7 +1780,7 @@
       "q4": "Bucătăria este deschisă vizitatorilor din afară?",
       "a4": "Nu. Serviciul nostru de masă este rezervat oaspeților cazați la DEVOCEAN Lodge.",
       "q5": "Serviți prânz?",
-      "a5": "Nu oferim un serviciu regulat de prânz. Vă recomandăm cu plăcere cafenele și restaurante din apropiere în funcție de ce este deschis și ce ați dori să mâncați.",
+      "a5": "Da. Prânzul, cafelele de specialitate și deliciile proaspăt coapte pot fi comandate pe parcursul zilei. Spuneți dorințele dumneavoastră personalului din bucătărie, care va face tot posibilul să vă servească în funcție de disponibilitate.",
       "q6": "Puteți acomoda cerințe alimentare?",
       "a6": "Adesea, da. Vă rugăm să ne anunțați din timp pentru a confirma ce se poate pregăti din ingredientele disponibile local. Bucătăria noastră este mică și aprovizionarea variază, dar vom fi întotdeauna sinceri cu privire la ce putem pregăti."
     },
@@ -1870,7 +1870,7 @@
       "q4": "Da li je kuhinja otvorena spoljnim posetiocima?",
       "a4": "Ne. Naša usluga obroka rezervisana je za goste koji borave u DEVOCEAN Lodge-u.",
       "q5": "Da li služite ručak?",
-      "a5": "Ne nudimo redovnu uslugu ručka. Rado ćemo predložiti obližnje kafiće i restorane u zavisnosti od toga šta je trenutno otvoreno i šta biste želeli da jedete.",
+      "a5": "Da. Ručak, specijalne kafe i sveže pečene poslastice možete naručiti tokom dana. Recite svoje želje kuhinjskom osoblju, koje će vas uslužiti najbolje što može, u skladu sa raspoloživim mogućnostima.",
       "q6": "Možete li da izađete u susret zahtevima u ishrani?",
       "a6": "Često da. Molimo javite nam unapred kako bismo potvrdili šta može da se pripremi od lokalno dostupnih namirnica. Naša kuhinja je mala i snabdevanje varira, ali ćemo uvek biti iskreni o tome šta možemo da obezbedimo."
     },
@@ -1960,7 +1960,7 @@
       "q4": "Mutfak dışarıdan ziyaretçilere açık mı?",
       "a4": "Hayır. Yemek servisimiz DEVOCEAN Lodge'da konaklayan misafirlere ayrılmıştır.",
       "q5": "Öğle yemeği servisi var mı?",
-      "a5": "Düzenli öğle yemeği servisi sunmuyoruz. O an açık olanlara ve ne yemek istediğinize göre yakındaki kafe ve restoranları memnuniyetle öneririz.",
+      "a5": "Evet. Öğle yemeği, özel kahveler ve taze pişmiş lezzetler gün içinde sipariş edilebilir. İsteklerinizi mutfak personeliyle paylaşın; onlar da mevcut imkânlar doğrultusunda size en iyi şekilde hizmet vermek için ellerinden geleni yapacaktır.",
       "q6": "Beslenme gereksinimlerini karşılayabiliyor musunuz?",
       "a6": "Çoğu zaman evet. Yerel olarak mevcut malzemelerle neyin hazırlanabileceğini doğrulayabilmemiz için lütfen önceden bize bildirin. Mutfağımız küçüktür ve tedarik değişkendir, ancak neyi sağlayabileceğimiz konusunda her zaman dürüst oluruz."
     },
