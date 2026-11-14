@@ -1,10 +1,12 @@
 ---
-name: Complimentary hot drinks
-description: Owner-confirmed scope of the complimentary hot-drinks offer.
+name: Daytime drinks and food
+description: Owner-confirmed free hot drinks and availability-dependent daytime kitchen orders.
 ---
 
 The owner explicitly specifies instant coffees, teas and hot chocolate as available free of charge throughout the day.
 
-**Why:** The owner deliberately requested “Instant Coffees, teas” rather than generic “Coffee, tea” and clarified “available for free.” These are factual limits on the offer, not interchangeable marketing wording.
+Specialty coffees, freshly baked treats and lunch may also be ordered during the day by sharing wishes with the kitchen staff, who fulfil requests according to availability.
 
-**How to apply:** Preserve the instant-coffee distinction and complimentary pricing in future dining copy. Do not infer that other coffee preparations or cold drinks are free.
+**Why:** The owner explicitly clarified both offers. The daytime kitchen-ordering policy does not state prices or guarantee that every request can be fulfilled.
+
+**How to apply:** Preserve this distinction in future website and Marin dining copy. Do not infer that specialty coffees, baked treats, lunch or cold drinks are free, or repeat blanket claims that lunch is unavailable.

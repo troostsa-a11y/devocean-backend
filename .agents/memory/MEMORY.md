@@ -68,4 +68,4 @@
 - [KAYAK Travel Award](property-awards.md) — owner disabled both the badge and backlink due to lack of reciprocal value; do not reintroduce them.
 - [Breakfast bread identity](breakfast-bread.md) — owner identifies breakfast bread as Mozambican pãozinho, not Portuguese bread.
 - [Breakfast eggs provenance](breakfast-eggs.md) — daily fresh breakfast eggs come from DEVOCEAN's own indigenous chickens; no husbandry certifications were specified.
-- [Complimentary hot drinks](complimentary-hot-drinks.md) — owner explicitly specifies instant coffees, teas and hot chocolate as free; do not generalize to other drinks.
+- [Daytime drinks and food](complimentary-hot-drinks.md) — distinguish free instant hot drinks from specialty coffees, fresh bakes and lunch ordered through the kitchen.

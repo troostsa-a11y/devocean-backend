@@ -192,7 +192,7 @@ export default function MealsPage({ lang = 'en-GB', bookUrl = '/book-direct' }) 
           <section className="section lunch-layout" aria-labelledby="lunch-title">
             <div className="lunch-main">
               <h2 className="section-title" id="lunch-title">{g(t, 'lunch.title', 'Barista Coffees, Patisserie & Lunch')}</h2>
-              <p dangerouslySetInnerHTML={{ __html: g(t, 'lunch.p1', 'DEVOCEAN Lodge does not operate a regular lunch service. Ponta do Ouro has numerous cafés, beach bars and restaurants within walking distance of the lodge. We are happy to suggest places based on what is <strong>currently open and what you would like to eat</strong> — just ask us or Marin.') }} />
+              <p>{g(t, 'lunch.p1', 'Specialty coffees, freshly baked treats and lunch can be ordered during the day. Just share your wishes with the kitchen staff and they will serve you to the best of their availabilities.')}</p>
             </div>
             <img
               className="lunch-photo"
