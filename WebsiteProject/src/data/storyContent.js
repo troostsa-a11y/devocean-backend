@@ -50,6 +50,10 @@ export const STORY_COPY = {
 // substitute photograph presented as the real garden, dive centre or team.
 export const STORY_PHOTOS = {
   garden: null,
-  origins: null,
+  origins: {
+    src: '/photos/story-early-days.webp',
+    width: 1000,
+    height: 563,
+  },
   team: null,
 };
