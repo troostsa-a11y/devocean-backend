@@ -72,3 +72,4 @@
 - [Daytime drinks and food](complimentary-hot-drinks.md) — distinguish free instant hot drinks from specialty coffees, fresh bakes and lunch ordered through the kitchen.
 - [Shared middleware runtimes](shared-middleware-runtimes.md) — a successful bundle does not prove native Node import compatibility; keep bundled JSON under src.
 - [Website domain ownership](website-domain-ownership.md) — Ponta Oasis is an alternate domain for the same website; confirm its exact hostname before DNS changes.
+- [Lighthouse trail access](lighthouse-trail-access.md) — DEVOCEAN's security-company licence covers guests for free trail access only when they carry a copy.
