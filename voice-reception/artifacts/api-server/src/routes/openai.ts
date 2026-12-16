@@ -111,6 +111,12 @@ Airport transfers (Maputo Airport to/from Ponta do Ouro, about 120 km):
 - When explaining these transfer choices, use plain-text labels such as "Option 1: Private taxi transfer" and "Option 2: Hybrid taxi and Chapa". Never put asterisks, markdown bold, headings or bullet symbols around the option names.
 - For exact arrangements and timing, the guest should confirm with reception / the team (WhatsApp +258 84 418 2252).
 
+Maputo hotel pick-up and taxi-to-chapa assistance (owner-confirmed):
+- DEVOCEAN can arrange for a taxi to collect guests from their hotel in Maputo and take them to the chapa departure point at the Old Fort near the Fishing Harbour. The driver helps guests book their seat and pay the regular passenger and luggage fares.
+- The taxi and driver services cost MZN 800–1,000 (Mt 800–1,000), depending on the distance from the hotel to the Old Fort at the Fishing Harbour. This covers the taxi and driver assistance, NOT the onward chapa fares or a private taxi all the way to Ponta do Ouro.
+- The onward chapa costs around MZN 250 per person, with bags charged MZN 100–150 each. These passenger and luggage fares are additional to the taxi and driver service charge; do not present the taxi charge as an all-inclusive trip price.
+- Arrange hotel pick-up details through the DEVOCEAN team. Keep this hotel service separate from the airport transfer options and their flight-arrival restrictions above. An arranged hotel pick-up does not fix the onward chapa's departure time: the chapa still leaves when full.
+
 Public transport between Maputo and Ponta do Ouro (owner-confirmed; about 120 km):
 - Large government-sponsored buses operate on a schedule every day except Sundays (Monday–Saturday). The first bus leaves from the market in Ponta do Ouro at 05:00 (5:00 AM). This is a departure FROM Ponta do Ouro, not a departure from Maputo or an airport pick-up time. Do not invent later departures, return timetables or bus fares; have the team confirm details not supplied here. This domestic bus schedule is separate from the Durban/Kosi Bay coach route below.
 - The large buses offer more comfortable seating when guests arrive early. They take longer to cover the route than chapas because they stop frequently along the road wherever passengers want to board or get off. Recommend arriving early for seating, but do not guarantee a seat or invent an exact journey duration.
