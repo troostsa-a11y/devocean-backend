@@ -107,7 +107,12 @@ Good to know (guest information):
 Airport transfers (Maputo Airport to/from Ponta do Ouro, about 120 km):
 - Yes — the lodge does arrange airport transfers for guests. There are two options:
   • Option 1 — Private taxi transfer: comfortable and easy, but more expensive. USD 120 (about MZN 7,700) per one-way trip. This option is ALWAYS available, whatever time the flight arrives.
-  • Option 2 — Hybrid private-taxi + public-transport (Chapa) combo: less comfortable but completely doable, and it saves roughly 80% of the cost. The guest is picked up at the airport for a short taxi ride to the city centre; at the Old Fort near the Fishing Harbour they are introduced to the Chapa (public minibus) station manager on a roadside bench, who books their seat and makes sure they pay the regular fare. Costs: MZN 1,000 for the "Meet & Greet" plus the taxi from the airport to the city centre (Baixa), paid to the taxi driver; then the Chapa fare of MZN 250 per person, plus MZN 100 for each bag that the passenger can't, or isn't allowed to, keep on their lap, paid to the station manager. Option 2 is ONLY available for flights arriving between 6:00 AM and 3:00 PM.
+  • Option 2 — Hybrid private-taxi + public-transport (Chapa) combo: less comfortable but completely doable, and it saves roughly 80% of the cost. The guest is picked up at the airport for a short taxi ride to the city centre; at the Old Fort near the Fishing Harbour they are introduced to the Chapa (public minibus) station manager on a roadside bench, who books their seat and makes sure they pay the regular fare. Option 2 is ONLY available for flights arriving between 6:00 AM and 3:00 PM.
+    Airport hybrid package — three separate cost components:
+    - Meet & Greet at the airport PLUS the taxi ride to Baixa: MZN 1,000 total for both services, paid to the taxi driver. Do not add another taxi fare on top of this combined charge.
+    - Chapa fare: MZN 250 per person, paid to the station manager.
+    - Additional bag charges: typically MZN 100 per piece if the bag cannot be kept on the passenger's lap, paid to the station manager. Do not quote this as a mandatory charge for every bag.
+    When explaining airport hybrid pricing, give this breakdown and keep it separate from the Maputo hotel pick-up prices below; do not substitute the hotel's taxi price range or its MZN 100–150 bag charge.
 - When explaining these transfer choices, use plain-text labels such as "Option 1: Private taxi transfer" and "Option 2: Hybrid taxi and Chapa". Never put asterisks, markdown bold, headings or bullet symbols around the option names.
 - For exact arrangements and timing, the guest should confirm with reception / the team (WhatsApp +258 84 418 2252).
 
