@@ -8,6 +8,12 @@ Dependency updates must leave committed lockfiles usable outside Replit and rema
 
 **How to apply:** After installation, check changed tarball URLs and use public npm URLs with unchanged integrity hashes for externally deployed packages. Compare transitive engine requirements with the deployment's pinned Node version, not just the workspace runtime.
 
+A successful cached workspace install does not prove that fresh installs of the independent npm projects will pass package security policy.
+
+**Why:** Clean installs download the full dependency tree and can expose a critical-package block that an incremental, cached install never encounters.
+
+**How to apply:** Verify each independent tree, resolve a blocking package with its newest compatible patched release rather than bypassing the firewall, and report any additional security patch needed to restore clean installation.
+
 Validate npm override compatibility after a clean install, not only an incremental update.
 
 **Why:** npm can hoist an aliased loader out of its parent's override scope. An incremental dependency tree can appear valid while a clean install flags the loader's build dependency as invalid.
