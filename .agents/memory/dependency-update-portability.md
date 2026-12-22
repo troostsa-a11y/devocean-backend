@@ -109,3 +109,9 @@ Isolated asynchronous regression tests need an explicit completion marker as wel
 **Why:** Node can exit successfully while an awaited promise is unresolved if no active handles remain, producing a false pass before all assertions run.
 
 **How to apply:** Emit a success marker only after the final assertion and require it in the parent, alongside exit-status and timeout checks.
+
+Do not re-add a blanket npm `minimatch` override; let consumers resolve their own 3.x and 5.x lines.
+
+**Why:** An old override forced 9.x on packages expecting 3.x/5.x, and that itself introduced two advisories affecting only 7.x and later. The 3.x/5.x lines carry the earlier ReDoS backports.
+
+**How to apply:** When an advisory hits an overridden package, first check whether the override is what puts it in the affected range; removing it can be the fix.
