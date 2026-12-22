@@ -80,6 +80,9 @@
     "express": {
       "body-parser": "1.20.9"
     },
+    "exceljs": {
+      "unzipper": "0.12.5"
+    },
     "@babel/core": "7.29.7",
     "sharp": "$sharp",
     "browserslist": "4.28.7",
