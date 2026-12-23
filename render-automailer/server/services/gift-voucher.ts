@@ -5,13 +5,15 @@
  * Format: GV-XXXX-XXXX-XXXX (no ambiguous chars 0/O/1/I).
  */
 
+import { randomInt } from 'node:crypto';
 import nodemailer from 'nodemailer';
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
+// Codes are bearer credentials for paid credit, so they must come from a CSPRNG.
 export function generateVoucherCode(): string {
   const group = () =>
-    Array.from({ length: 4 }, () => ALPHABET[Math.floor(Math.random() * ALPHABET.length)]).join('');
+    Array.from({ length: 4 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
   return `GV-${group()}-${group()}-${group()}`;
 }
 
