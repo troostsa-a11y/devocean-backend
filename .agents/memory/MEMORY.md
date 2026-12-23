@@ -73,4 +73,4 @@
 - [Shared middleware runtimes](shared-middleware-runtimes.md) — a successful bundle does not prove native Node import compatibility; keep bundled JSON under src.
 - [Website domain ownership](website-domain-ownership.md) — Ponta Oasis is an alternate domain for the same website; confirm its exact hostname before DNS changes.
 - [Lighthouse trail access](lighthouse-trail-access.md) — DEVOCEAN's security-company licence covers guests for free trail access only when they carry a copy.
-- [Beds24 token expiry](beds24-token-expiry.md) — REMINDER from 2027-01-15: ask owner to confirm expiry moved past 2027-01-22; refresh token renews with use, lapses after 30 idle days.
+- [Beds24 token expiry](beds24-token-expiry.md) — refresh token renews with use and lapses only after 30 idle days; no reminder needed; SM-A235F tokens are staff phones.
