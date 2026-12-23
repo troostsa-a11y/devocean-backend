@@ -36,6 +36,8 @@ export async function onRequestPost(context) {
       headers: {
         'Content-Type': 'application/json',
         'x-admin-key': serviceKey,
+        // Set by Cloudflare; a caller-supplied copy of this header is never relayed.
+        'x-booking-client-ip': request.headers.get('CF-Connecting-IP') || 'unknown',
         'cf-ipcountry': request.headers.get('cf-ipcountry') || '',
       },
       body: JSON.stringify(body),

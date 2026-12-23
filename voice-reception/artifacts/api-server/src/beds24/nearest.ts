@@ -92,7 +92,7 @@ function verifiedStay(result: AvailabilityResult, preference: RoomType, roomId?:
 /** Runs only after the common conversation, schema, consent and quota checks. */
 export async function runNearestAvailability(
   args: NearestArguments,
-  context: { conversationId: number; signal?: AbortSignal },
+  context: { conversationId: number; signal?: AbortSignal; ip?: string },
 ): Promise<string> {
   if (args.guestAgreed !== true) {
     return JSON.stringify({ error: "consent_required", note: "Ask whether the guest wants a nearest-date search, then wait for agreement." });
@@ -115,7 +115,7 @@ export async function runNearestAvailability(
   const deadline = AbortSignal.timeout(40_000);
   const signal = context.signal ? AbortSignal.any([context.signal, deadline]) : deadline;
   const lookup = (arrival: string, departure: string) =>
-    checkAvailability(arrival, departure, numAdults, numChildren, numInfants, signal);
+    checkAvailability(arrival, departure, numAdults, numChildren, numInfants, signal, context.ip);
   const success = (result: AvailabilityResult, complete: boolean, original = false) => {
     const query = new URLSearchParams({
       checkIn: result.checkIn, checkOut: result.checkOut, adults: String(numAdults),
@@ -148,7 +148,7 @@ export async function runNearestAvailability(
       result: await findNearestAvailable({
         roomId: room.roomId!, fromDate: checkIn, nights: original.nights,
         adults: numAdults, children: numChildren, infants: numInfants,
-      }, signal),
+      }, signal, context.ip),
     })));
     let failures = searches.filter((result) => result.status === "rejected").length;
     const candidates: Array<{ roomId: string; checkIn: string; checkOut: string; offset: number }> = [];

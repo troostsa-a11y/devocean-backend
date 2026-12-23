@@ -28,10 +28,14 @@ import { handleRealtimeWs } from "../routes/openaiRealtimeRelay";
 
 class Client extends EventEmitter {
   readyState = 1;
+  bufferedAmount = 0;
+  pings = 0;
   sent: any[] = [];
   closeCode?: number;
   send(value: string) { this.sent.push(JSON.parse(value)); }
   close(code = 1000) { this.closeCode = code; this.readyState = 3; this.emit("close"); }
+  ping() { this.pings++; }
+  terminate() { if (this.readyState !== 3) this.close(1006); }
 }
 let client: Client, upstream: any;
 beforeEach(() => {
@@ -83,9 +87,37 @@ describe("relay client boundary and bounded lifetime", () => {
     upstream.emit("message", Buffer.from('{"type":"response.done"}'));
     expect(state.saved.mock.calls[0][0].conversationId).toBe(101);
   });
-  it("terminates billable upstream work on disconnect and at the five-minute cap", () => {
-    vi.advanceTimersByTime(5 * 60_000);
-    expect(client.closeCode).toBe(1008); expect(upstream.readyState).toBe(3);
+  const audio = () => client.emit("message", Buffer.from('{"type":"input_audio_buffer.append","audio":"AAAAAA=="}'), false);
+  const speech = () => upstream.emit("message", Buffer.from('{"type":"input_audio_buffer.speech_started"}'));
+  const expectStopped = (code: number) => {
+    expect(client.closeCode).toBe(code); expect(upstream.readyState).toBe(3);
     expect(vi.getTimerCount()).toBe(0);
+  };
+  it("terminates billable upstream work at the five-minute cap even while active", () => {
+    for (let second = 10; second < 300; second += 10) { vi.advanceTimersByTime(10_000); client.emit("pong"); speech(); }
+    expect(client.closeCode).toBeUndefined();
+    vi.advanceTimersByTime(10_000);
+    expectStopped(1008);
+  });
+  it("ends an idle session despite silent audio and repeated playback acknowledgements", () => {
+    for (let second = 0; second < 120; second += 10) {
+      expect(client.closeCode).toBeUndefined();
+      audio(); client.emit("message", Buffer.from('{"type":"client.mia_playback_done"}'), false);
+      vi.advanceTimersByTime(10_000);
+    }
+    expectStopped(1008);
+  });
+  it("stops when a silent peer misses a pong", () => {
+    vi.advanceTimersByTime(20_000);
+    expect(client.pings).toBe(1); expect(client.closeCode).toBeUndefined();
+    vi.advanceTimersByTime(20_000);
+    expectStopped(1001);
+  });
+  it("stops instead of buffering for a browser that does not read", () => {
+    client.bufferedAmount = 1024 * 1024;
+    const sent = client.sent.length;
+    upstream.emit("message", Buffer.from('{"type":"response.output_audio.delta","delta":"AAAA"}'));
+    expect(client.sent).toHaveLength(sent);
+    expectStopped(1008);
   });
 });

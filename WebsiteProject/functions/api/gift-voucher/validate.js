@@ -23,7 +23,10 @@ export async function onRequestGet(context) {
     const upstream = await fetch(
       `${automailerUrl}/api/gift-voucher/validate?code=${encodeURIComponent(code)}`,
       {
-        headers: { 'x-admin-key': serviceKey },
+        headers: {
+          'x-admin-key': serviceKey,
+          'x-voucher-client-ip': request.headers.get('CF-Connecting-IP') || 'unknown',
+        },
       },
     );
     const data = await upstream.text();

@@ -719,7 +719,7 @@ export class DatabaseService {
 
   /**
    * Delete sessions older than 2 hours to keep the table lean.
-   * Called automatically after every insert.
+   * Called on a timer by the server, never by a public request.
    */
   async cleanupOldSessions(): Promise<void> {
     const cutoff = new Date(Date.now() - 2 * 60 * 60 * 1000);

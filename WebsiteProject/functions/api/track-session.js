@@ -12,6 +12,9 @@
  *   AUTOMAILER_SERVICE_KEY    — Same key used by the automailer's requireServiceKey middleware
  */
 
+const optional = (value, pattern) =>
+  value == null || (typeof value === 'string' && pattern.test(value));
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
@@ -35,15 +38,25 @@ export async function onRequestPost(context) {
     });
   }
 
-  const { cid, lang, currency } = body;
-  if (!cid || typeof cid !== 'string' || cid.length > 64) {
+  const { cid, lang, currency } = body || {};
+  if (typeof cid !== 'string' || !/^[A-Za-z0-9._-]{1,64}$/.test(cid)) {
     return new Response(JSON.stringify({ error: 'Missing or invalid cid' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json' },
     });
   }
 
-  const country = request.headers.get('cf-ipcountry') || null;
+  if (!optional(lang, /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$/) || !optional(currency, /^[A-Z]{3}$/)) {
+    return new Response(JSON.stringify({ error: 'Invalid session details' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  // Country comes only from Cloudflare, never the body. XX (unknown) and T1 (Tor)
+  // are not countries.
+  const edgeCountry = request.headers.get('cf-ipcountry') || '';
+  const country = /^[A-Z]{2}$/.test(edgeCountry) && edgeCountry !== 'XX' ? edgeCountry : null;
 
   try {
     const upstream = await fetch(`${automailerUrl}/api/track-session`, {
@@ -51,6 +64,7 @@ export async function onRequestPost(context) {
       headers: {
         'Content-Type': 'application/json',
         'x-admin-key':  serviceKey,
+        'x-booking-client-ip': request.headers.get('CF-Connecting-IP') || 'unknown',
       },
       body: JSON.stringify({ cid, lang, currency, country }),
     });

@@ -10,6 +10,9 @@ import { createVoucherCheckoutHandler } from './server/routes/gift-voucher-check
 import { createInquiryQuotaHandler } from './server/routes/inquiry-quota';
 import { isImapTlsEnabled } from './server/services/imap-security';
 import { requireServiceKey } from './server/security/service-auth';
+import { BOOKING_CLIENT_HEADER, VOUCHER_CLIENT_HEADER, publicRateLimit } from './server/security/public-limits';
+import { createTrackSessionHandler } from './server/routes/track-session';
+import { createReconcileGuard, createVoucherConfirmHandler, createVoucherValidateHandler } from './server/routes/gift-voucher-lookup';
 import { createStaffAuth } from './server/security/staff-auth';
 
 /**
@@ -398,28 +401,18 @@ app.post('/api/admin/update-email', async (req, res) => {
 
 // GA4 attribution session storage — called by Cloudflare Pages Function when
 // visitor clicks "Book Now", storing their GA4 client_id for later matching.
-app.post('/api/track-session', requireServiceKey, async (req: any, res: any) => {
-  const { cid, lang, currency, country } = req.body;
-  if (!cid || typeof cid !== 'string' || cid.length > 64) {
-    return res.status(400).json({ error: 'Missing or invalid cid' });
-  }
-  if (!guestDb) {
-    return res.status(503).json({ error: 'Database not ready' });
-  }
-  try {
-    await guestDb.createBookingSession({
-      gaClientId: cid,
-      language:   lang     ?? null,
-      currency:   currency ?? null,
-      country:    country  ?? null,
-    });
-    await guestDb.cleanupOldSessions();
-    res.json({ ok: true });
-  } catch (err: any) {
-    console.error('[track-session] DB error:', err);
-    res.status(500).json({ error: 'Internal error' });
-  }
-});
+app.post(
+  '/api/track-session',
+  requireServiceKey,
+  publicRateLimit(BOOKING_CLIENT_HEADER, { perClient: 20, global: 300 }),
+  createTrackSessionHandler(() => guestDb),
+);
+
+const SESSION_CLEANUP_MS = 15 * 60 * 1000;
+setInterval(() => {
+  guestDb?.cleanupOldSessions().catch((err: any) =>
+    console.error('[track-session] cleanup error:', err.message));
+}, SESSION_CLEANUP_MS).unref();
 
 // Manual email check endpoint (admin only)
 app.post('/api/admin/check-emails', async (req, res) => {
@@ -765,48 +758,24 @@ app.post('/api/gift-voucher/checkout', requireServiceKey, createVoucherCheckoutH
 }));
 
 // ─── Gift voucher confirm (poll after Stripe redirect) ───────────────────
-app.get('/api/gift-voucher/confirm/:sessionId', requireServiceKey, async (req: any, res: any) => {
-  res.set('Cache-Control', 'no-store');
-  if (!guestDb) return res.status(503).json({ error: 'Database not available' });
-  try {
-    let voucher = await guestDb.getGiftVoucherByStripeSession(String(req.params.sessionId));
-    if (!voucher) return res.status(404).json({ error: 'Voucher not found' });
-    if (voucher.status === 'pending') {
-      const { reconcileVoucher } = await import('./server/services/gift-voucher-lifecycle');
-      await reconcileVoucher(guestDb, String(req.params.sessionId));
-      voucher = await guestDb.getGiftVoucherByStripeSession(String(req.params.sessionId));
-    }
-    res.json({
-      status: voucher.status,
-      code: (voucher.status === 'active' || voucher.status === 'redeemed') ? voucher.code : null,
-      amountUsd: Number(voucher.amountUsd),
-      purchaserName: voucher.purchaserName || null,
-      recipientName: voucher.recipientName || null,
-      expiresAt: voucher.expiresAt,
-    });
-  } catch (err: any) {
-    console.error('[GIFT_VOUCHER] confirm error:', err.message);
-    res.status(500).json({ error: 'Could not load voucher details.' });
-  }
+const reconcilePublicVoucher = createReconcileGuard(async (sessionId) => {
+  const { reconcileVoucher } = await import('./server/services/gift-voucher-lifecycle');
+  await reconcileVoucher(guestDb, sessionId);
 });
+app.get(
+  '/api/gift-voucher/confirm/:sessionId',
+  requireServiceKey,
+  publicRateLimit(VOUCHER_CLIENT_HEADER, { perClient: 20, global: 120 }),
+  createVoucherConfirmHandler({ database: () => guestDb, reconcile: reconcilePublicVoucher }),
+);
 
 // ─── Gift voucher validate (from /book-direct voucher input) ─────────────
-app.get('/api/gift-voucher/validate', requireServiceKey, async (req: any, res: any) => {
-  if (!guestDb) return res.status(503).json({ error: 'Database not available' });
-  const code = String(req.query.code || '').trim().toUpperCase();
-  if (!code) return res.status(400).json({ error: 'code is required' });
-  try {
-    const voucher = await guestDb.getActiveGiftVoucherByCode(code);
-    if (!voucher) return res.json({ valid: false, error: 'This voucher code is not valid.' });
-    if (new Date(voucher.expiresAt) < new Date()) {
-      return res.json({ valid: false, error: 'This voucher has expired.' });
-    }
-    res.json({ valid: true, amountUsd: Number(voucher.amountUsd), code: voucher.code });
-  } catch (err: any) {
-    console.error('[GIFT_VOUCHER] validate error:', err.message);
-    res.json({ valid: false, error: 'Could not validate voucher.' });
-  }
-});
+app.get(
+  '/api/gift-voucher/validate',
+  requireServiceKey,
+  publicRateLimit(VOUCHER_CLIENT_HEADER, { perClient: 10, global: 120 }),
+  createVoucherValidateHandler(() => guestDb),
+);
 
 // ─── Admin: list all gift vouchers ───────────────────────────────────────────
 app.get('/api/admin/gift-vouchers', requireRecentVerification, async (req: any, res: any) => {

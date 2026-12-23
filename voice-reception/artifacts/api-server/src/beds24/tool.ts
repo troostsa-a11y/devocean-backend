@@ -172,7 +172,7 @@ export async function runTool(name: string, argsJson: string, context: ToolConte
     });
   }
   if (context.signal?.aborted) return JSON.stringify({ error: "session_ended" });
-  if (name === "check_availability") return runCheckAvailability(args, context.conversationId);
+  if (name === "check_availability") return runCheckAvailability(args, context);
   if (name === "check_nearest_availability") return runNearestAvailability(args, context);
   if (name === "convert_currency") return runConvertCurrency(args);
   if (name === "get_weather") return runGetWeather();
@@ -188,7 +188,7 @@ async function runCheckAvailability(args: {
   numAdults?: number;
   numChildren?: number;
   numInfants?: number;
-}, conversationId: number): Promise<string> {
+}, { conversationId, ip, signal }: ToolContext): Promise<string> {
   if (!args.checkIn || !args.checkOut) {
     return JSON.stringify({
       error: "missing_dates",
@@ -218,7 +218,7 @@ async function runCheckAvailability(args: {
   }
 
   try {
-    const result = await checkAvailability(checkIn, checkOut, numAdults, numChildren, numInfants);
+    const result = await checkAvailability(checkIn, checkOut, numAdults, numChildren, numInfants, signal, ip);
     if (numAdults > MAX_ADULTS_PER_UNIT || numChildren + numInfants > 0) {
       return formatGroupAvailability(result);
     }

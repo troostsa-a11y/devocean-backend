@@ -17,6 +17,7 @@ import express, { type Router, type RequestHandler } from 'express';
 import crypto from 'crypto';
 import nodemailer from 'nodemailer';
 import type { DatabaseService } from '../services/database';
+import { BOOKING_CLIENT_HEADER, publicRateLimit } from '../security/public-limits';
 import { applyVoucherSession } from '../services/gift-voucher-lifecycle';
 import { Beds24Service, Beds24Error } from '../services/beds24';
 import {
@@ -40,26 +41,6 @@ import {
 } from '../services/booking-cart';
 import type { DirectBookingLeg } from '../../shared/schema';
 import { quoteBookingPayment, validateBookingPayment, PaymentQuoteError } from '../services/booking-payment';
-
-// ─── tiny in-memory rate limiter (per IP, sliding window) ────────────────────
-function makeRateLimiter(maxRequests: number, windowMs: number): RequestHandler {
-  const hits = new Map<string, number[]>();
-  return (req, res, next) => {
-    const ip =
-      (req.headers['cf-connecting-ip'] as string) ||
-      (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
-      req.ip ||
-      'unknown';
-    const now = Date.now();
-    const arr = (hits.get(ip) || []).filter((t) => now - t < windowMs);
-    if (arr.length >= maxRequests) {
-      return res.status(429).json({ error: 'Too many requests, please slow down.' });
-    }
-    arr.push(now);
-    hits.set(ip, arr);
-    next();
-  };
-}
 
 // ─── validation helpers ──────────────────────────────────────────────────────
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -192,11 +173,15 @@ export function createBookingRouter(deps: {
     }
   }
 
-  const availabilityLimiter = makeRateLimiter(30, 60_000); // 30/min/IP
-  const quoteLimiter = makeRateLimiter(40, 60_000);        // 40/min/IP (debounced live cart)
-  const checkoutLimiter = makeRateLimiter(10, 60_000);     // 10/min/IP
-  const calendarLimiter = makeRateLimiter(20, 60_000);     // 20/min/IP
-  const nearestAvailLimiter = makeRateLimiter(6, 60_000);  // 6/min/IP; each call scans one calendar window
+  // Requests per minute. The service-wide budgets sit far above normal traffic and
+  // cap Beds24/Stripe work when requests come from many addresses.
+  const limiter = (perClient: number, global: number) =>
+    publicRateLimit(BOOKING_CLIENT_HEADER, { perClient, global });
+  const availabilityLimiter = limiter(30, 300);
+  const quoteLimiter = limiter(40, 400);       // debounced live cart
+  const checkoutLimiter = limiter(10, 60);
+  const calendarLimiter = limiter(20, 200);
+  const nearestAvailLimiter = limiter(6, 60);  // each call scans one calendar window
 
   function guardConfigured(res: any): boolean {
     if (!isBookingConfigured()) {

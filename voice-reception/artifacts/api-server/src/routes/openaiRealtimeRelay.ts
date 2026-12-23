@@ -11,6 +11,11 @@ const REALTIME_MODEL = () =>
   process.env.OPENAI_REALTIME_MODEL ?? "gpt-realtime-2";
 const API_KEY = () => process.env.AI_INTEGRATIONS_OPENAI_API_KEY ?? "";
 
+const HEARTBEAT_MS = 20_000;
+// Longer than a tool lookup or a spoken answer, shorter than the five-minute cap.
+const IDLE_TIMEOUT_MS = 2 * 60_000;
+const MAX_CLIENT_BUFFER_BYTES = 1024 * 1024;
+
 /**
  * Server-side WebSocket relay between a browser client and the OpenAI Realtime API.
  *
@@ -57,6 +62,46 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
   }, REALTIME_DURATION_MS);
   lifetime.unref();
 
+  let idle: NodeJS.Timeout | undefined;
+  let alive = true;
+  // The microphone streams silence continuously, so raw audio frames do not count
+  // as activity. Detected speech, Marin's output and finished playback do.
+  function markActive(): void {
+    if (controller.signal.aborted) return;
+    clearTimeout(idle);
+    idle = setTimeout(() => stop(1008, "Voice session idle"), IDLE_TIMEOUT_MS);
+    idle.unref();
+  }
+  markActive();
+  const heartbeat = setInterval(() => {
+    if (!alive) {
+      stop(1001, "Voice connection lost");
+      clientWs.terminate();
+      return;
+    }
+    alive = false;
+    if (clientWs.readyState === WebSocket.OPEN) clientWs.ping();
+  }, HEARTBEAT_MS);
+  heartbeat.unref();
+  clientWs.on("pong", () => { alive = true; });
+
+  function clearTimers(): void {
+    clearTimeout(lifetime);
+    clearTimeout(idle);
+    clearInterval(heartbeat);
+    clearUnmuteFallbackTimer();
+  }
+
+  /** A browser that stops reading must not make us buffer audio without limit. */
+  function sendToClient(value: string): void {
+    if (clientWs.readyState !== WebSocket.OPEN) return;
+    if (clientWs.bufferedAmount + Buffer.byteLength(value) > MAX_CLIENT_BUFFER_BYTES) {
+      stop(1008, "Voice connection too slow");
+      return;
+    }
+    clientWs.send(value);
+  }
+
   // call_id → function name (populated from response.output_item.added)
   const pendingTools = new Map<string, string>();
 
@@ -96,8 +141,7 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
 
   function stop(code: number, reason: string): void {
     controller.abort();
-    clearTimeout(lifetime);
-    clearUnmuteFallbackTimer();
+    clearTimers();
     if (clientWs.readyState === WebSocket.OPEN) clientWs.close(code, reason);
     // A hostile browser may ignore the close frame. Stop billing immediately,
     // rather than waiting for the WebSocket closing-handshake timeout.
@@ -190,9 +234,7 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     openaiWs.send(JSON.stringify(sessionUpdate));
 
     // Let the browser know the relay is up and it can start streaming audio
-    if (clientWs.readyState === WebSocket.OPEN) {
-      clientWs.send(JSON.stringify({ type: "session.ready" }));
-    }
+    sendToClient(JSON.stringify({ type: "session.ready" }));
   });
 
   openaiWs.on("message", async (data) => {
@@ -206,6 +248,9 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     }
 
     const evtType = event.type as string;
+
+    if (evtType.startsWith("response.") || evtType === "input_audio_buffer.speech_started" ||
+      evtType === "input_audio_buffer.speech_stopped") markActive();
 
     // Debug: log every event from OpenAI (visible in Render logs)
     if (evtType === "error") {
@@ -325,7 +370,7 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
           openaiWs.send(JSON.stringify({ type: "response.create" }));
         }
         // Optional UI hint so the widget can show "Looking up availability…"
-        clientWs.send(JSON.stringify({ type: "mia.tool_called", name }));
+        sendToClient(JSON.stringify({ type: "mia.tool_called", name }));
       } catch (err) {
         logger.error({ err, name }, "Realtime relay: tool execution failed");
       }
@@ -348,13 +393,13 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     }
 
     // Relay everything else (and the above fall-throughs) to the browser
-    clientWs.send(data.toString());
+    sendToClient(data.toString());
   });
 
   openaiWs.on("error", (err) => {
     logger.error({ err }, "Realtime relay: OpenAI WS error");
     if (clientWs.readyState === WebSocket.OPEN) {
-      clientWs.send(
+      sendToClient(
         JSON.stringify({
           type: "error",
           error: { message: "The voice service is temporarily unavailable. Please try again." },
@@ -374,6 +419,7 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
 
   clientWs.on("message", (data, binary) => {
     if (controller.signal.aborted) return;
+    alive = true; // A pong can queue behind audio on a slow link; any frame proves the peer is there.
     const raw = data.toString();
     const parsed = validateRelayMessage(raw, binary);
     if (!parsed || !budget.accept(Buffer.byteLength(raw))) {
@@ -385,6 +431,8 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     // once it has actually finished playing all queued Marin audio for the
     // current turn (not just when OpenAI finished generating it).
     if (parsed.type === "client.mia_playback_done") {
+      // Repeated acknowledgements must not keep a silent session open.
+      if (!playbackDrained) markActive();
       playbackDrained = true;
       maybeUnmuteVad();
       return;
@@ -397,8 +445,7 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
 
   clientWs.on("close", () => {
     controller.abort();
-    clearTimeout(lifetime);
-    clearUnmuteFallbackTimer();
+    clearTimers();
     flushMiaTranscript(); // save any partial on clean disconnect too
     openaiWs.terminate();
     pendingTools.clear();

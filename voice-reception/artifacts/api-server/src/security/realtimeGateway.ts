@@ -27,6 +27,10 @@ export function attachRealtimeGateway(server: Server): WebSocketServer {
     if (url.pathname !== "/api/openai/realtime/ws") { reject(404); return; }
     if (!originAllowed(req.headers.origin)) { reject(403); return; }
     if (req.url!.length > 2048 || head.length > 32 * 1024) { reject(400); return; }
+    // ws rejects these itself, but silently and only after a paid lease is held.
+    if (req.method !== "GET" || req.headers.upgrade?.toLowerCase() !== "websocket" ||
+      !/^[A-Za-z0-9+/]{22}==$/.test(req.headers["sec-websocket-key"] ?? "") ||
+      req.headers["sec-websocket-version"] !== "13") { reject(400); return; }
     const now = Date.now();
     if (total.until <= now) {
       total = { count: 0, until: now + 60_000 };
@@ -64,12 +68,17 @@ export function attachRealtimeGateway(server: Server): WebSocketServer {
       release = await acquireWork(ip, conversationId, REALTIME_DURATION_MS);
       if (socket.destroyed) { await release(); return; }
       const releaseWork = release;
+      let upgraded = false;
       wss.handleUpgrade(req, socket, head, (ws) => {
+        upgraded = true;
         clearTimeout(timer);
         ws.on("error", () => {}); // Oversized/malformed frames must not crash Node.
         ws.once("close", () => { void releaseWork().catch(() => {}); });
         handleRealtimeWs(ws, lang, currency, { conversationId, ip });
       });
+      // Without verifyClient the callback runs synchronously, so a missing call means
+      // ws refused the handshake and no close event will ever release the lease.
+      if (!upgraded) await release();
     } catch (err) {
       if (release) await release().catch(() => {});
       reject(err instanceof AbuseLimitError ? 429 : 503);

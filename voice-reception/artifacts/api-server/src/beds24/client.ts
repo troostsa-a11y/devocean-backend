@@ -92,6 +92,7 @@ async function bookingEngineRequest(
   path: "availability" | "nearest-available",
   body: Record<string, unknown>,
   signal?: AbortSignal,
+  clientIp?: string,
 ): Promise<unknown> {
   const automailerUrl = process.env.AUTOMAILER_URL?.replace(/\/+$/, "");
   const serviceKey = process.env.AUTOMAILER_SERVICE_KEY;
@@ -104,7 +105,12 @@ async function bookingEngineRequest(
     try {
       const res = await fetch(`${automailerUrl}/api/booking/${path}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-key": serviceKey },
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-key": serviceKey,
+          // Gives each guest their own booking-engine limit instead of one shared by all.
+          "x-booking-client-ip": clientIp ?? "unknown",
+        },
         body: JSON.stringify(body),
         signal: signal ? AbortSignal.any([signal, controller.signal]) : controller.signal,
       });
@@ -144,10 +150,11 @@ export async function checkAvailability(
   numChildren = 0,
   numInfants = 0,
   signal?: AbortSignal,
+  clientIp?: string,
 ): Promise<AvailabilityResult> {
   const data = await bookingEngineRequest("availability", {
     checkIn, checkOut, adults: numAdults, children: numChildren, infants: numInfants,
-  }, signal) as BookingEngineAvailability;
+  }, signal, clientIp) as BookingEngineAvailability;
   if (!Array.isArray(data.rooms)) throw new Error("Invalid availability response");
 
   logger.info(
@@ -200,8 +207,9 @@ export type NearestDateResult =
 export async function findNearestAvailable(
   request: NearestDateRequest,
   signal?: AbortSignal,
+  clientIp?: string,
 ): Promise<NearestDateResult> {
-  const data = await bookingEngineRequest("nearest-available", { ...request }, signal) as Partial<{
+  const data = await bookingEngineRequest("nearest-available", { ...request }, signal, clientIp) as Partial<{
     found: boolean; checkIn: string; checkOut: string;
   }> | null;
   if (data?.found === false) return { found: false };

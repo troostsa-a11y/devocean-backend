@@ -240,6 +240,10 @@ export function useRealtimeSession({
       };
 
       ws.onclose = (event) => {
+        if (event.reason === "Voice session idle") {
+          fail("[voice_idle] Voice ended because no one was speaking. Start Voice again when you are ready, or continue here in text.");
+          return;
+        }
         if (wsRef.current === ws) fail(`[voice_connection_closed:${event.code}] The voice connection closed unexpectedly. Please try Voice again, or continue here in text.`);
       };
 

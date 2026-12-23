@@ -636,6 +636,7 @@ async function proxyToAutomailer(method, path, req, res) {
       headers: {
         'Content-Type': 'application/json',
         'x-admin-key': serviceKey,
+        'x-booking-client-ip': req.ip || 'unknown',
         'cf-ipcountry': req.headers['cf-ipcountry'] || '',
       },
       ...(method === 'POST' ? { body: JSON.stringify(req.body || {}) } : {}),

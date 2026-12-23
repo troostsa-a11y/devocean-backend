@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createServer, type Server } from "node:http";
+import { createServer, request, type Server } from "node:http";
 import { WebSocket, type WebSocketServer } from "ws";
 import { randomUUID } from "node:crypto";
 
@@ -81,6 +81,34 @@ describe("Realtime upgrade authorization before a paid relay", () => {
     const closed = new Promise<void>((resolve) => ws.once("close", () => resolve()));
     ws.close(); await closed;
     expect(state.release).toHaveBeenCalled();
+  });
+  it("rejects malformed handshakes before ownership, quota or a lease", async () => {
+    const good = {
+      Connection: "Upgrade", Upgrade: "websocket", Origin: "https://devoceanlodge.com",
+      "Sec-WebSocket-Key": "dGhlIHNhbXBsZSBub25jZQ==", "Sec-WebSocket-Version": "13",
+      "Sec-WebSocket-Protocol": protocols.join(", "),
+    };
+    const send = (headers: Record<string, string>, method = "GET") => new Promise<number>((resolve, reject) => {
+      const req = request(url.replace("ws:", "http:"), { method, headers }, (res) => { res.resume(); resolve(res.statusCode!); });
+      req.on("upgrade", (res, socket) => { socket.destroy(); resolve(res.statusCode!); });
+      req.on("error", reject); req.end();
+    });
+    const { "Sec-WebSocket-Key": _key, ...noKey } = good;
+    expect(await send(noKey)).toBe(400);
+    expect(await send({ ...good, "Sec-WebSocket-Key": "short" })).toBe(400);
+    expect(await send({ ...good, "Sec-WebSocket-Version": "12" })).toBe(400);
+    expect(await send({ ...good, Upgrade: "h2c" })).toBe(400);
+    expect(await send(good, "POST")).toBe(400);
+    expect(state.owner).not.toHaveBeenCalled(); expect(state.quota).not.toHaveBeenCalled();
+    expect(state.work).not.toHaveBeenCalled();
+    expect(await send(good)).toBe(101);
+  });
+  it("releases the lease when the WebSocket library refuses the handshake", async () => {
+    vi.spyOn(wss, "handleUpgrade").mockImplementation((_req, socket) => { socket.destroy(); });
+    const ws = new WebSocket(url, protocols, { origin: "https://devoceanlodge.com" });
+    ws.on("error", () => {});
+    await vi.waitFor(() => expect(state.release).toHaveBeenCalledOnce());
+    expect(state.relay).not.toHaveBeenCalled();
   });
   it("bounds client frame sizes without crashing the server", async () => {
     const ws = await connect() as WebSocket;

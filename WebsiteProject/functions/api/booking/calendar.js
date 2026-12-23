@@ -30,6 +30,8 @@ export async function onRequestGet(context) {
       method: 'GET',
       headers: {
         'x-admin-key': serviceKey,
+        // Set by Cloudflare; a caller-supplied copy of this header is never relayed.
+        'x-booking-client-ip': request.headers.get('CF-Connecting-IP') || 'unknown',
         'cf-ipcountry': request.headers.get('cf-ipcountry') || '',
       },
       signal: controller.signal,
