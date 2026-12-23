@@ -1,4 +1,5 @@
 import { DatabaseService } from './database';
+import type { Beds24Notification } from './beds24-notification';
 
 /**
  * Modification Handler Service
@@ -14,24 +15,15 @@ export class ModificationHandler {
   }
 
   /**
-   * Parse and process a modification email
+   * Process a verified Beds24 notification
    * Returns true if this is a modification email (old booking deleted or not found)
    * Returns false if not a modification email
    * Note: Caller should continue processing as new booking when true is returned
    */
-  async processModificationEmail(emailContent: string): Promise<boolean> {
+  async processModificationEmail(notification: Beds24Notification): Promise<boolean> {
     try {
-      // Check if this is a modification email
-      if (!this.isModificationEmail(emailContent)) {
-        return false;
-      }
-
-      // Extract booking reference from modification email
-      const groupRef = this.extractGroupRef(emailContent);
-      if (!groupRef) {
-        console.error('No group reference found in modification email');
-        return true; // Return true because it IS a modification email, even if we can't process it
-      }
+      if (notification.kind !== 'modified') return false;
+      const { groupRef } = notification;
 
       // Find the booking in database
       const booking = await this.db.getBookingByGroupRef(groupRef);
@@ -75,37 +67,5 @@ export class ModificationHandler {
     // (prevents recreated booking from being immediately cancelled)
     await this.db.deletePendingCancellation(groupRef);
     console.log(`Cleared pending cancellation for ${groupRef} (if any)`);
-  }
-
-  /**
-   * Check if email is a modification notification
-   */
-  private isModificationEmail(text: string): boolean {
-    const lowerText = text.toLowerCase();
-    
-    // Check for modification notification markers
-    const modificationMarkers = [
-      'modification notification',
-      'booking modified',
-      'reservation modified',
-      'booking has been modified',
-      'reservation has been modified',
-      'modification of booking',
-    ];
-
-    return modificationMarkers.some(marker => lowerText.includes(marker));
-  }
-
-  /**
-   * Extract group reference from modification email
-   * Supports both numeric and alphanumeric references from Beds24
-   */
-  private extractGroupRef(text: string): string | null {
-    // Try to extract group reference - support alphanumeric refs (e.g., A1B2C3)
-    const groupRefMatch = text.match(/Group Ref:\s*([A-Z0-9]+)/i) || 
-                         text.match(/Booking Ref:\s*([A-Z0-9]+)/i) ||
-                         text.match(/Reference:\s*([A-Z0-9]+)/i);
-    
-    return groupRefMatch ? groupRefMatch[1] : null;
   }
 }

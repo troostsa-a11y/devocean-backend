@@ -14,6 +14,7 @@ import { BOOKING_CLIENT_HEADER, VOUCHER_CLIENT_HEADER, publicRateLimit } from '.
 import { createTrackSessionHandler } from './server/routes/track-session';
 import { createReconcileGuard, createVoucherConfirmHandler, createVoucherValidateHandler } from './server/routes/gift-voucher-lookup';
 import { createStaffAuth } from './server/security/staff-auth';
+import { csvRow } from './server/utils/csv';
 
 /**
  * DEVOCEAN Lodge Email Automation Server
@@ -571,19 +572,9 @@ app.get('/api/admin/guests/export/google', requireRecentVerification, async (req
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const contacts = await guestDb.getSubscribedGuests();
-    const sanitizeCsvField = (value: string): string => {
-      const stripped = value.replace(/"/g, '');
-      if (/^[=+\-@\t\r]/.test(stripped)) {
-        return '\t' + stripped;
-      }
-      return stripped;
-    };
     const lines = ['Email Address,First Name,Last Name'];
     for (const c of contacts) {
-      const email = c.email.toLowerCase().trim();
-      const first = sanitizeCsvField(c.firstName || '');
-      const last = sanitizeCsvField(c.lastName || '');
-      lines.push(`"${email}","${first}","${last}"`);
+      lines.push(csvRow([c.email.toLowerCase(), c.firstName, c.lastName]));
     }
     res.setHeader('Content-Type', 'text/csv');
     res.setHeader('Content-Disposition', 'attachment; filename="devocean-google-customer-match.csv"');

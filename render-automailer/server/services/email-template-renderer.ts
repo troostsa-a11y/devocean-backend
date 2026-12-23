@@ -24,7 +24,7 @@ const DATA_ENTITIES: Record<string, string> = {
   '{': '&#123;', '}': '&#125;',
 };
 
-function escapeEmailData(value: unknown): string {
+export function escapeEmailData(value: unknown): string {
   // Data is text, never template markup. Braces must also remain opaque to
   // subsequent passes through the nested translation-placeholder renderer.
   return String(value).replace(/[&<>"'{}]/g, character => DATA_ENTITIES[character]);

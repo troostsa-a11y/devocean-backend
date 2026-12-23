@@ -33,6 +33,9 @@ services:
         sync: false
       - key: IMAP_FROM_NAME
         sync: false
+      # Exact mailbox that forwards Beds24 notifications; see README.
+      - key: BEDS24_FORWARDER_ADDRESSES
+        value: management@devoceanlodge.com
       - key: ADMIN_EMAIL
         sync: false
       - key: BCC_EMAIL

@@ -40,6 +40,9 @@ In the Render dashboard, go to **Environment** and add:
 | `IMAP_TLS` | `ssl` | Implicit TLS enabled by default (`ssl` or `true`); only explicit `false` disables it |
 | `IMAP_FROM_EMAIL` | `booking@devoceanlodge.com` | Sender email address |
 | `IMAP_FROM_NAME` | `DEVOCEAN Lodge Bookings` | Sender display name |
+| `BEDS24_FORWARDER_ADDRESSES` | `management@devoceanlodge.com` | Exact mailbox(es) that forward Beds24 notifications |
+| `BEDS24_SENDER_DOMAINS` | - | Extra Beds24 sending domains besides `beds24.com` |
+| `TRUSTED_AUTHSERV_ID` | IMAP host | Mail server whose `Authentication-Results` are trusted |
 | `ADMIN_EMAIL` | `admin@devoceanlodge.com` | Admin report recipient |
 | `BCC_EMAIL` | `beds24@devoceanlodge.com` | BCC for all guest emails |
 | `TAXI_EMAIL` | - | Taxi company notification email |
@@ -81,6 +84,22 @@ The service runs continuously and:
 3. **Reports**
    - Daily report at 14:00 CAT (12:00 UTC)
    - Weekly report at 08:00 CAT Monday
+
+## Trusted booking notifications
+
+Mail changes bookings only if both checks pass:
+
+1. **Sender.** It comes from a Beds24 domain with SPF or DKIM passing for that
+   domain, or from an exact address in `BEDS24_FORWARDER_ADDRESSES` with SPF
+   passing for that same address. The lodge domain is never trusted as a whole
+   and is ignored in `BEDS24_SENDER_DOMAINS`, because the public website forms
+   send authenticated mail from it. Never list an address the website or this
+   service sends from, such as `reservations@` or `booking@`.
+2. **Structure.** The subject and the block above the guest details match the
+   Beds24 layout and agree on the action and booking reference.
+
+If the forwarding mailbox changes, update `BEDS24_FORWARDER_ADDRESSES` first;
+mail from other senders is rejected with a `[SECURITY]` log line and marked read.
 
 ## Mailbox ingestion limits
 

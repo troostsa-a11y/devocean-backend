@@ -74,3 +74,4 @@
 - [Website domain ownership](website-domain-ownership.md) — Ponta Oasis is an alternate domain for the same website; confirm its exact hostname before DNS changes.
 - [Lighthouse trail access](lighthouse-trail-access.md) — DEVOCEAN's security-company licence covers guests for free trail access only when they carry a copy.
 - [Beds24 token expiry](beds24-token-expiry.md) — refresh token renews with use and lapses only after 30 idle days; no reminder needed; SM-A235F tokens are staff phones.
+- [Beds24 forwarded notifications](beds24-forwarded-notifications.md) — real Beds24 mail arrives from management@ on the lodge domain; pin trust to that address, never the domain.

@@ -1,5 +1,5 @@
 import imaps from 'imap-simple';
-import { simpleParser } from 'mailparser';
+import type { Beds24Notification } from './beds24-notification';
 import { fetchUnreadBatch, type IngestedMessage } from './imap-ingestion';
 import * as fs from 'fs';
 import type { InsertBooking } from '../../shared/schema';
@@ -30,66 +30,29 @@ interface ParsedBooking {
 export class EmailParser {
   private static mailboxScans = new Map<string, { uidValidity: number; nextSequence: number }>();
   /**
-   * Parse a Beds24 booking notification email
+   * Extract booking data from a verified Beds24 notification
    */
-  static async parseBookingEmail(emailContent: string): Promise<ParsedBooking | null> {
-    try {
-      // Parse the raw email
-      const parsed = await simpleParser(emailContent);
-      const text = parsed.text || '';
-      const html = parsed.html || '';
-      
-      // Check if this is a Beds24 booking notification
-      if (!text.includes('New Booking Notification') && !text.includes('Booking Ref:')) {
-        console.log('Not a Beds24 booking notification');
-        return null;
-      }
-
-      // Extract booking data using regex patterns
-      const bookingData = this.extractBookingData(text);
-      
-      if (!bookingData) {
-        console.error('Failed to extract booking data from email');
-        return null;
-      }
-
-      return {
-        ...bookingData,
-        rawEmailData: {
-          subject: parsed.subject,
-          from: parsed.from?.text,
-          date: parsed.date,
-          text: text,
-          html: html?.toString() || '',
-        },
-      };
-    } catch (error) {
-      console.error('Error parsing email:', error);
+  static async parseBookingEmail(notification: Beds24Notification): Promise<ParsedBooking | null> {
+    const bookingData = this.extractBookingData(notification);
+    if (!bookingData) {
+      console.error('Failed to extract booking data from email');
       return null;
     }
+    const { subject, from, date, text, html } = notification;
+    return { ...bookingData, rawEmailData: { subject, from, date, text, html } };
   }
 
   /**
-   * Extract booking data from email text
+   * Extract booking data from email text. References come from the notification
+   * header, never from guest-supplied text further down the message.
    */
-  private static extractBookingData(text: string): Omit<ParsedBooking, 'rawEmailData'> | null {
+  private static extractBookingData(
+    { text, groupRef, bookingRefs }: Beds24Notification,
+  ): Omit<ParsedBooking, 'rawEmailData'> | null {
     try {
       // Extract booking type
       const bookingTypeMatch = text.match(/Booking Type:\s*([^\n]+)/i);
       const bookingType = bookingTypeMatch ? bookingTypeMatch[1].trim() : undefined;
-
-      // Extract all booking references first
-      const bookingRefMatches = Array.from(text.matchAll(/Booking Ref:\s*(\d+)/g));
-      const bookingRefs = bookingRefMatches.map(match => match[1]);
-
-      if (bookingRefs.length === 0) {
-        console.error('No booking references found');
-        return null;
-      }
-
-      // Extract group reference (optional - use first booking ref as fallback for OTA bookings)
-      const groupRefMatch = text.match(/Group Ref:\s*(\d+)/);
-      const groupRef = groupRefMatch ? groupRefMatch[1] : bookingRefs[0];
 
       // Extract dates
       const checkInMatch = text.match(/Check In\s+(.+?)(?:\n|$)/i);

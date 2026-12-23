@@ -12,6 +12,7 @@
 
 import { verifyCaptcha } from '../_lib/captcha.js';
 import { reserveInquirySend } from '../_lib/inquiry-quota.js';
+import { isLodgeRecipient } from '../_lib/auto-reply-recipient.js';
 
 // Security: Remove CR/LF from header fields to prevent email header injection
 const sanitizeHeader = (str) => String(str).replace(/[\r\n<>]/g, '').trim();
@@ -234,7 +235,7 @@ export async function onRequestPost(context) {
 
     // Email validation
     const emailRegex = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
-    if (!emailRegex.test(sanitizedEmail)) {
+    if (!emailRegex.test(sanitizedEmail) || isLodgeRecipient(sanitizedEmail)) {
       return new Response(JSON.stringify({ error: 'Invalid email address' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

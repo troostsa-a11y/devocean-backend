@@ -1,5 +1,5 @@
 import { DatabaseService } from './database';
-import { EmailParser } from './email-parser';
+import type { Beds24Notification } from './beds24-notification';
 import nodemailer from 'nodemailer';
 import { emailTemplateRenderer } from './email-template-renderer';
 
@@ -46,41 +46,32 @@ export class CancellationHandler {
   }
 
   /**
-   * Parse and process a cancellation email
+   * Process a verified Beds24 notification. Returns false if it is not a cancellation.
    */
-  async processCancellationEmail(emailContent: string, rawData?: any): Promise<boolean> {
+  async processCancellationEmail(notification: Beds24Notification, rawData?: any): Promise<boolean> {
     try {
-      // Check if this is a cancellation email
-      if (!this.isCancellationEmail(emailContent)) {
-        return false;
-      }
-
-      // Extract booking reference from cancellation email
-      const groupRef = this.extractGroupRef(emailContent);
-      if (!groupRef) {
-        console.error('No group reference found in cancellation email');
-        return false;
-      }
+      if (notification.kind !== 'cancelled') return false;
+      const { groupRef, text } = notification;
 
       // Find the booking in database
       const booking = await this.db.getBookingByGroupRef(groupRef);
       
       if (!booking) {
         // Booking doesn't exist - still send goodbye email as courtesy
-        const reason = this.extractCancellationReason(emailContent);
+        const reason = this.extractCancellationReason(text);
         await this.db.storePendingCancellation(groupRef, reason, rawData);
         console.log(`📋 Stored pending cancellation for booking ${groupRef} (booking not yet received)`);
         
         // Send goodbye email using data extracted from cancellation email
         if (this.transporter) {
-          await this.sendStandaloneCancellationEmail(emailContent, groupRef);
+          await this.sendStandaloneCancellationEmail(text, groupRef);
         }
         
         return true;
       }
 
       // Booking exists - process cancellation immediately
-      const reason = this.extractCancellationReason(emailContent);
+      const reason = this.extractCancellationReason(text);
       await this.cancelBooking(groupRef, reason);
 
       console.log(`✅ Cancelled booking ${groupRef} and stopped scheduled emails`);
@@ -270,42 +261,6 @@ export class CancellationHandler {
       month: 'long',
       day: 'numeric',
     });
-  }
-
-  /**
-   * Check if email is a cancellation notification
-   */
-  private isCancellationEmail(text: string): boolean {
-    const lowerText = text.toLowerCase();
-    
-    // First, check if this is explicitly a NEW BOOKING - if so, NOT a cancellation
-    if (lowerText.includes('new booking notification')) {
-      return false;
-    }
-    
-    // Check for explicit cancellation notification markers at the START of the email
-    // (not just anywhere in the booking terms)
-    const cancellationMarkers = [
-      'cancellation notification',
-      'booking cancelled',
-      'reservation cancelled',
-      'booking has been cancelled',
-      'reservation has been cancelled',
-    ];
-
-    return cancellationMarkers.some(marker => lowerText.includes(marker));
-  }
-
-  /**
-   * Extract group reference from cancellation email
-   */
-  private extractGroupRef(text: string): string | null {
-    // Try to extract group reference
-    const groupRefMatch = text.match(/Group Ref:\s*(\d+)/i) || 
-                         text.match(/Booking Ref:\s*(\d+)/i) ||
-                         text.match(/Reference:\s*(\d+)/i);
-    
-    return groupRefMatch ? groupRefMatch[1] : null;
   }
 
   /**

@@ -11,6 +11,7 @@
 
 import { verifyCaptcha } from '../_lib/captcha.js';
 import { reserveInquirySend } from '../_lib/inquiry-quota.js';
+import { isLodgeRecipient } from '../_lib/auto-reply-recipient.js';
 
 // Server-side allowlist: only these operator names may receive lodge-branded mail.
 // Adding or changing a recipient requires a code deploy — client input cannot override this.
@@ -151,7 +152,7 @@ export async function onRequestPost(context) {
 
     // Email validation (guest address only — operator address comes from the allowlist)
     const emailRegex = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
-    if (!emailRegex.test(sanitizedEmail)) {
+    if (!emailRegex.test(sanitizedEmail) || isLodgeRecipient(sanitizedEmail)) {
       return new Response(JSON.stringify({ error: 'Invalid email address' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

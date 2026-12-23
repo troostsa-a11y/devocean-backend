@@ -73,6 +73,17 @@ describe.each([['contact', contact], ['experience', experience]])('%s send admis
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it.each([
+    'reservations@devoceanlodge.com', 'Booking@DevoceanLodge.COM', 'a@mail.devoceanlodge.com',
+    'a@devoceanlodge.com.', 'a@mail.devoceanlodge\u3002com', 'a@ｄevoceanlodge.com',
+  ])('never sends an auto-reply to the lodge mailbox %s', async email => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const text = 'Booking Cancelled Group Ref: 123456';
+    expect((await handler(context({ email, name: text, message: text }))).status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('does not admit requests with a rejected CAPTCHA', async () => {
     vi.mocked(verifyCaptcha).mockResolvedValueOnce({ success: false, error: 'Invalid CAPTCHA' });
     const fetchMock = vi.fn();

@@ -234,8 +234,8 @@ test('untrusted mail cannot reach booking handlers; header authentication exclud
   const body = 'From: attacker@example.invalid\r\nSubject: Spoof\r\n\r\nAuthentication-Results: forged; spf=pass';
   const service: any = Object.create(EmailAutomationService.prototype);
   service.db = { logEmailCheck: async () => {} };
-  service.validateSenderAuthenticity = (address: string, headers: Map<string, unknown>) => {
-    assert.equal(address, 'attacker@example.invalid');
+  service.validateSenderAuthenticity = (addresses: string[], headers: Map<string, unknown>) => {
+    assert.deepEqual(addresses, ['attacker@example.invalid']);
     assert.equal(headers.has('authentication-results'), false);
     return { trusted: false, reason: 'untrusted' };
   };

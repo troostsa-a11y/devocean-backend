@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { DatabaseService } from './database';
+import { escapeEmailData } from './email-template-renderer';
 
 /**
  * Admin Reporting Service
@@ -273,10 +274,10 @@ export class AdminReportingService {
           <tbody>
             ${data.recentBookings.map(b => `
               <tr>
-                <td>${b.groupRef}</td>
-                <td>${b.guestName}</td>
-                <td>${b.checkInDate}</td>
-                <td class="${b.status === 'active' ? 'success' : b.status === 'cancelled' ? 'error' : ''}">${b.status}</td>
+                <td>${escapeEmailData(b.groupRef)}</td>
+                <td>${escapeEmailData(b.guestName)}</td>
+                <td>${escapeEmailData(b.checkInDate)}</td>
+                <td class="${b.status === 'active' ? 'success' : b.status === 'cancelled' ? 'error' : ''}">${escapeEmailData(b.status)}</td>
               </tr>
             `).join('')}
           </tbody>
@@ -301,7 +302,7 @@ export class AdminReportingService {
       <div class="section">
         <h2>⚠️ Recent Errors</h2>
         <ul>
-          ${data.recentErrors.map(error => `<li class="error">${error}</li>`).join('')}
+          ${data.recentErrors.map(error => `<li class="error">${escapeEmailData(error)}</li>`).join('')}
         </ul>
       </div>
       ` : ''}
@@ -459,7 +460,7 @@ export class AdminReportingService {
       <div class="section">
         <h2>⚠️ Issues This Week</h2>
         <ul>
-          ${data.recentErrors.map(error => `<li class="error">${error}</li>`).join('')}
+          ${data.recentErrors.map(error => `<li class="error">${escapeEmailData(error)}</li>`).join('')}
         </ul>
       </div>
       ` : `
