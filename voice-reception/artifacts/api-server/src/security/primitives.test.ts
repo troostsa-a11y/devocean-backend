@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { secretsEqual } from "./secrets";
+import { createHash } from "node:crypto";
+import { hashSecret, matchesSecretHash, secretsEqual } from "./secrets";
+import { databaseTls, withoutTlsParams } from "../../../../lib/db/src/tls";
 import { allowedOrigins, originAllowed, trustedProxies, clientAddress } from "./origins";
 import { validateVoiceAudio } from "./audio";
 import { RelayBudget, validateRelayMessage } from "./relayMessages";
@@ -27,6 +29,21 @@ describe("constant-time secret comparisons and origin boundaries", () => {
       expect(secretsEqual(candidate, "correct-secret")).toBe(false);
     }
     expect(secretsEqual("", "")).toBe(false);
+  });
+  it("writes versioned SHA-512 hashes and still verifies legacy SHA-256 hashes", () => {
+    const legacy = createHash("sha256").update("token").digest("hex");
+    expect(hashSecret("token")).toMatch(/^sha512:[0-9a-f]{128}$/);
+    for (const stored of [hashSecret("token"), legacy]) {
+      expect(matchesSecretHash("token", stored)).toBe(true);
+      expect(matchesSecretHash("other", stored)).toBe(false);
+      expect(matchesSecretHash(stored, stored)).toBe(false);
+    }
+  });
+  it("does not let the database URL weaken certificate verification", () => {
+    expect(databaseTls()).toMatchObject({ rejectUnauthorized: true, minVersion: "TLSv1.3" });
+    expect(withoutTlsParams("postgresql://u:p@db.test/x")).toBe("postgresql://u:p@db.test/x");
+    expect(withoutTlsParams("postgresql://u:p@db.test/x?sslmode=no-verify&ssl=0&sslmode=disable")).toBe("postgresql://u:p@db.test/x");
+    expect(withoutTlsParams("postgresql://u:p@db.test/x?sslmode=require&application_name=marin")).toBe("postgresql://u:p@db.test/x?application_name=marin");
   });
   it("allows exact lodge origins only, not wildcard suffixes, null or arbitrary origins", () => {
     vi.stubEnv("NODE_ENV", "production");

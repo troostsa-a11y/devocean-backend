@@ -81,6 +81,10 @@ services:
       # Format: postgresql://postgres.<ref>:password@aws-0-eu-west-3.pooler.supabase.com:5432/postgres
       - key: RECEPTION_DATABASE_URL
         sync: false
+      # Optional: PEM root CA for the database. The Supabase root is built in;
+      # set this only if Supabase rotates its CA before the code is updated.
+      - key: RECEPTION_DB_CA_CERT
+        sync: false
       # Staff and service access: see docs/staff-access.md
       - key: AUTOMAILER_SERVICE_KEY
         sync: false

@@ -87,10 +87,10 @@ The main privilege boundary is public guest access versus staff/admin booking, P
 
 - **Email trust:** the lodge's own sender domain is automatically trusted, while public forms generate DKIM-signed auto-replies from that domain. Cancellation/modification/booking parsers operate on raw RFC822 text. Keep provider identity and structured intent separate.
 - **Monetary randomness:** voucher codes use `Math.random()`. Node's V8 state recovery has been demonstrated on the pinned Node 20.19.0 runtime; do not treat validation throttling as a substitute for CSPRNG generation.
-- **Transport:** the receptionist PostgreSQL pool strips `sslmode` and sets `rejectUnauthorized:false`, exposing credentials/PII to active network interception.
+- **Transport:** the receptionist PostgreSQL pool requires TLS 1.3 with CA and hostname verification; TLS parameters in `RECEPTION_DATABASE_URL` cannot weaken it.
 - **Availability:** booking proxies omit trusted visitor IPs, leading to shared rate-limit buckets. Voucher confirm/validate and session tracking lack adequate abuse controls. Realtime WebSockets leak work leases on malformed handshakes and lack heartbeat/idle and slow-reader controls.
 - **Stored staff-side injection:** the Google Customer Match CSV leaves the email column formula-active; admin report emails interpolate guest names and errors without HTML escaping.
-- **Cryptographic migration:** application-controlled SHA-256 remains in admin/capability/PII hashing. It is a CNSA migration issue, not evidence of a practical preimage attack or plaintext password storage.
+- **Cryptographic migration:** application-controlled hashing of credentials, capabilities and PII uses SHA-512. Unprefixed SHA-256 guest capability hashes are accepted only within the 24-hour conversation lifetime. TOTP keeps HMAC-SHA-1 as authenticator apps require.
 - **Deliberately not promoted:** no `anon` key or PostgREST exposure was found for the Supabase RLS configuration, so it is not currently an exploitable public-access finding. Blind enumeration of the full 60-bit voucher space is not claimed to be practical.
 
 ## Operational Constraints

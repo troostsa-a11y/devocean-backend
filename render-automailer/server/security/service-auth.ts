@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { RequestHandler } from 'express';
 
-const digest = (value: string) => createHash('sha256').update(value, 'utf8').digest();
+const digest = (value: string) => createHash('sha512').update(value, 'utf8').digest();
 
 /**
  * Machine-to-machine credential for the Cloudflare Pages Functions and the

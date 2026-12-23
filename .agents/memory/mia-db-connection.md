@@ -24,9 +24,11 @@ The shard suffix (`aws-0-*`, `aws-1-*`) is assigned per-project by Supabase. Get
 
 When Drizzle logs `(ENOTFOUND) tenant/user postgres.PROJECT_REF not found`, PgBouncer is rejecting the tenant because the shard doesn't own it. The hostname resolves; pg-node maps the FATAL to ENOTFOUND. Fix: copy URL from Supabase Connect UI verbatim.
 
-## SSL stripping
+## TLS verification
 
-`lib/db/src/index.ts` strips `sslmode=` from DATABASE_URL and sets `ssl: { rejectUnauthorized: false }`. Required because pg-connection-string maps `sslmode=require` → verify-full (`rejectUnauthorized: true`), which rejects Supabase's cert.
+Supabase's pooler uses a private CA, so verification needs the Supabase root (bundled in code; `RECEPTION_DB_CA_CERT` overrides it). Never go back to `rejectUnauthorized: false`.
+**Why:** `sslmode` in the URL makes pg replace the entire `ssl` option, losing the CA. That caused the old "certificate rejected" failures, not a bad Supabase certificate.
+**How to apply:** on `SELF_SIGNED_CERT_IN_CHAIN`, check for a rotated CA and compare its fingerprint with Supabase's published one.
 
 ## Drizzle migrations are transactional
 

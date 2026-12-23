@@ -1,6 +1,7 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import * as schema from "./schema";
+import { databaseTls, withoutTlsParams } from "./tls";
 
 const { Pool } = pg;
 
@@ -10,14 +11,7 @@ if (!process.env.RECEPTION_DATABASE_URL) {
   );
 }
 
-// Strip sslmode from the URL so pg-connection-string doesn't inject its own
-// SSL config (it currently treats sslmode=require as verify-full, which sets
-// rejectUnauthorized:true and overrides the Pool-level ssl option).
-// We handle SSL explicitly via the ssl option below.
-const connectionString = process.env.RECEPTION_DATABASE_URL.replace(
-  /([?&])sslmode=[^&]*/,
-  (_, sep) => sep === "?" ? "" : sep,
-).replace(/\?$/, "");
+const connectionString = withoutTlsParams(process.env.RECEPTION_DATABASE_URL);
 
 // Diagnostic: log host/user so Render logs confirm which URL is actually in use.
 // Password is stripped — only host, port and username are logged.
@@ -32,7 +26,7 @@ try {
 
 export const pool = new Pool({
   connectionString,
-  ssl: { rejectUnauthorized: false },
+  ssl: databaseTls(),
   max: 10,
   connectionTimeoutMillis: 5000,
   statement_timeout: 5000,

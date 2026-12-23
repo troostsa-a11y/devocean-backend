@@ -44,7 +44,7 @@ export function createStaffSessionStore(client: postgres.Sql) {
     async consume(limits: AttemptLimit[]): Promise<boolean> {
       await init();
       const buckets = limits.map((limit) => ({
-        ...limit, key: createHash('sha256').update(limit.key).digest('hex'),
+        ...limit, key: createHash('sha512').update(limit.key).digest('hex'),
       }));
       return client.begin(async (tx) => {
         await tx`SELECT pg_advisory_xact_lock(638214, 3)`;

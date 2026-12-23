@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import { randomBytes } from "node:crypto";
 import { db, conversations } from "@workspace/db";
 import { eq } from "drizzle-orm";
-import { hashSecret, secretsEqual } from "./secrets";
+import { hashSecret, matchesSecretHash } from "./secrets";
 import { AbuseLimitError, consumeLimits, aiLimits, creationLimits } from "./abuse";
 import { clientAddress } from "./origins";
 import { staffOf } from "../middleware/adminAuth";
@@ -30,7 +30,8 @@ export async function authorizeConversation(
   if (!conversation) return null;
   if (admin) return conversation.id;
   if (!conversation.hash || Date.now() - conversation.createdAt.getTime() >= TOKEN_LIFETIME_MS) return null;
-  return secretsEqual(hashSecret(token as string), conversation.hash) ? conversation.id : null;
+  // The lifetime check above also retires legacy SHA-256 hashes within 24 hours.
+  return matchesSecretHash(token as string, conversation.hash) ? conversation.id : null;
 }
 
 export const conversationAuth: RequestHandler = async (req, res, next) => {

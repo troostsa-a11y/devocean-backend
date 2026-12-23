@@ -1,15 +1,16 @@
 import { createHash } from 'node:crypto';
 import type postgres from 'postgres';
 
-const hash = (value: string) => createHash('sha256').update(value.trim().toLowerCase()).digest('hex');
+const hash = (value: string) => createHash('sha512').update(value.trim().toLowerCase()).digest('hex');
 
+// Hashed keys carry a format version so a future hash change cannot collide.
 export function inquiryBuckets(ip: string, email: string, operatorEmail?: string) {
   return [
-    { key: `ip:${hash(ip)}`, limit: 3, seconds: 15 * 60 },
-    { key: `recipient:${hash(email)}`, limit: 3, seconds: 60 * 60 },
+    { key: `v2:ip:${hash(ip)}`, limit: 3, seconds: 15 * 60 },
+    { key: `v2:recipient:${hash(email)}`, limit: 3, seconds: 60 * 60 },
     { key: 'global:hour', limit: 60, seconds: 60 * 60 },
     { key: 'global:day', limit: 200, seconds: 24 * 60 * 60 },
-    ...(operatorEmail ? [{ key: `operator:${hash(operatorEmail)}`, limit: 20, seconds: 60 * 60 }] : []),
+    ...(operatorEmail ? [{ key: `v2:operator:${hash(operatorEmail)}`, limit: 20, seconds: 60 * 60 }] : []),
   ];
 }
 

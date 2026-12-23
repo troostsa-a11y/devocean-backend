@@ -125,7 +125,7 @@ export async function verifyStaffLogin(
 }
 
 export function hashToken(token: string): string {
-  return createHash('sha256').update(token, 'utf8').digest('hex');
+  return createHash('sha512').update(token, 'utf8').digest('hex');
 }
 
 export function newSessionToken(): string {
