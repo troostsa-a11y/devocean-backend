@@ -51,7 +51,7 @@ afterEach(() => { if (client.readyState !== 3) client.close(); vi.useRealTimers(
 describe("relay client boundary and bounded lifetime", () => {
   it("keeps the model, prompt, output budget and tools under server control", () => {
     const session = upstream.sent[0].session;
-    expect(session.type).toBe("realtime"); expect(session.instructions).toBe("Trusted lodge instructions.");
+    expect(session.type).toBe("realtime"); expect(session.instructions).toContain("Trusted lodge instructions.");
     expect(session.max_output_tokens).toBe(1024); expect(session.parallel_tool_calls).toBe(false);
     expect(session.audio.input.turn_detection.type).toBe("server_vad");
     expect(client.sent[0].type).toBe("session.ready");
@@ -73,6 +73,31 @@ describe("relay client boundary and bounded lifetime", () => {
     expect(upstream.sent.at(-1).session.audio.input.turn_detection).toBeNull();
     client.emit("message", Buffer.from('{"type":"client.mia_playback_done"}'), false);
     expect(upstream.sent.at(-1).session.audio.input.turn_detection.type).toBe("server_vad");
+  });
+  it("answers once per guest turn in the detected language, without waiting forever or storing speech", () => {
+    const event = (value: object) => upstream.emit("message", Buffer.from(JSON.stringify(value)));
+    const answers = () => upstream.sent.filter((sent: any) => sent.type === "response.create").length;
+    const transcribed = (item_id: string, transcript: string, code: string) =>
+      event({ type: "conversation.item.input_audio_transcription.completed", item_id, transcript, languages: [{ code }] });
+    event({ type: "input_audio_buffer.committed", item_id: "a" });
+    expect(answers()).toBe(0);
+    transcribed("a", "Hallo, wat kost de chapa?", "nl");
+    expect(answers()).toBe(1);
+    expect(upstream.sent.at(-2).item).toMatchObject({ role: "system" });
+    expect(upstream.sent.at(-2).item.content[0].text).toContain("Dutch");
+    expect(upstream.sent.at(-2).item.content[0].text).not.toContain("wat kost");
+    vi.advanceTimersByTime(3_000);
+    expect(answers()).toBe(1);
+    // A short word does not switch language; a late transcript does not answer twice.
+    event({ type: "input_audio_buffer.committed", item_id: "b" });
+    transcribed("b", "Okay", "en");
+    expect(upstream.sent.at(-2).item.content[0].text).toContain("Dutch");
+    event({ type: "input_audio_buffer.committed", item_id: "c" });
+    vi.advanceTimersByTime(3_000);
+    transcribed("c", "How much is it?", "en");
+    expect(answers()).toBe(3);
+    expect(JSON.stringify(client.sent)).not.toContain("wat kost");
+    expect(state.saved).not.toHaveBeenCalled();
   });
   it("uses the gateway-authorized conversation for model tools and saved transcripts", async () => {
     upstream.emit("message", Buffer.from(JSON.stringify({

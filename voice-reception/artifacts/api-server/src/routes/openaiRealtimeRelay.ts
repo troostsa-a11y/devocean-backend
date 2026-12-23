@@ -5,6 +5,8 @@ import { logger } from "../lib/logger.js";
 import { db, withDbRetry } from "@workspace/db";
 import { messages } from "@workspace/db";
 import { MAX_COMPLETION_TOKENS, REALTIME_DURATION_MS } from "../security/abuse";
+import { SpokenLanguage, TRANSCRIPTION_MODEL } from "../lib/spokenLanguage";
+import { SpokenTranscript, toVoiceInstructions } from "../lib/voiceSpeechRules";
 import { validateRelayMessage, RelayBudget } from "../security/relayMessages";
 
 const REALTIME_MODEL = () =>
@@ -14,6 +16,8 @@ const API_KEY = () => process.env.AI_INTEGRATIONS_OPENAI_API_KEY ?? "";
 const HEARTBEAT_MS = 20_000;
 // Longer than a tool lookup or a spoken answer, shorter than the five-minute cap.
 const IDLE_TIMEOUT_MS = 2 * 60_000;
+// Transcription normally takes about half a second; never keep a guest waiting for it.
+const LANGUAGE_WAIT_MS = 2_500;
 const MAX_CLIENT_BUFFER_BYTES = 1024 * 1024;
 
 /**
@@ -90,6 +94,7 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     clearTimeout(idle);
     clearInterval(heartbeat);
     clearUnmuteFallbackTimer();
+    clearPendingAnswer();
   }
 
   /** A browser that stops reading must not make us buffer audio without limit. */
@@ -115,6 +120,7 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
   // ── Quality-control: save Mia's assistant turns to DB ─────────────────────
   // Accumulates the text delta for the current Mia response
   let miaTranscriptBuffer = "";
+  const spokenTranscript = new SpokenTranscript();
   // Guard: only fire the opening response.create on the first session.updated.
   // Subsequent session.update calls (VAD mute/unmute) also trigger session.updated
   // and must NOT fire another response.create or the session loops infinitely.
@@ -170,6 +176,31 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     }
   }
 
+  // ── Answer in the guest's language ──────────────────────────────────────────
+  // Automatic responses are off: after each guest turn we wait briefly for its
+  // detected language, tell the model, then ask for the answer.
+  const spokenLanguage = new SpokenLanguage(lang);
+  let pendingItemId: string | undefined;
+  let languageTimer: NodeJS.Timeout | undefined;
+
+  function clearPendingAnswer(): void {
+    clearTimeout(languageTimer);
+    languageTimer = undefined;
+    pendingItemId = undefined;
+  }
+
+  function answerGuest(note?: string): void {
+    clearPendingAnswer();
+    if (responseInFlight || openaiWs.readyState !== WebSocket.OPEN) return;
+    if (note) {
+      openaiWs.send(JSON.stringify({
+        type: "conversation.item.create",
+        item: { type: "message", role: "system", content: [{ type: "input_text", text: note }] },
+      }));
+    }
+    openaiWs.send(JSON.stringify({ type: "response.create" }));
+  }
+
   function flushMiaTranscript(): void {
     const text = miaTranscriptBuffer.trim();
     miaTranscriptBuffer = "";
@@ -195,13 +226,14 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
   // by OpenAI; during that window, speaker bleed/ambient noise can trigger a false
   // VAD "speech_started" and OpenAI itself (not our relay) truncates the response
   // mid-sentence. Disabling interrupt_response at the source closes this race
-  // entirely, regardless of message timing. create_response stays default (true)
-  // so normal end-of-turn auto-response still works.
+  // entirely, regardless of message timing. create_response is off because
+  // answerGuest() requests each answer once the spoken language is known.
   const SERVER_VAD = {
     type: "server_vad" as const,
     threshold: 0.65,          // higher = less sensitive to ambient noise (default 0.5)
     silence_duration_ms: 600, // wait a bit longer before cutting off speech
     prefix_padding_ms: 300,
+    create_response: false,
     // NOTE: interrupt_response is NOT a valid field for gpt-realtime-2 —
     // OpenAI returns unknown_parameter which cascades into "failed to connect".
     // The VAD mute/unmute pattern (turn_detection:null on response.created,
@@ -216,9 +248,9 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
       type: "session.update",
       session: {
         type: "realtime",
-        instructions: buildSystemPrompt(lang, currency),
+        instructions: toVoiceInstructions(buildSystemPrompt(lang, currency)),
         audio: {
-          input: { turn_detection: SERVER_VAD },
+          input: { turn_detection: SERVER_VAD, transcription: { model: TRANSCRIPTION_MODEL } },
           output: { voice: "coral" },
         },
         tools: realtimeTools,
@@ -334,6 +366,27 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
       return; // do not relay the false speech_started event to the browser
     }
 
+    // The guest carried on talking: answer after the next pause instead.
+    if (evtType === "input_audio_buffer.speech_started") clearPendingAnswer();
+
+    if (evtType === "input_audio_buffer.committed" && !responseInFlight) {
+      clearPendingAnswer();
+      pendingItemId = event.item_id as string;
+      languageTimer = setTimeout(() => answerGuest(), LANGUAGE_WAIT_MS);
+    }
+
+    if (evtType.startsWith("conversation.item.input_audio_transcription.")) {
+      if (event.item_id === pendingItemId) {
+        if (evtType.endsWith(".completed")) {
+          answerGuest(spokenLanguage.note(String(event.transcript ?? ""), event.languages));
+        } else if (evtType.endsWith(".failed")) {
+          logger.warn("Realtime relay: guest language detection failed");
+          answerGuest();
+        }
+      }
+      return; // used only to recognise the language; not relayed or stored
+    }
+
     // Track call_id → function name so we can look it up when args are done
     if (evtType === "response.output_item.added") {
       const item = event.item as Record<string, unknown> | undefined;
@@ -382,12 +435,19 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     // NOTE: user audio transcript events (conversation.item.input_audio_transcription.*)
     // are relayed to the browser but deliberately NOT stored in the database.
     if (evtType === "response.output_audio_transcript.delta" && event.delta) {
-      miaTranscriptBuffer = (miaTranscriptBuffer + String(event.delta)).slice(0, 8000);
-      // fall through — still relay to browser for live UI
+      const delta = spokenTranscript.push(String(event.delta));
+      miaTranscriptBuffer = (miaTranscriptBuffer + delta).slice(0, 8000);
+      if (delta) sendToClient(JSON.stringify({ ...event, delta }));
+      return;
     }
 
     // Mia finished one response turn: persist the buffered transcript
     if (evtType === "response.done") {
+      const rest = spokenTranscript.flush();
+      if (rest) {
+        miaTranscriptBuffer += rest;
+        sendToClient(JSON.stringify({ type: "response.output_audio_transcript.delta", delta: rest }));
+      }
       flushMiaTranscript();
       // fall through — still relay to browser
     }
