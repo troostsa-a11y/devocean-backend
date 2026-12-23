@@ -43,7 +43,13 @@ services:
         sync: false
       - key: TAXI_NAME
         sync: false
-      - key: ADMIN_API_KEY
+      # Staff and service access: see docs/staff-access.md
+      - key: AUTOMAILER_SERVICE_KEY
+        sync: false
+      - key: STAFF_ACCOUNTS
+        sync: false
+      # Only during key rotation; remove afterwards.
+      - key: AUTOMAILER_SERVICE_KEY_PREVIOUS
         sync: false
       # ─── Native direct booking (Beds24 REST API + Stripe deposit checkout) ───
       - key: BEDS24_REFRESH_TOKEN

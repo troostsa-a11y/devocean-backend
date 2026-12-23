@@ -2,22 +2,22 @@
  * Cloudflare Pages Function — POST /api/booking/quote
  *
  * Proxies a multi-room cart quote request to the automailer's native booking
- * API, attaching the shared admin key (held only on the server) and the
+ * API, attaching the scoped service key (held only on the server) and the
  * visitor's country (for parity with the rest of the pipeline). Totals,
  * per-leg deposits and balances are always recomputed server-side by the
  * automailer from a fresh Beds24 quote — never trusted from the browser.
  *
  * Required Cloudflare Pages environment variables:
  *   AUTOMAILER_URL — Render service URL, e.g. "https://your-app.onrender.com"
- *   ADMIN_API_KEY  — Same key used by the automailer's requireAdminKey middleware
+ *   AUTOMAILER_SERVICE_KEY  — Same key used by the automailer's requireServiceKey middleware
  */
 
 export async function onRequestPost(context) {
   const { request, env } = context;
   const automailerUrl = env.AUTOMAILER_URL;
-  const adminKey = env.ADMIN_API_KEY;
+  const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
-  if (!automailerUrl || !adminKey) {
+  if (!automailerUrl || !serviceKey) {
     return json({ error: 'Booking is not available right now.' }, 503);
   }
 
@@ -35,7 +35,7 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-key': adminKey,
+        'x-admin-key': serviceKey,
         'cf-ipcountry': request.headers.get('cf-ipcountry') || '',
       },
       body: JSON.stringify(body),

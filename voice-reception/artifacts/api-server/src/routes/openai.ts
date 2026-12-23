@@ -19,6 +19,7 @@ import {
 } from "@workspace/integrations-openai-ai-server/audio";
 import { lodgeTools, runTool } from "../beds24/tool";
 import { getLodgeToday } from "../beds24/dates";
+import { requireRecentVerification } from "../middleware/adminAuth";
 import { newConversationCredential } from "../security/conversations";
 import { clientAddress } from "../security/origins";
 import { boundedHistory } from "../security/aiWork";
@@ -368,7 +369,7 @@ router.get("/conversations/:id", async (req, res) => {
 });
 
 // Delete conversation
-router.delete("/conversations/:id", async (req, res) => {
+router.delete("/conversations/:id", requireRecentVerification, async (req, res) => {
   const parsed = DeleteOpenaiConversationParams.safeParse({ id: Number(req.params.id) });
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid id" });

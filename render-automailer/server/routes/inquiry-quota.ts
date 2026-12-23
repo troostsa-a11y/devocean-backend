@@ -3,7 +3,7 @@ import type { Request, Response } from 'express';
 export function createInquiryQuotaHandler(database: () => {
   reserveInquirySend: (ip: string, email: string, operatorEmail?: string) => Promise<number>;
 } | undefined) {
-  // Mount only behind requireAdminKey. The trusted Pages function, not a public
+  // Mount only behind requireServiceKey. The trusted Pages function, not a public
   // browser, supplies the client IP and validated recipient identities.
   return async (req: Request, res: Response) => {
     res.set('Cache-Control', 'no-store');

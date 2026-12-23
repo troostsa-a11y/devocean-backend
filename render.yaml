@@ -42,6 +42,14 @@ services:
         sync: false
       - key: TAXI_NAME
         sync: false
+      # Staff and service access: see docs/staff-access.md
+      - key: AUTOMAILER_SERVICE_KEY
+        sync: false
+      - key: STAFF_ACCOUNTS
+        sync: false
+      # Only during key rotation; remove afterwards.
+      - key: AUTOMAILER_SERVICE_KEY_PREVIOUS
+        sync: false
 
   - type: web
     name: Receptionist
@@ -72,6 +80,14 @@ services:
       # Separate from the Lodge/automailer DB (LODGE_DATABASE_URL on the Automailer service).
       # Format: postgresql://postgres.<ref>:password@aws-0-eu-west-3.pooler.supabase.com:5432/postgres
       - key: RECEPTION_DATABASE_URL
+        sync: false
+      # Staff and service access: see docs/staff-access.md
+      - key: AUTOMAILER_SERVICE_KEY
+        sync: false
+      - key: STAFF_ACCOUNTS
+        sync: false
+      # Booking engine (Automailer) base URL used for Marin's availability lookups.
+      - key: AUTOMAILER_URL
         sync: false
       # Required: OpenAI credentials for voice processing.
       # AI_INTEGRATIONS_OPENAI_API_KEY  → your OpenAI secret key (sk-...)

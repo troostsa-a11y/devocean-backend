@@ -9,16 +9,16 @@
  *
  * Required Cloudflare Pages environment variables:
  *   AUTOMAILER_URL   — Render service URL, e.g. "https://your-app.onrender.com"
- *   ADMIN_API_KEY    — Same key used by the automailer's requireAdminKey middleware
+ *   AUTOMAILER_SERVICE_KEY    — Same key used by the automailer's requireServiceKey middleware
  */
 
 export async function onRequestPost(context) {
   const { request, env } = context;
 
   const automailerUrl = env.AUTOMAILER_URL;
-  const adminKey      = env.ADMIN_API_KEY;
+  const serviceKey      = env.AUTOMAILER_SERVICE_KEY;
 
-  if (!automailerUrl || !adminKey) {
+  if (!automailerUrl || !serviceKey) {
     return new Response(JSON.stringify({ error: 'Automailer not configured' }), {
       status: 503,
       headers: { 'Content-Type': 'application/json' },
@@ -50,7 +50,7 @@ export async function onRequestPost(context) {
       method:  'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-key':  adminKey,
+        'x-admin-key':  serviceKey,
       },
       body: JSON.stringify({ cid, lang, currency, country }),
     });

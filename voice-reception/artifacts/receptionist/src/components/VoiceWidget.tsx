@@ -4,7 +4,6 @@ import {
   createGuestConversation, conversationHeaders, guestRequestError, type GuestConversation,
   type RealtimeStatus,
 } from "@workspace/integrations-openai-ai-react/audio";
-import { getStoredToken } from "@/lib/auth";
 import { Mic, PhoneOff, Loader2, AlertCircle, CloudOff, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -41,11 +40,8 @@ export function VoiceWidget({ conversationId, onConversationCreated, iconOnly = 
 
   const ensureConversation = useCallback(async (signal: AbortSignal) => {
     if (conversationId) {
-      const token = getStoredToken();
-      if (!token) throw new Error("Please sign in again to use this staff conversation.");
-      return { identifier: String(conversationId), headers: {
-        "Content-Type": "application/json", Authorization: `Bearer ${token}`,
-      } };
+      // Staff view: the browser attaches the HttpOnly session cookie.
+      return { identifier: String(conversationId), headers: { "Content-Type": "application/json" } };
     }
     if (!guestConversationRef.current) {
       guestConversationRef.current = await createGuestConversation("Voice Widget Session", signal);

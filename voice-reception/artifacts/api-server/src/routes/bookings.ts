@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db, withDbRetry } from "@workspace/db";
 import { bookings } from "@workspace/db";
 import { eq, desc } from "drizzle-orm";
+import { requireRecentVerification } from "../middleware/adminAuth";
 import {
   GetBookingParams,
   DeleteBookingParams,
@@ -51,7 +52,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // Delete booking
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireRecentVerification, async (req, res) => {
   const parsed = DeleteBookingParams.safeParse({ id: Number(req.params.id) });
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid id" });

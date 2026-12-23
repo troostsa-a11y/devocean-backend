@@ -44,7 +44,7 @@
 - [Marin park transport](marin-park-transport.md) — domestic chapa routes are not Kosi Bay border trips; include 4x4 access and a confirmed game-drive reservation.
 - [Marin transport timing](marin-transport-timing.md) — distinguish scheduled government buses from fill-up-and-go chapas; an arranged airport pickup does not fix the minibus departure.
 - [Webhook recheck occupancy stripping](webhook-recheckquote-occupancy.md) — recheckCartQuote must preserve per-leg adults/children/infants; stripping them triggers distributeGuests→PARTY_TOO_LARGE (Beds24 maxChildren=0) → false sold_out refund on every booking with children
-- [Receptionist admin auth pattern](receptionist-admin-auth.md) — all admin API calls must use customFetch (auto-injects Bearer); bare fetch() bypasses auth → 401; async Express routes need explicit try/catch or errors are silently swallowed
+- [Staff admin authentication](receptionist-admin-auth.md) — individual password+TOTP sessions via same-origin cookies; the service key never authorizes a person.
 - [CF AI Crawl Control noindex](cf-ai-crawl-noindex.md) — Training=Block makes CF serve X-Robots-Tag noindex to Googlebot only (invisible to curl); GSC phantom noindex → check AI Crawl Control first
 - [Stale prod after deploy](stale-deploy-layers.md) — 4 masking layers: CF Google tag gateway SW, Cache-everything rule, long-cached /js assets need ?v= + max-age=0, then local browser cache; curl first
 - [Stable locale URL architecture](stable-locale-urls.md) — /pt-pt/, /de/, /zh-hans/ etc; en-GB stays at root; setLang() does full navigation; edge injects __DEVOCEAN_LOCALE__ + html lang; sitemap generated in prebuild

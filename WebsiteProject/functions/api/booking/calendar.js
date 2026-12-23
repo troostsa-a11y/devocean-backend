@@ -2,22 +2,22 @@
  * Cloudflare Pages Function — GET /api/booking/calendar?startDate&endDate
  *
  * Proxies a per-date price-calendar request to the automailer's native booking
- * API, attaching the shared admin key (held only on the server) and the
+ * API, attaching the scoped service key (held only on the server) and the
  * visitor's country (for parity with the rest of the pipeline). The automailer
  * derives the per-date prices live from Beds24; the browser only ever receives
  * the resulting price map (used to colour the date picker by rate tier).
  *
  * Required Cloudflare Pages environment variables:
  *   AUTOMAILER_URL — Render service URL, e.g. "https://your-app.onrender.com"
- *   ADMIN_API_KEY  — Same key used by the automailer's requireAdminKey middleware
+ *   AUTOMAILER_SERVICE_KEY  — Same key used by the automailer's requireServiceKey middleware
  */
 
 export async function onRequestGet(context) {
   const { request, env } = context;
   const automailerUrl = env.AUTOMAILER_URL;
-  const adminKey = env.ADMIN_API_KEY;
+  const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
-  if (!automailerUrl || !adminKey) {
+  if (!automailerUrl || !serviceKey) {
     return json({ error: 'Booking is not available right now.' }, 503);
   }
 
@@ -29,7 +29,7 @@ export async function onRequestGet(context) {
     const upstream = await fetch(`${automailerUrl}/api/booking/calendar${search}`, {
       method: 'GET',
       headers: {
-        'x-admin-key': adminKey,
+        'x-admin-key': serviceKey,
         'cf-ipcountry': request.headers.get('cf-ipcountry') || '',
       },
       signal: controller.signal,

@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { useStepUp } from "@/components/StepUpProvider";
 import { Link } from "wouter";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -56,6 +57,7 @@ export default function Bookings() {
   const { data: bookings, isLoading } = useListBookings({ query: { queryKey: getListBookingsQueryKey() } });
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const ensureVerified = useStepUp();
   
   const [selectedBookingId, setSelectedBookingId] = useState<number | null>(null);
 
@@ -180,8 +182,8 @@ export default function Bookings() {
                     variant="ghost" 
                     size="sm" 
                     className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
-                    onClick={() => {
-                      if (confirm("Delete this booking enquiry?")) {
+                    onClick={async () => {
+                      if (confirm("Delete this booking enquiry?") && await ensureVerified()) {
                         deleteBooking.mutate({ id: booking.id });
                       }
                     }}

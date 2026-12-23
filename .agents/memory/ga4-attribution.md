@@ -51,7 +51,7 @@ fired zero conversions. Putting it in one helper called from both paths is the f
 **Render:** `GA4_MEASUREMENT_ID` (e.g. `G-XXXXXXXXXX`), `GA4_API_SECRET`
 (GA4 > Admin > Data Streams > Measurement Protocol API secrets). Without these the
 matching still runs but the MP POST is skipped.
-**Cloudflare Pages:** `AUTOMAILER_URL` (in `wrangler.toml [vars]`), `ADMIN_API_KEY`
+**Cloudflare Pages:** `AUTOMAILER_URL` (in `wrangler.toml [vars]`), `AUTOMAILER_SERVICE_KEY`
 (uploaded via `wrangler pages secret put` inside `deploy.sh` — never via the CF
 dashboard, which is locked when `wrangler.toml` exists).
 

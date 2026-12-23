@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { db, receptionAbuseBuckets as buckets, receptionWorkLeases as leases } from "@workspace/db";
+import { db, receptionAbuseBuckets as buckets, receptionWorkLeases as leases, receptionStaffSessions } from "@workspace/db";
 import { and, eq, gt, lt, sql } from "drizzle-orm";
 import { hashSecret } from "./secrets";
 
@@ -124,4 +124,5 @@ export async function acquireWork(ip: string, id: number, durationMs: number): P
 export async function cleanupAbuseState(): Promise<void> {
   await db.delete(buckets).where(lt(buckets.expiresAt, sql`now()`));
   await db.delete(leases).where(lt(leases.expiresAt, sql`now()`));
+  await db.delete(receptionStaffSessions).where(lt(receptionStaffSessions.expiresAt, sql`now()`));
 }

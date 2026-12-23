@@ -12,11 +12,11 @@ import { logger } from "../lib/logger";
 
 const FETCH_TIMEOUT_MS = 15_000;
 
-/** Thrown when the booking engine URL / admin key is not configured. */
+/** Thrown when the booking engine URL / service key is not configured. */
 export class Beds24NotConfiguredError extends Error {
   constructor() {
     super(
-      "Booking engine is not configured: AUTOMAILER_URL or ADMIN_API_KEY is missing.",
+      "Booking engine is not configured: AUTOMAILER_URL or AUTOMAILER_SERVICE_KEY is missing.",
     );
     this.name = "Beds24NotConfiguredError";
   }
@@ -94,8 +94,8 @@ async function bookingEngineRequest(
   signal?: AbortSignal,
 ): Promise<unknown> {
   const automailerUrl = process.env.AUTOMAILER_URL?.replace(/\/+$/, "");
-  const adminKey = process.env.ADMIN_API_KEY;
-  if (!automailerUrl || !adminKey) throw new Beds24NotConfiguredError();
+  const serviceKey = process.env.AUTOMAILER_SERVICE_KEY;
+  if (!automailerUrl || !serviceKey) throw new Beds24NotConfiguredError();
 
   for (let attempt = 0; attempt < 2; attempt++) {
     signal?.throwIfAborted();
@@ -104,7 +104,7 @@ async function bookingEngineRequest(
     try {
       const res = await fetch(`${automailerUrl}/api/booking/${path}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-key": adminKey },
+        headers: { "Content-Type": "application/json", "x-admin-key": serviceKey },
         body: JSON.stringify(body),
         signal: signal ? AbortSignal.any([signal, controller.signal]) : controller.signal,
       });

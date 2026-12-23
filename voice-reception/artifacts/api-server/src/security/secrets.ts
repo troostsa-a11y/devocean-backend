@@ -12,9 +12,3 @@ export function secretsEqual(candidate: unknown, expected: string): boolean {
   const b = createHash("sha256").update(expected, "utf8").digest();
   return timingSafeEqual(a, b) && typeof candidate === "string" && value.length > 0;
 }
-
-export function isAdminAuthorization(authorization: unknown): boolean {
-  const key = process.env.ADMIN_API_KEY;
-  return typeof authorization === "string" && authorization.startsWith("Bearer ") &&
-    !!key && secretsEqual(authorization.slice(7), key);
-}

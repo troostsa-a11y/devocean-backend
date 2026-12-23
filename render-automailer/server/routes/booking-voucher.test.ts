@@ -132,7 +132,8 @@ function fixture(initial = [record()]) {
   };
   const deps = {
     db, beds24,
-    requireAdminKey: (_req: any, _res: any, next: any) => next(),
+    requireServiceKey: (_req: any, _res: any, next: any) => next(),
+    requireStaff: (_req: any, _res: any, next: any) => next(),
     constructWebhookEvent: (raw: Buffer | string, signature: string | undefined) =>
       signer.webhooks.constructEvent(raw, signature!, SECRET),
     createCheckoutSession: async () => ({

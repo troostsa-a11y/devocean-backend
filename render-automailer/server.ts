@@ -9,7 +9,8 @@ import { createBookingRouter } from './server/routes/booking';
 import { createVoucherCheckoutHandler } from './server/routes/gift-voucher-checkout';
 import { createInquiryQuotaHandler } from './server/routes/inquiry-quota';
 import { isImapTlsEnabled } from './server/services/imap-security';
-import { requireAdminKey } from './server/security/admin-auth';
+import { requireServiceKey } from './server/security/service-auth';
+import { createStaffAuth } from './server/security/staff-auth';
 
 /**
  * DEVOCEAN Lodge Email Automation Server
@@ -25,7 +26,7 @@ const PORT = parseInt(process.env.PORT || '3000', 10);
 app.use(express.json({
   verify: (req: any, _res, buf) => { req.rawBody = buf; },
 }));
-app.use(cors()); // Allow Cloudflare Functions to call these endpoints
+app.use(cors()); // No credentials: staff cookies are only usable through the website's own proxy
 
 // Serve email template assets (header image) at a stable public URL so broadcast
 // emails can reference them without inline CID attachments.
@@ -169,10 +170,19 @@ app.get('/version', (req, res) => {
   });
 });
 
-app.post('/api/inquiry/reserve', requireAdminKey, createInquiryQuotaHandler(() => guestDb));
+// ─── Staff access ────────────────────────────────────────────────────────────
+// Every /api/admin/* route needs the website proxy's service key AND an
+// individual staff session. Mounted before the routes so a new admin route is
+// protected by default.
+const staffAuth = createStaffAuth(() => guestDb?.staffSessions);
+const { requireRecentVerification } = staffAuth;
+app.use('/api/admin/session', requireServiceKey, staffAuth.router);
+app.use('/api/admin', requireServiceKey, staffAuth.requireStaff);
+
+app.post('/api/inquiry/reserve', requireServiceKey, createInquiryQuotaHandler(() => guestDb));
 
 // Admin: Create a manual booking and schedule all emails
-app.post('/api/admin/booking', requireAdminKey, async (req, res) => {
+app.post('/api/admin/booking', async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -235,7 +245,7 @@ app.post('/api/admin/booking', requireAdminKey, async (req, res) => {
 });
 
 // Admin: Cancel a booking by group reference
-app.post('/api/admin/cancel', requireAdminKey, async (req, res) => {
+app.post('/api/admin/cancel', requireRecentVerification, async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -275,7 +285,7 @@ app.post('/api/admin/cancel', requireAdminKey, async (req, res) => {
 });
 
 // Admin: Modify booking dates and resend post-booking confirmation
-app.post('/api/admin/modify-dates', requireAdminKey, async (req, res) => {
+app.post('/api/admin/modify-dates', async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -321,7 +331,7 @@ app.post('/api/admin/modify-dates', requireAdminKey, async (req, res) => {
 });
 
 // Admin: Update guest email for a booking
-app.post('/api/admin/update-email', requireAdminKey, async (req, res) => {
+app.post('/api/admin/update-email', async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -388,7 +398,7 @@ app.post('/api/admin/update-email', requireAdminKey, async (req, res) => {
 
 // GA4 attribution session storage — called by Cloudflare Pages Function when
 // visitor clicks "Book Now", storing their GA4 client_id for later matching.
-app.post('/api/track-session', requireAdminKey, async (req: any, res: any) => {
+app.post('/api/track-session', requireServiceKey, async (req: any, res: any) => {
   const { cid, lang, currency, country } = req.body;
   if (!cid || typeof cid !== 'string' || cid.length > 64) {
     return res.status(400).json({ error: 'Missing or invalid cid' });
@@ -412,7 +422,7 @@ app.post('/api/track-session', requireAdminKey, async (req: any, res: any) => {
 });
 
 // Manual email check endpoint (admin only)
-app.post('/api/check-emails', requireAdminKey, async (req, res) => {
+app.post('/api/admin/check-emails', async (req, res) => {
   if (!emailService) {
     return res.status(503).json({
       error: 'Email automation service not initialized',
@@ -449,13 +459,13 @@ app.get('/', (req, res) => {
       },
       checkEmails: {
         method: 'POST',
-        path: '/api/check-emails',
-        description: 'Manually trigger email check (requires X-Admin-Key header)',
+        path: '/api/admin/check-emails',
+        description: 'Manually trigger email check (requires a staff session)',
       },
       adminCreateBooking: {
         method: 'POST',
         path: '/api/admin/booking',
-        description: 'Create a manual booking and schedule all emails (requires X-Admin-Key header)',
+        description: 'Create a manual booking and schedule all emails (requires a staff session)',
         body: {
           required: ['groupRef', 'guestName', 'firstName', 'guestEmail', 'checkInDate', 'checkOutDate'],
           optional: ['bookingRefs', 'guestGender', 'guestLanguage', 'guestCountry'],
@@ -464,7 +474,7 @@ app.get('/', (req, res) => {
       adminModifyDates: {
         method: 'POST',
         path: '/api/admin/modify-dates',
-        description: 'Modify booking dates, reschedule all emails, and resend post-booking confirmation (requires X-Admin-Key header)',
+        description: 'Modify booking dates, reschedule all emails, and resend post-booking confirmation (requires a staff session)',
         body: {
           required: ['groupRef', 'checkInDate', 'checkOutDate'],
         },
@@ -472,7 +482,7 @@ app.get('/', (req, res) => {
       adminUpdateEmail: {
         method: 'POST',
         path: '/api/admin/update-email',
-        description: 'Update guest email for a booking (requires X-Admin-Key header)',
+        description: 'Update guest email for a booking (requires a staff session)',
         body: {
           required: ['groupRef', 'newEmail'],
         },
@@ -480,7 +490,7 @@ app.get('/', (req, res) => {
       adminCancelBooking: {
         method: 'POST',
         path: '/api/admin/cancel',
-        description: 'Cancel a booking by group reference (requires X-Admin-Key header)',
+        description: 'Cancel a booking by group reference (requires a staff session)',
         body: {
           required: ['groupRef'],
           optional: ['reason'],
@@ -517,7 +527,7 @@ app.get('/', (req, res) => {
 // ─── Guest CRM Routes ──────────────────────────────────────────────────────────
 
 // POST /api/admin/guests/import  — bulk upsert
-app.post('/api/admin/guests/import', requireAdminKey, async (req: any, res: any) => {
+app.post('/api/admin/guests/import', async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const { records } = req.body as { records: any[] };
@@ -540,7 +550,7 @@ app.post('/api/admin/guests/import', requireAdminKey, async (req: any, res: any)
 });
 
 // GET /api/admin/guests  — paginated list
-app.get('/api/admin/guests', requireAdminKey, async (req: any, res: any) => {
+app.get('/api/admin/guests', async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const { page, limit, subscribed, source, search, country } = req.query;
@@ -564,7 +574,7 @@ app.get('/api/admin/guests', requireAdminKey, async (req: any, res: any) => {
 });
 
 // GET /api/admin/guests/export/google  — Google Customer Match CSV
-app.get('/api/admin/guests/export/google', requireAdminKey, async (req: any, res: any) => {
+app.get('/api/admin/guests/export/google', requireRecentVerification, async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const contacts = await guestDb.getSubscribedGuests();
@@ -591,7 +601,7 @@ app.get('/api/admin/guests/export/google', requireAdminKey, async (req: any, res
 });
 
 // POST /api/admin/guests/broadcast  — send marketing email to all subscribers
-app.post('/api/admin/guests/broadcast', requireAdminKey, async (req: any, res: any) => {
+app.post('/api/admin/guests/broadcast', requireRecentVerification, async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
 
   const { subject, html, testEmail } = req.body as { subject: string; html: string; testEmail?: string };
@@ -676,7 +686,7 @@ app.get('/unsubscribe/:token', async (req: any, res: any) => {
 });
 
 // ─── Admin: discount codes (reusable phrase-discount codes for /book-direct) ─
-app.get('/api/admin/discount-codes', requireAdminKey, async (req: any, res: any) => {
+app.get('/api/admin/discount-codes', async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const codes = await guestDb.listDiscountCodes();
@@ -687,7 +697,7 @@ app.get('/api/admin/discount-codes', requireAdminKey, async (req: any, res: any)
   }
 });
 
-app.post('/api/admin/discount-codes', requireAdminKey, async (req: any, res: any) => {
+app.post('/api/admin/discount-codes', requireRecentVerification, async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   const code = String(req.body?.code || '').trim();
   const type = req.body?.type;
@@ -721,7 +731,7 @@ app.post('/api/admin/discount-codes', requireAdminKey, async (req: any, res: any
   }
 });
 
-app.post('/api/admin/discount-codes/:code/deactivate', requireAdminKey, async (req: any, res: any) => {
+app.post('/api/admin/discount-codes/:code/deactivate', async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const coupon = await guestDb.setDiscountCodeActive(req.params.code, false);
@@ -733,7 +743,7 @@ app.post('/api/admin/discount-codes/:code/deactivate', requireAdminKey, async (r
   }
 });
 
-app.post('/api/admin/discount-codes/:code/activate', requireAdminKey, async (req: any, res: any) => {
+app.post('/api/admin/discount-codes/:code/activate', requireRecentVerification, async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const coupon = await guestDb.setDiscountCodeActive(req.params.code, true);
@@ -746,7 +756,7 @@ app.post('/api/admin/discount-codes/:code/activate', requireAdminKey, async (req
 });
 
 // ─── Gift voucher checkout (create Stripe session for purchaser) ──────────
-app.post('/api/gift-voucher/checkout', requireAdminKey, createVoucherCheckoutHandler({
+app.post('/api/gift-voucher/checkout', requireServiceKey, createVoucherCheckoutHandler({
   database: () => guestDb,
   createSession: async (input) => {
     const { createGiftVoucherCheckoutSession } = await import('./server/services/stripe-booking');
@@ -755,7 +765,7 @@ app.post('/api/gift-voucher/checkout', requireAdminKey, createVoucherCheckoutHan
 }));
 
 // ─── Gift voucher confirm (poll after Stripe redirect) ───────────────────
-app.get('/api/gift-voucher/confirm/:sessionId', requireAdminKey, async (req: any, res: any) => {
+app.get('/api/gift-voucher/confirm/:sessionId', requireServiceKey, async (req: any, res: any) => {
   res.set('Cache-Control', 'no-store');
   if (!guestDb) return res.status(503).json({ error: 'Database not available' });
   try {
@@ -781,7 +791,7 @@ app.get('/api/gift-voucher/confirm/:sessionId', requireAdminKey, async (req: any
 });
 
 // ─── Gift voucher validate (from /book-direct voucher input) ─────────────
-app.get('/api/gift-voucher/validate', requireAdminKey, async (req: any, res: any) => {
+app.get('/api/gift-voucher/validate', requireServiceKey, async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not available' });
   const code = String(req.query.code || '').trim().toUpperCase();
   if (!code) return res.status(400).json({ error: 'code is required' });
@@ -799,7 +809,7 @@ app.get('/api/gift-voucher/validate', requireAdminKey, async (req: any, res: any
 });
 
 // ─── Admin: list all gift vouchers ───────────────────────────────────────────
-app.get('/api/admin/gift-vouchers', requireAdminKey, async (req: any, res: any) => {
+app.get('/api/admin/gift-vouchers', requireRecentVerification, async (req: any, res: any) => {
   res.set('Cache-Control', 'no-store');
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
@@ -839,7 +849,7 @@ app.use((err, req, res, next) => {
 });
 
 // Native direct-booking API (availability/checkout/result + Stripe webhook)
-app.use('/api/booking', createBookingRouter({ db: guestDb, requireAdminKey, emailService }));
+app.use('/api/booking', createBookingRouter({ db: guestDb, requireServiceKey, requireStaff: staffAuth.requireStaff, emailService }));
 
 // Start server
 app.listen(PORT, '0.0.0.0', () => {

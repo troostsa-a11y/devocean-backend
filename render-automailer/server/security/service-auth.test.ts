@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { requireAdminKey } from './admin-auth';
+import { requireServiceKey } from './service-auth';
 
-test('admin authentication accepts only the exact string key and preserves error responses', () => {
+test('service authentication accepts only the exact string key and preserves error responses', () => {
   // Use a synthetic key; never read or print the configured credential.
-  const descriptor = Object.getOwnPropertyDescriptor(process.env, 'ADMIN_API_KEY');
-  const key = 'synthetic-admin-key-0123456789';
+  const descriptor = Object.getOwnPropertyDescriptor(process.env, 'AUTOMAILER_SERVICE_KEY');
+  const key = 'synthetic-service-key-0123456789';
   function request(value: unknown) {
     let nextCalls = 0;
     const res = {
@@ -14,7 +14,7 @@ test('admin authentication accepts only the exact string key and preserves error
       status(code: number) { this.statusCode = code; return this; },
       json(body: unknown) { this.body = body; return this; },
     };
-    requireAdminKey(
+    requireServiceKey(
       { headers: { 'x-admin-key': value } } as any,
       res as any,
       () => { nextCalls++; },
@@ -23,7 +23,7 @@ test('admin authentication accepts only the exact string key and preserves error
   }
 
   try {
-    process.env.ADMIN_API_KEY = key;
+    process.env.AUTOMAILER_SERVICE_KEY = key;
     assert.deepEqual(request(key), { status: 200, body: undefined, nextCalls: 1 });
     for (const value of [
       undefined, null, '', [], [key], [key, key], 42, {}, true,
@@ -32,22 +32,22 @@ test('admin authentication accepts only the exact string key and preserves error
     ]) {
       assert.deepEqual(request(value), {
         status: 401,
-        body: { error: 'Invalid or missing admin API key' },
+        body: { error: 'Invalid or missing service key' },
         nextCalls: 0,
       });
     }
 
     for (const configured of [undefined, '']) {
-      if (configured === undefined) delete process.env.ADMIN_API_KEY;
-      else process.env.ADMIN_API_KEY = configured;
+      if (configured === undefined) delete process.env.AUTOMAILER_SERVICE_KEY;
+      else process.env.AUTOMAILER_SERVICE_KEY = configured;
       assert.deepEqual(request(key), {
         status: 503,
-        body: { error: 'Admin API key not configured on server' },
+        body: { error: 'AUTOMAILER_SERVICE_KEY is not configured on the server' },
         nextCalls: 0,
       });
     }
   } finally {
-    if (descriptor) Object.defineProperty(process.env, 'ADMIN_API_KEY', descriptor);
-    else delete process.env.ADMIN_API_KEY;
+    if (descriptor) Object.defineProperty(process.env, 'AUTOMAILER_SERVICE_KEY', descriptor);
+    else delete process.env.AUTOMAILER_SERVICE_KEY;
   }
 });

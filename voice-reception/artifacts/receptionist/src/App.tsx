@@ -1,11 +1,13 @@
 import { Switch, Route, Router as WouterRouter, Redirect } from "wouter";
-import { QueryClient, QueryClientProvider, QueryCache } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, QueryCache, MutationCache, useQuery } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Layout } from "@/components/Layout";
 import LoginPage from "@/pages/LoginPage";
-import { getStoredToken, clearToken, isUnauthorizedError } from "@/lib/auth";
+import { getStaffSession, isUnauthorizedError } from "@/lib/auth";
+import { StepUpProvider } from "@/components/StepUpProvider";
+import { Button } from "@/components/ui/button";
 
 // Pages
 import Dashboard from "@/pages/Dashboard";
@@ -17,21 +19,29 @@ import WidgetEmbed from "@/pages/WidgetEmbed";
 import TextChatEmbed from "@/pages/TextChatEmbed";
 
 function AuthGuard({ children }: { children: React.ReactNode }) {
-  if (!getStoredToken()) {
-    return <Redirect to="/login" />;
-  }
-  return <>{children}</>;
+  const session = useQuery({ queryKey: ["staff-session"], queryFn: getStaffSession, staleTime: Infinity });
+  if (session.data) return <StepUpProvider>{children}</StepUpProvider>;
+  if (session.data === null) return <Redirect to="/login" />;
+  return (
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-4 text-sm text-muted-foreground">
+      {session.isError ? (
+        <>
+          <p role="alert">{session.error.message}</p>
+          <Button variant="outline" onClick={() => void session.refetch()}>Try again</Button>
+        </>
+      ) : <p role="status">Checking your session…</p>}
+    </div>
+  );
+}
+
+function handleSignedOut(error: unknown) {
+  // AuthGuard sends signed-out staff to the login page.
+  if (isUnauthorizedError(error)) queryClient.setQueryData(["staff-session"], null);
 }
 
 const queryClient = new QueryClient({
-  queryCache: new QueryCache({
-    onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        clearToken();
-        window.location.href = "/login";
-      }
-    },
-  }),
+  queryCache: new QueryCache({ onError: handleSignedOut }),
+  mutationCache: new MutationCache({ onError: handleSignedOut }),
   defaultOptions: {
     queries: {
       retry: (failureCount, error) => {

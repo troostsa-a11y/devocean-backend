@@ -4,7 +4,7 @@
  * Trust model:
  *  - /availability, /checkout, /result are reached through Cloudflare Pages
  *    Functions that attach the shared x-admin-key (same pattern as track-session),
- *    so they sit behind `requireAdminKey`.
+ *    so they sit behind `requireServiceKey`.
  *  - /webhook is called directly by Stripe and is secured by signature
  *    verification (NOT the admin key).
  *  - All prices/deposits are recomputed server-side from a fresh Beds24 quote;
@@ -132,7 +132,8 @@ interface EmailScheduler {
 
 export function createBookingRouter(deps: {
   db: DatabaseService | null;
-  requireAdminKey: RequestHandler;
+  requireServiceKey: RequestHandler;
+  requireStaff: RequestHandler;
   emailService?: EmailScheduler | null;
   beds24?: Beds24Service;
   constructWebhookEvent?: typeof constructWebhookEvent;
@@ -142,7 +143,7 @@ export function createBookingRouter(deps: {
   sendBookingAlert?: (subject: string, lines: string[]) => Promise<void>;
 }): Router {
   const router = express.Router();
-  const { db, requireAdminKey, emailService } = deps;
+  const { db, requireServiceKey, requireStaff, emailService } = deps;
   const beds24 = deps.beds24 || new Beds24Service();
   const verifyWebhookEvent = deps.constructWebhookEvent || constructWebhookEvent;
   const refundPayment = deps.refundPaymentIntent || refundPaymentIntent;
@@ -255,7 +256,7 @@ export function createBookingRouter(deps: {
   // Lets trusted scripts (e.g. WebsiteProject/deploy.sh post-deploy smoke
   // check) send an ops email through the same alert transport used for the
   // payment-no-booking alert, instead of failing only in a terminal.
-  router.post('/ops-alert', requireAdminKey, async (req, res) => {
+  router.post('/ops-alert', requireServiceKey, async (req, res) => {
     const subject = typeof req.body?.subject === 'string' ? req.body.subject.trim() : '';
     const rawLines = Array.isArray(req.body?.lines) ? req.body.lines : [];
     const lines = rawLines
@@ -270,7 +271,7 @@ export function createBookingRouter(deps: {
   });
 
   // ─── Public config (deposit %, cancellation policy) ───────────────────────
-  router.get('/config', requireAdminKey, (_req, res) => {
+  router.get('/config', requireServiceKey, (_req, res) => {
     const cfg = getBookingConfig();
     res.json({
       depositPercent: cfg.depositPercent,
@@ -281,7 +282,7 @@ export function createBookingRouter(deps: {
   });
 
   // ─── Diagnostic: raw Beds24 offer list vs our OFFER_PLANS (admin only) ────
-  router.get('/debug-offers', requireAdminKey, async (req, res) => {
+  router.get('/debug-offers', requireServiceKey, requireStaff, async (req, res) => {
     const checkIn  = String(req.query.checkIn  || '2026-09-15');
     const checkOut = String(req.query.checkOut || '2026-09-18');
     try {
@@ -292,7 +293,7 @@ export function createBookingRouter(deps: {
   });
 
   // ─── Diagnostic: raw Beds24 calendar data (admin only) ───────────────────
-  router.get('/debug-calendar', requireAdminKey, async (req, res) => {
+  router.get('/debug-calendar', requireServiceKey, requireStaff, async (req, res) => {
     const start = String(req.query.start || '2026-08-20');
     const end   = String(req.query.end   || '2026-08-25');
     try {
@@ -304,7 +305,7 @@ export function createBookingRouter(deps: {
   });
 
   // ─── Availability + quote ──────────────────────────────────────────────────
-  router.post('/availability', requireAdminKey, availabilityLimiter, async (req, res) => {
+  router.post('/availability', requireServiceKey, availabilityLimiter, async (req, res) => {
     if (!guardConfigured(res)) return;
     const parsed = parseStay(req.body);
     if (parsed.error || !parsed.value) return res.status(400).json({ error: parsed.error });
@@ -371,7 +372,7 @@ export function createBookingRouter(deps: {
   // ─── Nearest available date search ─────────────────────────────────────────
   // Used by the book-direct page to show the earliest bookable window for a
   // room that is sold-out for the guest's requested dates.
-  router.post('/nearest-available', requireAdminKey, nearestAvailLimiter, async (req, res) => {
+  router.post('/nearest-available', requireServiceKey, nearestAvailLimiter, async (req, res) => {
     if (!guardConfigured(res)) return;
     const { roomId, fromDate, nights, adults, children, infants } = req.body || {};
 
@@ -412,7 +413,7 @@ export function createBookingRouter(deps: {
   // ─── Live cart quote (per-type cart → combined price/deposit) ──────────────
   // Drives the debounced cart preview on /book-direct. Recomputes everything
   // server-side from fresh Beds24 offers; never trusts client amounts.
-  router.post('/quote', requireAdminKey, quoteLimiter, async (req, res) => {
+  router.post('/quote', requireServiceKey, quoteLimiter, async (req, res) => {
     if (!guardConfigured(res)) return;
     const parsed = parseStay(req.body);
     if (parsed.error || !parsed.value) return res.status(400).json({ error: parsed.error });
@@ -465,7 +466,7 @@ export function createBookingRouter(deps: {
   // ─── Per-date price calendar (drives the picker's rate-tier colouring) ─────
   // Only needs Beds24 (no db/Stripe), so it is not behind guardConfigured; an
   // unconfigured Beds24 surfaces as a 503 via Beds24Error.
-  router.get('/calendar', requireAdminKey, calendarLimiter, async (req, res) => {
+  router.get('/calendar', requireServiceKey, calendarLimiter, async (req, res) => {
     const startRaw = String(req.query.startDate || '');
     const endRaw = String(req.query.endDate || '');
     if (!isValidDate(startRaw) || !isValidDate(endRaw)) {
@@ -494,7 +495,7 @@ export function createBookingRouter(deps: {
   });
 
   // ─── Create Stripe checkout session ──────────────────────────────────────
-  router.post('/checkout', requireAdminKey, checkoutLimiter, async (req, res) => {
+  router.post('/checkout', requireServiceKey, checkoutLimiter, async (req, res) => {
     if (!guardConfigured(res)) return;
     const parsed = parseStay(req.body);
     if (parsed.error || !parsed.value) return res.status(400).json({ error: parsed.error });
@@ -1051,7 +1052,7 @@ export function createBookingRouter(deps: {
   });
 
   // ─── Result lookup for the confirmation page ─────────────────────────────
-  router.get('/result/:sessionRef', requireAdminKey, async (req, res) => {
+  router.get('/result/:sessionRef', requireServiceKey, async (req, res) => {
     if (!db) return res.status(503).json({ error: 'Booking storage is not available.' });
     const record = await db.getDirectBookingByRef(String(req.params.sessionRef));
     if (!record) return res.status(404).json({ error: 'Booking not found' });

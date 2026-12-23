@@ -17,7 +17,7 @@ tags:
   - name: stats
     description: Dashboard statistics
 security:
-  - AdminBearer: []
+  - StaffSession: []
 paths:
   /healthz:
     get:
@@ -169,7 +169,7 @@ paths:
       description: Guests use the opaque publicId and X-Conversation-Token. Only authenticated staff may use a numeric id. Authorization is checked before history is read or messages are saved.
       security:
         - ConversationToken: []
-        - AdminBearer: []
+        - StaffSession: []
       parameters:
         - name: id
           in: path
@@ -203,7 +203,7 @@ paths:
         Guests use publicId and X-Conversation-Token; numeric ids require staff authorization.
       security:
         - ConversationToken: []
-        - AdminBearer: []
+        - StaffSession: []
       parameters:
         - name: id
           in: path
@@ -317,9 +317,10 @@ paths:
 
 components:
   securitySchemes:
-    AdminBearer:
-      type: http
-      scheme: bearer
+    StaffSession:
+      type: apiKey
+      in: cookie
+      name: __Host-devocean_staff
     ConversationToken:
       type: apiKey
       in: header

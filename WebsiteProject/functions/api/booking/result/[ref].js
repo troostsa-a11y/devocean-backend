@@ -3,19 +3,19 @@
  *
  * Returns the status + summary of a direct booking (no secrets) for the
  * confirmation page to poll after Stripe redirects back. Proxies to the
- * automailer with the shared admin key.
+ * automailer with the scoped service key.
  *
  * Required Cloudflare Pages environment variables:
  *   AUTOMAILER_URL — Render service URL
- *   ADMIN_API_KEY  — Shared admin key
+ *   AUTOMAILER_SERVICE_KEY  — Scoped automailer service key
  */
 
 export async function onRequestGet(context) {
   const { params, env } = context;
   const automailerUrl = env.AUTOMAILER_URL;
-  const adminKey = env.ADMIN_API_KEY;
+  const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
-  if (!automailerUrl || !adminKey) {
+  if (!automailerUrl || !serviceKey) {
     return json({ error: 'Booking is not available right now.' }, 503);
   }
 
@@ -29,7 +29,7 @@ export async function onRequestGet(context) {
       `${automailerUrl}/api/booking/result/${encodeURIComponent(ref)}`,
       {
         method: 'GET',
-        headers: { 'x-admin-key': adminKey },
+        headers: { 'x-admin-key': serviceKey },
       },
     );
     const data = await upstream.text();

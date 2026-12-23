@@ -5,7 +5,7 @@ import { onRequestPost as experience } from '../api/experience-inquiry.js';
 vi.mock('../_lib/captcha.js', () => ({ verifyCaptcha: vi.fn(async () => ({ success: true })) }));
 import { verifyCaptcha } from '../_lib/captcha.js';
 
-const env = { AUTOMAILER_URL: 'https://backend.example', ADMIN_API_KEY: 'test-key', RESEND_API_KEY: 'test-mail-key' };
+const env = { AUTOMAILER_URL: 'https://backend.example', AUTOMAILER_SERVICE_KEY: 'test-key', RESEND_API_KEY: 'test-mail-key' };
 const body = {
   name: 'Guest', email: 'Guest@Example.com', message: 'Hello', recaptcha_token: 'valid',
   operator: 'Gozo Azul Diving', operatorEmail: 'attacker@example.com', experience: 'Diving',

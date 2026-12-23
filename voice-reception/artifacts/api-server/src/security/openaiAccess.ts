@@ -1,8 +1,7 @@
 import type { RequestHandler } from "express";
-import { adminAuth } from "../middleware/adminAuth";
+import { adminAuth, staffOf } from "../middleware/adminAuth";
 import { conversationAuth, limitCreation, limitAi } from "./conversations";
 import { originAllowed } from "./origins";
-import { isAdminAuthorization } from "./secrets";
 import { guardAiWork } from "./aiWork";
 
 // Also mounted before body parsing: an unauthenticated caller must not be
@@ -18,7 +17,7 @@ export const openaiAccess: RequestHandler = (req, res, next) => {
   const creation = method === "POST" && path === "/conversations";
   const message = method === "POST" && /^\/conversations\/[^/]+\/(messages|voice-messages)$/.test(path);
   if (creation || message) {
-    if (!originAllowed(req.headers.origin) && !isAdminAuthorization(req.headers.authorization)) {
+    if (!originAllowed(req.headers.origin) && !staffOf(res)) {
       res.status(403).json({ error: "Widget origin not allowed" });
       return;
     }

@@ -9,6 +9,7 @@ import { logger } from "./lib/logger";
 import { allowedOrigins, originAllowed, trustedProxies } from "./security/origins";
 import { ingressGuard } from "./security/ingress";
 import { openaiAccess } from "./security/openaiAccess";
+import { resolveStaff } from "./middleware/adminAuth";
 
 const app: Express = express();
 app.disable("x-powered-by");
@@ -54,11 +55,12 @@ app.use("/api", ingressGuard(), (req, res, next) => {
 app.use("/api", cors({
   origin: (origin, callback) => callback(null, !!origin && origins.has(origin)),
   methods: ["GET", "POST", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization", "X-Conversation-Token"],
+  allowedHeaders: ["Content-Type", "X-Conversation-Token"],
   exposedHeaders: ["Retry-After"],
   credentials: false,
   maxAge: 600,
 }));
+app.use("/api", resolveStaff);
 app.use("/api/openai", openaiAccess);
 const normalJson = express.json({ limit: "32kb", inflate: false });
 const audioJson = express.json({ limit: "3mb", inflate: false });

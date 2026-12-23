@@ -4,18 +4,29 @@ import { useHealthCheck, getHealthCheckQueryKey } from "@workspace/api-client-re
 import { useLocation } from "wouter";
 import { ExternalLink, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { clearToken } from "@/lib/auth";
+import { signOut } from "@/lib/auth";
+import { useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
 
 const PRODUCTION_URL = "https://mia-voice-receptionist.onrender.com";
 
 export function Layout({ children }: { children: ReactNode }) {
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
   const { data: health } = useHealthCheck({
     query: { queryKey: getHealthCheckQueryKey(), refetchInterval: 30000 },
   });
 
-  function handleLogout() {
-    clearToken();
+  async function handleLogout() {
+    try {
+      await signOut();
+    } catch (error) {
+      toast({ title: "You are still signed in", description: (error as Error).message, variant: "destructive" });
+      return;
+    }
+    // Drop cached guest data together with the session.
+    queryClient.clear();
     setLocation("/login");
   }
 

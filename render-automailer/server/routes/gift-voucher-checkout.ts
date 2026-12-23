@@ -82,7 +82,7 @@ export function createVoucherCheckoutHandler(deps: CheckoutDependencies) {
     const db = deps.database();
     if (!db) return res.status(503).json({ error: 'Voucher checkout temporarily unavailable.' });
 
-    // This route MUST be mounted after requireAdminKey. Only the authenticated
+    // This route MUST be mounted after requireServiceKey. Only the authenticated
     // Pages proxy supplies this dedicated header; missing identities share a
     // conservative bucket rather than bypassing limits.
     const ip = req.get('x-voucher-client-ip') || 'unknown';

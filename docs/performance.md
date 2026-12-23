@@ -32,7 +32,7 @@ Full reasoning in `.agents/memory/hero-overlay-lcp.md` + `hero-cls-fix.md`. Key 
 ## GA4 Attribution Pipeline
 
 - "Book Now" clicks fire `trackBookingSession()` → CF Function `functions/api/track-session.js` → automailer `/api/track-session` → `booking_sessions` (Supabase). When a Beds24 confirmation email arrives, `matchBookingSession()` joins by language + country within a 30-min window, then `fireGA4Conversion()` sends a `purchase` event via GA4 Measurement Protocol with the original browser `client_id`.
-- **Render env**: `GA4_MEASUREMENT_ID`, `GA4_API_SECRET`. **CF env**: `AUTOMAILER_URL` (in `wrangler.toml`); `ADMIN_API_KEY` (CF secret, uploaded by `deploy.sh`).
+- **Render env**: `GA4_MEASUREMENT_ID`, `GA4_API_SECRET`. **CF env**: `AUTOMAILER_URL` (in `wrangler.toml`); `AUTOMAILER_SERVICE_KEY` (CF secret, uploaded by `deploy.sh`).
 
 ## Native Direct Booking (Beds24 REST API + Stripe deposit)
 
@@ -42,7 +42,7 @@ Full reasoning in `.agents/memory/hero-overlay-lcp.md` + `hero-cls-fix.md`. Key 
 - **Emails + GA4 fire from the webhook, not IMAP**: Beds24 sends no notification email for REST-API bookings. Stripe webhook calls `emailService.createManualBooking(...)` which schedules guest emails and is the GA4 fire point. Attribution via `EmailAutomationService.attributeBooking()` (shared by native + IMAP paths); `ga4_conversion_fired_at` enforces single-fire.
 - **Data**: `direct_bookings` table (deposit/balance/Stripe refs/Beds24 id/status); SQL in `render-automailer/migrations/add_direct_bookings.sql`.
 - **Backend**: `server/services/beds24.ts`, `stripe-booking.ts`, `server/config/booking-config.ts`. Routes in `server/routes/booking.ts`.
-- **Frontend proxy**: CF Functions in `functions/api/booking/*` inject `x-admin-key` + `cf-ipcountry`; browser never sees the admin key.
+- **Frontend proxy**: CF Functions in `functions/api/booking/*` inject `x-admin-key` + `cf-ipcountry`; browser never sees the service key.
 - **Render env**: `BEDS24_REFRESH_TOKEN`, `BEDS24_PROP_ID`, `BEDS24_API_BASE`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`; optional `DEPOSIT_PERCENT` (50), `CANCELLATION_POLICY_DAYS` (30), `BOOKING_CURRENCY` (USD), `PUBLIC_SITE_URL`.
 - **Stripe webhook**: `https://devocean-automailer.onrender.com/api/booking/webhook` for `checkout.session.completed`.
 

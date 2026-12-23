@@ -4,7 +4,7 @@ description: How/why Marin's check_availability proxies to the booking engine in
 ---
 
 ## Rule
-Marin's `check_availability` tool calls `${AUTOMAILER_URL}/api/booking/availability` (the booking engine) rather than Beds24 directly. It uses `x-admin-key: ${ADMIN_API_KEY}` for auth.
+Marin's `check_availability` tool calls `${AUTOMAILER_URL}/api/booking/availability` (the booking engine) rather than Beds24 directly. It uses `x-admin-key: ${AUTOMAILER_SERVICE_KEY}` for auth.
 
 **Why:** When Marin called Beds24 independently it quoted different (higher) prices:
 1. Beds24 returns offers in arbitrary order. The booking engine sorts by `total` ascending and picks the cheapest. Marin was taking `offerList[0]` — often a pricier standard rate.

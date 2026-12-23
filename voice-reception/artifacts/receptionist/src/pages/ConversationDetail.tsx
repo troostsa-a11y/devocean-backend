@@ -9,7 +9,7 @@ import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { MessageContent } from "@/components/MessageContent";
-import { getStoredToken } from "@/lib/auth";
+import { useStepUp } from "@/components/StepUpProvider";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,13 +25,9 @@ type TranslationMap = Record<number, string>;
 type TranslateLang = "en" | "pt-MZ";
 
 async function fetchTranslation(convId: number, targetLang: TranslateLang): Promise<TranslationMap> {
-  const token = getStoredToken();
   const res = await fetch(`/api/openai/conversations/${convId}/translate`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ targetLang }),
   });
   if (!res.ok) throw new Error("Translation failed");
@@ -45,6 +41,7 @@ export default function ConversationDetail() {
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const ensureVerified = useStepUp();
 
   const [deleteConvOpen, setDeleteConvOpen] = useState(false);
   const [deleteBookingId, setDeleteBookingId] = useState<number | null>(null);
@@ -332,7 +329,9 @@ export default function ConversationDetail() {
             <AlertDialogCancel data-testid="button-delete-conv-cancel">Cancel</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={() => deleteConv.mutate({ id: convId })}
+              onClick={async () => {
+                if (await ensureVerified()) deleteConv.mutate({ id: convId });
+              }}
               data-testid="button-delete-conv-confirm"
             >
               Delete
@@ -354,11 +353,10 @@ export default function ConversationDetail() {
             <AlertDialogCancel data-testid="button-delete-booking-cancel">Cancel</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={() => {
-                if (deleteBookingId !== null) {
-                  deleteBooking.mutate({ id: deleteBookingId });
-                  setDeleteBookingId(null);
-                }
+              onClick={async () => {
+                const bookingId = deleteBookingId;
+                setDeleteBookingId(null);
+                if (bookingId !== null && await ensureVerified()) deleteBooking.mutate({ id: bookingId });
               }}
               data-testid="button-delete-booking-confirm"
             >

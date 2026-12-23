@@ -78,7 +78,7 @@ describe("availability dates and truthful failure messages", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-10-27T10:00:00Z"));
     vi.stubEnv("AUTOMAILER_URL", "https://booking.example.test");
-    vi.stubEnv("ADMIN_API_KEY", "test-only-booking-key");
+    vi.stubEnv("AUTOMAILER_SERVICE_KEY", "test-only-booking-key");
     state.notify.mockResolvedValue(new Response(JSON.stringify({
       rooms: [], nights: 2, currency: "USD",
     })));
@@ -173,7 +173,7 @@ describe("nearest-date tool authorization and guest agreement", () => {
   });
   it("offers the question on a normal sold-out lookup without automatically searching", async () => {
     vi.stubEnv("AUTOMAILER_URL", "https://booking.example.test");
-    vi.stubEnv("ADMIN_API_KEY", "test-only-key");
+    vi.stubEnv("AUTOMAILER_SERVICE_KEY", "test-only-key");
     state.notify.mockResolvedValue(new Response('{"nights":2,"rooms":[]}'));
     const soldOut = JSON.parse(await runTool("check_availability", JSON.stringify({
       checkIn: args.checkIn, checkOut: args.checkOut,

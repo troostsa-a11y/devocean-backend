@@ -180,7 +180,8 @@ async function withWebhookServer(
   }));
   app.use('/api/booking', createBookingRouter({
     db,
-    requireAdminKey: (_req, _res, next) => next(),
+    requireServiceKey: (_req, _res, next) => next(),
+    requireStaff: (_req, _res, next) => next(),
     beds24: makeSoldOutBeds24(),
     refundPaymentIntent,
   }));

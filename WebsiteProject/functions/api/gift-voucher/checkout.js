@@ -1,15 +1,15 @@
 /**
  * Cloudflare Pages Function — POST /api/gift-voucher/checkout
  * Proxies gift-voucher Stripe Checkout creation to the automailer.
- * Required CF env vars: AUTOMAILER_URL, ADMIN_API_KEY
+ * Required CF env vars: AUTOMAILER_URL, AUTOMAILER_SERVICE_KEY
  */
 
 export async function onRequestPost(context) {
   const { request, env } = context;
   const automailerUrl = env.AUTOMAILER_URL;
-  const adminKey = env.ADMIN_API_KEY;
+  const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
-  if (!automailerUrl || !adminKey) {
+  if (!automailerUrl || !serviceKey) {
     return json({ error: 'Gift vouchers are not available right now.' }, 503);
   }
 
@@ -25,9 +25,9 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-key': adminKey,
+        'x-admin-key': serviceKey,
         // CF supplies this header. Never forward a caller's x-voucher-client-ip
-        // or X-Forwarded-For; the backend trusts this only after admin-key auth.
+        // or X-Forwarded-For; the backend trusts this only after service-key auth.
         'x-voucher-client-ip': request.headers.get('CF-Connecting-IP') || 'unknown',
       },
       body: JSON.stringify(body),

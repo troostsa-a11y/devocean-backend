@@ -8,6 +8,7 @@ import { readFile, access } from 'fs/promises';
 import { LOCALES, localeFromPath } from './src/i18n/localeCatalog.js';
 import { injectLocaleBootstrap } from './src/i18n/localeBootstrap.js';
 import { getLegacyLocaleRedirect, isRetiredBookingReturnPath } from './functions/_middleware.js';
+import { proxyStaffRequest } from './functions/_lib/staff-proxy.js';
 import { onRequestGet as getStaticMap } from './functions/api/static-map.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -15,6 +16,25 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // Load .env file explicitly
 dotenv.config({ path: join(__dirname, '.env') });
 const app = express();
+
+// Dev parity with functions/api/admin/[[path]].js. Mounted before the JSON
+// parser so guest imports are relayed as-is, without its 100 KB limit.
+app.use('/api/admin', express.raw({ type: () => true, limit: '10mb' }), async (req, res, next) => {
+  try {
+    const protocol = String(req.headers['x-forwarded-proto'] || req.protocol).split(',')[0];
+    const upstream = await proxyStaffRequest({
+      method: req.method,
+      url: new URL(req.originalUrl, `${protocol}://${req.headers.host}`),
+      headers: new Headers(Object.entries(req.headers).filter(([, value]) => typeof value === 'string')),
+      body: Buffer.isBuffer(req.body) ? req.body : undefined,
+      clientIp: req.socket.remoteAddress,
+      env: process.env,
+    });
+    res.status(upstream.status);
+    upstream.headers.forEach((value, name) => res.set(name, value));
+    res.send(Buffer.from(await upstream.arrayBuffer()));
+  } catch (err) { next(err); }
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -601,13 +621,13 @@ function getExperienceFieldLabel(field, lang) {
 
 // ─── Native direct-booking proxy (dev) ───────────────────────────────────────
 // Mirrors the Cloudflare Pages Functions in functions/api/booking/* so the
-// booking flow works in local dev. Proxies to the automailer with the shared
-// admin key; the Stripe webhook is NOT proxied (Stripe calls the automailer
+// booking flow works in local dev. Proxies to the automailer with the scoped
+// service key; the Stripe webhook is NOT proxied (Stripe calls the automailer
 // directly in production).
 async function proxyToAutomailer(method, path, req, res) {
   const automailerUrl = process.env.AUTOMAILER_URL;
-  const adminKey = process.env.ADMIN_API_KEY;
-  if (!automailerUrl || !adminKey) {
+  const serviceKey = process.env.AUTOMAILER_SERVICE_KEY;
+  if (!automailerUrl || !serviceKey) {
     return res.status(503).json({ error: 'Booking is not available right now.' });
   }
   try {
@@ -615,7 +635,7 @@ async function proxyToAutomailer(method, path, req, res) {
       method,
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-key': adminKey,
+        'x-admin-key': serviceKey,
         'cf-ipcountry': req.headers['cf-ipcountry'] || '',
       },
       ...(method === 'POST' ? { body: JSON.stringify(req.body || {}) } : {}),

@@ -27,7 +27,7 @@ CAPTCHA and the operator allowlist remain required.
 
 Deploy the updated automailer **before** the updated Pages code. No new
 credentials or Cloudflare bindings are needed: Pages already uses
-`AUTOMAILER_URL` and `ADMIN_API_KEY`. The backend initializes its
+`AUTOMAILER_URL` and `AUTOMAILER_SERVICE_KEY`. The backend initializes its
 `public_inquiry_quotas` table idempotently on first reservation, following its
 existing table-initialization convention. Its database user must have CREATE
 TABLE permission, as required for the existing backend tables.

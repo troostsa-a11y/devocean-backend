@@ -34,6 +34,7 @@ beforeAll(async () => {
   const migration = await readFile(new URL("../../../../lib/db/drizzle/0002_jittery_hobgoblin.sql", import.meta.url), "utf8");
   await client.exec(migration);
   await client.exec(migration); // Idempotent restart/retry.
+  await client.exec(await readFile(new URL("../../../../lib/db/drizzle/0003_ordinary_starhawk.sql", import.meta.url), "utf8"));
   state.db = drizzle(client, { schema });
 }, 15_000);
 afterAll(async () => { await client?.close(); });

@@ -13,11 +13,11 @@ export async function reserveInquirySend({ request, env, email, operatorEmail, c
     error: 'Inquiries are temporarily unavailable. Please try again later.',
   }), { status: 503, headers: { ...headers, 'Retry-After': '60' } });
 
-  if (!env.AUTOMAILER_URL || !env.ADMIN_API_KEY) return unavailable();
+  if (!env.AUTOMAILER_URL || !env.AUTOMAILER_SERVICE_KEY) return unavailable();
   try {
     const response = await fetch(`${env.AUTOMAILER_URL}/api/inquiry/reserve`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-admin-key': env.ADMIN_API_KEY },
+      headers: { 'Content-Type': 'application/json', 'x-admin-key': env.AUTOMAILER_SERVICE_KEY },
       body: JSON.stringify({
         // Only Cloudflare's trusted header; never caller-provided forwarding headers.
         ip: request.headers.get('CF-Connecting-IP') || 'unknown',

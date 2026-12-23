@@ -1,15 +1,15 @@
 /**
  * Cloudflare Pages Function — GET /api/gift-voucher/validate?code=...
  * Validates a gift voucher code and returns its remaining balance.
- * Required CF env vars: AUTOMAILER_URL, ADMIN_API_KEY
+ * Required CF env vars: AUTOMAILER_URL, AUTOMAILER_SERVICE_KEY
  */
 
 export async function onRequestGet(context) {
   const { request, env } = context;
   const automailerUrl = env.AUTOMAILER_URL;
-  const adminKey = env.ADMIN_API_KEY;
+  const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
-  if (!automailerUrl || !adminKey) {
+  if (!automailerUrl || !serviceKey) {
     return json({ error: 'Service unavailable.' }, 503);
   }
 
@@ -23,7 +23,7 @@ export async function onRequestGet(context) {
     const upstream = await fetch(
       `${automailerUrl}/api/gift-voucher/validate?code=${encodeURIComponent(code)}`,
       {
-        headers: { 'x-admin-key': adminKey },
+        headers: { 'x-admin-key': serviceKey },
       },
     );
     const data = await upstream.text();

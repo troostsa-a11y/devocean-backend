@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
-import { storeToken } from "@/lib/auth";
+import { useQueryClient } from "@tanstack/react-query";
+import { signIn } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,7 +10,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 
 export default function LoginPage() {
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -20,22 +24,12 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({})) as { error?: string };
-        setError(data.error ?? "Invalid password");
-        return;
-      }
-
-      storeToken(password);
+      await signIn(username, password, code);
+      await queryClient.resetQueries({ queryKey: ["staff-session"] });
       setLocation("/");
-    } catch {
-      setError("Could not reach server. Try again.");
+    } catch (err) {
+      setError((err as Error).message);
+      setCode("");
     } finally {
       setLoading(false);
     }
@@ -52,10 +46,15 @@ export default function LoginPage() {
         <Card>
           <CardHeader className="pb-4">
             <CardTitle className="text-base font-serif">Sign in</CardTitle>
-            <CardDescription className="text-xs">Enter the admin password to continue.</CardDescription>
+            <CardDescription className="text-xs">Use your own staff account. You are signed out after four hours.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="username" className="text-sm">Username</Label>
+                <Input id="username" value={username} onChange={(e) => setUsername(e.target.value)}
+                  autoComplete="username" autoCapitalize="none" autoFocus required disabled={loading} data-testid="input-username" />
+              </div>
               <div className="space-y-1.5">
                 <Label htmlFor="password" className="text-sm">Password</Label>
                 <div className="relative">
@@ -64,9 +63,7 @@ export default function LoginPage() {
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Admin password"
                     autoComplete="current-password"
-                    autoFocus
                     required
                     disabled={loading}
                     data-testid="input-password"
@@ -84,6 +81,13 @@ export default function LoginPage() {
                 </div>
               </div>
 
+              <div className="space-y-1.5">
+                <Label htmlFor="code" className="text-sm">Authenticator code</Label>
+                <Input id="code" value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric"
+                  autoComplete="one-time-code" pattern="[0-9 ]{6,7}" title="The 6-digit code from your authenticator app"
+                  required disabled={loading} data-testid="input-code" />
+              </div>
+
               {error && (
                 <p className="text-sm text-destructive" data-testid="text-login-error">{error}</p>
               )}
@@ -91,7 +95,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 className="w-full"
-                disabled={loading || !password}
+                disabled={loading || !username || !password || !code}
                 data-testid="button-login-submit"
               >
                 {loading ? (

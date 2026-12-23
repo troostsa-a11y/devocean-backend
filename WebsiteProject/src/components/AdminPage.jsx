@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { Shield, UserPlus, UserX, Mail, Settings, CheckCircle, AlertCircle, Loader2, Eye, EyeOff, ArrowLeft, CalendarDays, Users, Upload, Send, Download, Search, ChevronLeft, ChevronRight, RefreshCw, ExternalLink, Tag, Plus, Power, Ticket } from 'lucide-react';
+import { Shield, UserPlus, UserX, Mail, LogOut, CheckCircle, AlertCircle, Loader2, ArrowLeft, CalendarDays, Users, Upload, Send, Download, Search, ChevronLeft, ChevronRight, RefreshCw, ExternalLink, Tag, Plus, Power, Ticket } from 'lucide-react';
 import { useLocation } from 'wouter';
+import { StaffSignIn, StepUpDialog } from './admin/StaffSignIn';
+import { postSession, setStaffHandlers, staffFetch } from './admin/staffFetch';
 
 const LANGUAGE_OPTIONS = [
   { code: 'EN', label: 'English (UK)' },
@@ -23,52 +25,52 @@ const LANGUAGE_OPTIONS = [
   { code: 'PT-BR', label: 'Portuguese (Brazil)' },
 ];
 
-const STORAGE_KEY_URL = 'devocean-admin-url';
-const STORAGE_KEY_KEY = 'devocean-admin-key';
-
-function getStored(key) {
+// Older versions kept the master key and its server address in the browser.
+function removeLegacyCredentials() {
   try {
-    if (key === STORAGE_KEY_KEY) return sessionStorage.getItem(key) || '';
-    return localStorage.getItem(key) || '';
-  } catch { return ''; }
-}
-function setStored(key, val) {
-  try {
-    if (key === STORAGE_KEY_KEY) { sessionStorage.setItem(key, val); return; }
-    localStorage.setItem(key, val);
-  } catch {}
-}
-function clearStored(key) {
-  try {
-    if (key === STORAGE_KEY_KEY) { sessionStorage.removeItem(key); return; }
-    localStorage.removeItem(key);
+    sessionStorage.removeItem('devocean-admin-key');
+    localStorage.removeItem('devocean-admin-url');
   } catch {}
 }
 
 export default function AdminPage() {
   const [, navigate] = useLocation();
-  const [apiUrl, setApiUrl] = useState(() => getStored(STORAGE_KEY_URL));
-  const [apiKey, setApiKey] = useState(() => getStored(STORAGE_KEY_KEY));
-  const [showKey, setShowKey] = useState(false);
-  const [configured, setConfigured] = useState(() => !!getStored(STORAGE_KEY_URL) && !!getStored(STORAGE_KEY_KEY));
+  const [session, setSession] = useState(undefined); // undefined = checking, null = signed out
+  const [notice, setNotice] = useState('');
+  const [finishStepUp, setFinishStepUp] = useState(null);
   const [activeTab, setActiveTab] = useState('create');
 
-  const handleSaveConfig = (e) => {
-    e.preventDefault();
-    if (!apiUrl.trim() || !apiKey.trim()) return;
-    const cleanUrl = apiUrl.trim().replace(/\/+$/, '');
-    setApiUrl(cleanUrl);
-    setStored(STORAGE_KEY_URL, cleanUrl);
-    setStored(STORAGE_KEY_KEY, apiKey.trim());
-    setConfigured(true);
-  };
+  useEffect(() => {
+    removeLegacyCredentials();
+    const unregister = setStaffHandlers({
+      onSignedOut: () => { setNotice('Your session has ended. Please sign in again.'); setSession(null); },
+      confirmCode: () => new Promise((resolve) => {
+        setFinishStepUp(() => (confirmed) => { setFinishStepUp(null); resolve(confirmed); });
+      }),
+    });
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch('/api/admin/session', { credentials: 'same-origin', cache: 'no-store' });
+        const data = await res.json().catch(() => ({}));
+        if (!active) return;
+        if (!res.ok && res.status !== 401) setNotice(data.error || `The server returned ${res.status}.`);
+        setSession(res.ok ? data : null);
+      } catch {
+        if (active) { setNotice('Could not reach the server.'); setSession(null); }
+      }
+    })();
+    return () => { active = false; unregister(); };
+  }, []);
 
-  const handleClearConfig = () => {
-    clearStored(STORAGE_KEY_URL);
-    clearStored(STORAGE_KEY_KEY);
-    setApiUrl('');
-    setApiKey('');
-    setConfigured(false);
+  const handleSignOut = async () => {
+    try {
+      await postSession('logout');
+      setNotice('');
+      setSession(null);
+    } catch (err) {
+      alert(`You are still signed in: ${err.message}`);
+    }
   };
 
   return (
@@ -105,16 +107,12 @@ export default function AdminPage() {
           </a>
         </div>
 
-        {!configured ? (
-          <ConfigPanel
-            apiUrl={apiUrl}
-            apiKey={apiKey}
-            showKey={showKey}
-            onUrlChange={setApiUrl}
-            onKeyChange={setApiKey}
-            onToggleKey={() => setShowKey(!showKey)}
-            onSave={handleSaveConfig}
-          />
+        {finishStepUp && <StepUpDialog onDone={finishStepUp} />}
+
+        {session === undefined ? (
+          <p className="text-sm text-slate-500" role="status">Checking your session…</p>
+        ) : !session ? (
+          <StaffSignIn notice={notice} onSignedIn={setSession} />
         ) : (
           <>
             <div className="flex flex-col gap-2 mb-4">
@@ -205,29 +203,29 @@ export default function AdminPage() {
                 </button>
               </div>
               <button
-                onClick={handleClearConfig}
+                onClick={handleSignOut}
                 className="flex items-center gap-1 text-xs text-slate-400 hover:text-slate-600 transition-colors self-start"
-                data-testid="button-settings"
+                data-testid="button-staff-sign-out"
               >
-                <Settings className="w-3.5 h-3.5" />
-                Settings
+                <LogOut className="w-3.5 h-3.5" />
+                Sign out ({session.username})
               </button>
             </div>
 
             {activeTab === 'create' ? (
-              <CreateBookingForm apiUrl={apiUrl} apiKey={apiKey} />
+              <CreateBookingForm />
             ) : activeTab === 'update-email' ? (
-              <UpdateEmailForm apiUrl={apiUrl} apiKey={apiKey} />
+              <UpdateEmailForm />
             ) : activeTab === 'modify-dates' ? (
-              <ModifyDatesForm apiUrl={apiUrl} apiKey={apiKey} />
+              <ModifyDatesForm />
             ) : activeTab === 'guests' ? (
-              <GuestsTab apiUrl={apiUrl} apiKey={apiKey} />
+              <GuestsTab />
             ) : activeTab === 'discount-codes' ? (
-              <DiscountCodesTab apiUrl={apiUrl} apiKey={apiKey} />
+              <DiscountCodesTab />
             ) : activeTab === 'gift-vouchers' ? (
-              <GiftVouchersTab apiUrl={apiUrl} apiKey={apiKey} />
+              <GiftVouchersTab />
             ) : (
-              <CancelBookingForm apiUrl={apiUrl} apiKey={apiKey} />
+              <CancelBookingForm />
             )}
           </>
         )}
@@ -236,60 +234,7 @@ export default function AdminPage() {
   );
 }
 
-function ConfigPanel({ apiUrl, apiKey, showKey, onUrlChange, onKeyChange, onToggleKey, onSave }) {
-  return (
-    <form onSubmit={onSave} className="bg-white rounded-xl border border-slate-200 p-6">
-      <h2 className="text-lg font-semibold text-slate-900 mb-1">Connection Setup</h2>
-      <p className="text-sm text-slate-500 mb-5">Enter your automailer service details. The URL is remembered, but the API key is only kept for this browser session for security.</p>
-
-      <label className="block mb-4">
-        <span className="text-sm font-medium text-slate-700">Automailer URL</span>
-        <input
-          type="url"
-          value={apiUrl}
-          onChange={(e) => onUrlChange(e.target.value)}
-          placeholder="https://devocean-automailer.onrender.com"
-          className="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#9e4b13]/30 focus:border-[#9e4b13] outline-none"
-          required
-          data-testid="input-api-url"
-        />
-      </label>
-
-      <label className="block mb-5">
-        <span className="text-sm font-medium text-slate-700">Admin API Key</span>
-        <div className="relative mt-1">
-          <input
-            type={showKey ? 'text' : 'password'}
-            value={apiKey}
-            onChange={(e) => onKeyChange(e.target.value)}
-            placeholder="Your secret admin key"
-            className="w-full px-3 py-2 pr-10 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#9e4b13]/30 focus:border-[#9e4b13] outline-none"
-            required
-            data-testid="input-api-key"
-          />
-          <button
-            type="button"
-            onClick={onToggleKey}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-            data-testid="button-toggle-key"
-          >
-            {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          </button>
-        </div>
-      </label>
-
-      <button
-        type="submit"
-        className="w-full py-2.5 bg-[#9e4b13] text-white rounded-lg text-sm font-medium hover:bg-[#8a4211] transition-colors"
-        data-testid="button-save-config"
-      >
-        Connect
-      </button>
-    </form>
-  );
-}
-
-function CreateBookingForm({ apiUrl, apiKey }) {
+function CreateBookingForm() {
   const [form, setForm] = useState({
     groupRef: '',
     firstName: '',
@@ -328,18 +273,17 @@ function CreateBookingForm({ apiUrl, apiKey }) {
       if (form.guestGender) body.guestGender = form.guestGender;
       if (form.guestCountry.trim()) body.guestCountry = form.guestCountry.trim().toUpperCase();
 
-      const res = await fetch(`${apiUrl}/api/admin/booking`, {
+      const res = await staffFetch(`/api/admin/booking`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Admin-Key': apiKey,
         },
         body: JSON.stringify(body),
       });
 
       let data;
       try { data = await res.json(); } catch {
-        throw new Error(`Server returned ${res.status} - check your automailer URL and try again`);
+        throw new Error(`Server returned ${res.status} - please try again`);
       }
 
       if (!res.ok) {
@@ -517,7 +461,7 @@ function CreateBookingForm({ apiUrl, apiKey }) {
   );
 }
 
-function UpdateEmailForm({ apiUrl, apiKey }) {
+function UpdateEmailForm() {
   const [groupRef, setGroupRef] = useState('');
   const [newEmail, setNewEmail] = useState('');
   const [status, setStatus] = useState({ type: 'idle', message: '' });
@@ -529,11 +473,10 @@ function UpdateEmailForm({ apiUrl, apiKey }) {
     setResult(null);
 
     try {
-      const res = await fetch(`${apiUrl}/api/admin/update-email`, {
+      const res = await staffFetch(`/api/admin/update-email`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Admin-Key': apiKey,
         },
         body: JSON.stringify({
           groupRef: groupRef.trim(),
@@ -543,7 +486,7 @@ function UpdateEmailForm({ apiUrl, apiKey }) {
 
       let data;
       try { data = await res.json(); } catch {
-        throw new Error(`Server returned ${res.status} - check your automailer URL and try again`);
+        throw new Error(`Server returned ${res.status} - please try again`);
       }
 
       if (!res.ok) {
@@ -622,7 +565,7 @@ function UpdateEmailForm({ apiUrl, apiKey }) {
   );
 }
 
-function ModifyDatesForm({ apiUrl, apiKey }) {
+function ModifyDatesForm() {
   const [groupRef, setGroupRef] = useState('');
   const [checkInDate, setCheckInDate] = useState('');
   const [checkOutDate, setCheckOutDate] = useState('');
@@ -635,11 +578,10 @@ function ModifyDatesForm({ apiUrl, apiKey }) {
     setResult(null);
 
     try {
-      const res = await fetch(`${apiUrl}/api/admin/modify-dates`, {
+      const res = await staffFetch(`/api/admin/modify-dates`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Admin-Key': apiKey,
         },
         body: JSON.stringify({
           groupRef: groupRef.trim(),
@@ -650,7 +592,7 @@ function ModifyDatesForm({ apiUrl, apiKey }) {
 
       let data;
       try { data = await res.json(); } catch {
-        throw new Error(`Server returned ${res.status} - check your automailer URL and try again`);
+        throw new Error(`Server returned ${res.status} - please try again`);
       }
 
       if (!res.ok) {
@@ -758,7 +700,7 @@ function ModifyDatesForm({ apiUrl, apiKey }) {
   );
 }
 
-function CancelBookingForm({ apiUrl, apiKey }) {
+function CancelBookingForm() {
   const [groupRef, setGroupRef] = useState('');
   const [reason, setReason] = useState('');
   const [status, setStatus] = useState({ type: 'idle', message: '' });
@@ -778,18 +720,17 @@ function CancelBookingForm({ apiUrl, apiKey }) {
       const body = { groupRef: groupRef.trim() };
       if (reason.trim()) body.reason = reason.trim();
 
-      const res = await fetch(`${apiUrl}/api/admin/cancel`, {
+      const res = await staffFetch(`/api/admin/cancel`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Admin-Key': apiKey,
         },
         body: JSON.stringify(body),
       });
 
       let data;
       try { data = await res.json(); } catch {
-        throw new Error(`Server returned ${res.status} - check your automailer URL and try again`);
+        throw new Error(`Server returned ${res.status} - please try again`);
       }
 
       if (!res.ok) {
@@ -869,7 +810,7 @@ function CancelBookingForm({ apiUrl, apiKey }) {
 
 // ── Discount Codes Tab ────────────────────────────────────────────────────────
 
-function DiscountCodesTab({ apiUrl, apiKey }) {
+function DiscountCodesTab() {
   const [coupons, setCoupons] = useState(null);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState(null);
@@ -886,9 +827,7 @@ function DiscountCodesTab({ apiUrl, apiKey }) {
     setLoading(true);
     setFetchError(null);
     try {
-      const res = await fetch(`${apiUrl}/api/admin/discount-codes`, {
-        headers: { 'X-Admin-Key': apiKey },
-      });
+      const res = await staffFetch(`/api/admin/discount-codes`);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || `${res.status} ${res.statusText}`);
@@ -913,9 +852,9 @@ function DiscountCodesTab({ apiUrl, apiKey }) {
     setSaving(true);
     setStatus({ type: 'loading', message: 'Saving…' });
     try {
-      const res = await fetch(`${apiUrl}/api/admin/discount-codes`, {
+      const res = await staffFetch(`/api/admin/discount-codes`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': apiKey },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: trimmedCode, type, value: numValue, validFrom: validFrom || null, validUntil: validUntil || null }),
       });
       const data = await res.json();
@@ -937,9 +876,8 @@ function DiscountCodesTab({ apiUrl, apiKey }) {
     setTogglingCode(coupon.code);
     try {
       const action = coupon.active ? 'deactivate' : 'activate';
-      const res = await fetch(`${apiUrl}/api/admin/discount-codes/${encodeURIComponent(coupon.code)}/${action}`, {
+      const res = await staffFetch(`/api/admin/discount-codes/${encodeURIComponent(coupon.code)}/${action}`, {
         method: 'POST',
-        headers: { 'X-Admin-Key': apiKey },
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Could not update discount code');
@@ -1093,7 +1031,7 @@ function DiscountCodesTab({ apiUrl, apiKey }) {
   );
 }
 
-export function GiftVouchersTab({ apiUrl, apiKey }) {
+export function GiftVouchersTab() {
   const [vouchers, setVouchers] = useState(null);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState(null);
@@ -1103,9 +1041,7 @@ export function GiftVouchersTab({ apiUrl, apiKey }) {
     setLoading(true);
     setFetchError(null);
     try {
-      const res = await fetch(`${apiUrl}/api/admin/gift-vouchers`, {
-        headers: { 'X-Admin-Key': apiKey },
-      });
+      const res = await staffFetch(`/api/admin/gift-vouchers`);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || `${res.status} ${res.statusText}`);
@@ -1243,7 +1179,7 @@ function formatEmailType(type) {
 
 // ─── Guest CRM ────────────────────────────────────────────────────────────────
 
-function GuestsTab({ apiUrl, apiKey }) {
+function GuestsTab() {
   const [subTab, setSubTab] = useState('contacts');
   const subTabBtn = (id, label, Icon) => (
     <button
@@ -1264,9 +1200,9 @@ function GuestsTab({ apiUrl, apiKey }) {
         {subTabBtn('import', 'Import', Upload)}
         {subTabBtn('broadcast', 'Broadcast', Send)}
       </div>
-      {subTab === 'contacts' && <ContactsPanel apiUrl={apiUrl} apiKey={apiKey} />}
-      {subTab === 'import' && <ImportPanel apiUrl={apiUrl} apiKey={apiKey} />}
-      {subTab === 'broadcast' && <BroadcastPanel apiUrl={apiUrl} apiKey={apiKey} />}
+      {subTab === 'contacts' && <ContactsPanel />}
+      {subTab === 'import' && <ImportPanel />}
+      {subTab === 'broadcast' && <BroadcastPanel />}
     </div>
   );
 }
@@ -1385,7 +1321,7 @@ function parseBeds24(rows) {
 
 // ── Import Panel ──────────────────────────────────────────────────────────────
 
-function ImportPanel({ apiUrl, apiKey }) {
+function ImportPanel() {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
@@ -1407,9 +1343,9 @@ function ImportPanel({ apiUrl, apiKey }) {
     if (!preview || !preview.length) return;
     setStatus({ type: 'loading', message: `Importing ${preview.length} contacts...` });
     try {
-      const res = await fetch(`${apiUrl}/api/admin/guests/import`, {
+      const res = await staffFetch(`/api/admin/guests/import`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': apiKey },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ records: preview }),
       });
       const data = await res.json();
@@ -1498,7 +1434,7 @@ function ImportPanel({ apiUrl, apiKey }) {
 
 // ── Contacts Panel ────────────────────────────────────────────────────────────
 
-function ContactsPanel({ apiUrl, apiKey }) {
+function ContactsPanel() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState(null);
@@ -1518,9 +1454,7 @@ function ContactsPanel({ apiUrl, apiKey }) {
       if (sub) params.set('subscribed', sub);
       if (src) params.set('source', src);
       if (cty) params.set('country', cty);
-      const res = await fetch(`${apiUrl}/api/admin/guests?${params}`, {
-        headers: { 'X-Admin-Key': apiKey },
-      });
+      const res = await staffFetch(`/api/admin/guests?${params}`);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         const detail = body.detail ? ` (${body.detail})` : '';
@@ -1560,10 +1494,11 @@ function ContactsPanel({ apiUrl, apiKey }) {
 
   const handleExport = async () => {
     try {
-      const res = await fetch(`${apiUrl}/api/admin/guests/export/google`, {
-        headers: { 'X-Admin-Key': apiKey },
-      });
-      if (!res.ok) throw new Error(`Export failed: ${res.status}`);
+      const res = await staffFetch(`/api/admin/guests/export/google`);
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error || `Export failed: ${res.status}`);
+      }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1850,7 +1785,7 @@ const BROADCAST_TEMPLATE = `<!DOCTYPE html>
 </body>
 </html>`;
 
-function BroadcastPanel({ apiUrl, apiKey }) {
+function BroadcastPanel() {
   const [subject, setSubject] = useState('');
   const [html, setHtml] = useState('');
   const [testEmail, setTestEmail] = useState('');
@@ -1861,9 +1796,9 @@ function BroadcastPanel({ apiUrl, apiKey }) {
     if (!subject || !html || !testEmail) return;
     setStatus({ type: 'loading', message: 'Sending test email…' });
     try {
-      const res = await fetch(`${apiUrl}/api/admin/guests/broadcast`, {
+      const res = await staffFetch(`/api/admin/guests/broadcast`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': apiKey },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ subject, html, testEmail }),
       });
       const data = await res.json();
@@ -1879,9 +1814,9 @@ function BroadcastPanel({ apiUrl, apiKey }) {
     setStatus({ type: 'loading', message: 'Starting broadcast…' });
     setConfirmOpen(false);
     try {
-      const res = await fetch(`${apiUrl}/api/admin/guests/broadcast`, {
+      const res = await staffFetch(`/api/admin/guests/broadcast`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': apiKey },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ subject, html }),
       });
       const data = await res.json();

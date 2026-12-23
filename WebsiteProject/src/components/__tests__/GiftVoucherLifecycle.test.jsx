@@ -31,7 +31,7 @@ describe('Gift voucher payment lifecycle screens', () => {
       { id: 1, amountUsd: 100, status: 'pending', code: null, expiresAt: '2027-09-12' },
       { id: 2, amountUsd: 100, status: 'checkout_expired', code: null, expiresAt: '2027-09-12' },
     ], warning: 'Stripe verification unavailable.' });
-    render(<GiftVouchersTab apiUrl="" apiKey="test" />);
+    render(<GiftVouchersTab />);
     expect(await screen.findByText('Awaiting payment')).toBeTruthy();
     expect(screen.getByText('Checkout expired — unpaid')).toBeTruthy();
     expect(screen.getAllByText('Not issued')).toHaveLength(2);

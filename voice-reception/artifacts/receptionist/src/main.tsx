@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
-import { initAuth } from "./lib/auth";
+import { removeLegacyToken } from "./lib/auth";
 
-initAuth();
+removeLegacyToken();
 
 createRoot(document.getElementById("root")!).render(<App />);

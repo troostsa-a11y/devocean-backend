@@ -3,20 +3,20 @@
  *
  * Proxies a checkout request to the automailer, which re-prices the stay from a
  * fresh Beds24 quote, creates a pending direct_booking row and a Stripe Checkout
- * session, then returns the hosted checkout URL. The admin key never leaves the
+ * session, then returns the hosted checkout URL. The service key never leaves the
  * server side.
  *
  * Required Cloudflare Pages environment variables:
  *   AUTOMAILER_URL — Render service URL
- *   ADMIN_API_KEY  — Shared admin key
+ *   AUTOMAILER_SERVICE_KEY  — Scoped automailer service key
  */
 
 export async function onRequestPost(context) {
   const { request, env } = context;
   const automailerUrl = env.AUTOMAILER_URL;
-  const adminKey = env.ADMIN_API_KEY;
+  const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
-  if (!automailerUrl || !adminKey) {
+  if (!automailerUrl || !serviceKey) {
     return json({ error: 'Booking is not available right now.' }, 503);
   }
 
@@ -34,7 +34,7 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-key': adminKey,
+        'x-admin-key': serviceKey,
         'cf-ipcountry': request.headers.get('cf-ipcountry') || '',
       },
       body: JSON.stringify(body),

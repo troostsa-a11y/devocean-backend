@@ -16,18 +16,20 @@ source "$(dirname "${BASH_SOURCE[0]}")/scripts/verify-live-page.sh"
 # so this line is a no-op there.
 export GIT_DIR="${GIT_DIR:-/tmp/fakegit}"
 
+# Without this key every booking and staff request on the new build would fail.
+if [[ -z "$AUTOMAILER_SERVICE_KEY" ]]; then
+  echo "✗ DEPLOY ABORTED: AUTOMAILER_SERVICE_KEY is not set. Use the same value as the Automailer service."
+  exit 1
+fi
+
 echo "▶ Building..."
 npm run build
 
 echo "▶ Removing dist/functions/ (source files must not reach Cloudflare as static assets)..."
 rm -rf dist/functions/
 
-echo "▶ Setting ADMIN_API_KEY secret on Cloudflare Pages..."
-if [[ -n "$ADMIN_API_KEY" ]]; then
-  echo "$ADMIN_API_KEY" | npx wrangler pages secret put ADMIN_API_KEY --project-name devocean-lodge
-else
-  echo "⚠ ADMIN_API_KEY env var not set — skipping secret upload"
-fi
+echo "▶ Setting AUTOMAILER_SERVICE_KEY secret on Cloudflare Pages..."
+echo "$AUTOMAILER_SERVICE_KEY" | npx wrangler pages secret put AUTOMAILER_SERVICE_KEY --project-name devocean-lodge
 
 echo "▶ Setting GOOGLE_MAPS_API_KEY secret on Cloudflare Pages..."
 if [[ -n "$GOOGLE_MAPS_API_KEY" ]]; then
@@ -144,7 +146,7 @@ if [[ $SMOKE_FAILED -ne 0 ]]; then
   # is never missed even when nobody is watching this terminal. Best-effort:
   # a failed alert must not mask the real exit-1 failure below.
   AUTOMAILER_URL="${AUTOMAILER_URL:-https://devocean-automailer.onrender.com}"
-  if [[ -n "$ADMIN_API_KEY" ]]; then
+  if [[ -n "$AUTOMAILER_SERVICE_KEY" ]]; then
     echo "▶ Sending deployment-verification ops alert email..."
     alert_lines=""
     for path in "${STALE_PATHS[@]}"; do
@@ -153,14 +155,14 @@ if [[ $SMOKE_FAILED -ne 0 ]]; then
     alert_payload=$(printf '{"subject":"Deployment verification failed: devoceanlodge.com","lines":[%s"Expected build marker: %s","Deployed at: %s","One or more HTML, redirect, or build-marker checks failed.","Action: inspect the verification output before rebuilding or purging the Cloudflare cache."]}' \
       "$alert_lines" "$BUILD_MARKER" "$(date -u +%Y-%m-%dT%H:%M:%SZ)")
     if curl -fsS -m 30 -X POST "${AUTOMAILER_URL}/api/booking/ops-alert" \
-      -H 'Content-Type: application/json' -H "x-admin-key: $ADMIN_API_KEY" \
+      -H 'Content-Type: application/json' -H "x-admin-key: $AUTOMAILER_SERVICE_KEY" \
       -d "$alert_payload" >/dev/null 2>&1; then
       echo "  ✓ Ops alert email sent"
     else
       echo "  ⚠ Ops alert email FAILED to send — verification failure is only visible here"
     fi
   else
-    echo "  ⚠ ADMIN_API_KEY not set — cannot send stale-deploy ops alert email"
+    echo "  ⚠ AUTOMAILER_SERVICE_KEY not set — cannot send stale-deploy ops alert email"
   fi
 
   exit 1

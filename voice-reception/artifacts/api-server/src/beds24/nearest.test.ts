@@ -31,7 +31,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-10-27T10:00:00Z"));
   vi.stubEnv("AUTOMAILER_URL", "https://booking.example.test");
-  vi.stubEnv("ADMIN_API_KEY", "test-only-key");
+  vi.stubEnv("AUTOMAILER_SERVICE_KEY", "test-only-key");
   availability = vi.fn<BookingHandler>(() => catalogue());
   nearest = vi.fn<BookingHandler>(() => ({ found: false }));
   fetchMock = vi.fn(async (url, options) => {

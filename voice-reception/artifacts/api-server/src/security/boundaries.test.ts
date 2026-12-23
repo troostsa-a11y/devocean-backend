@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({
   conversations: [] as Record<string, any>[],
   messages: [] as Record<string, any>[],
   inserts: 0, historyReads: 0, broken: false,
+  staff: null as null | { username: string; fingerprint: string; verifiedAgeSeconds: number },
   complete: vi.fn(), voice: vi.fn(), quota: vi.fn(), work: vi.fn(), release: vi.fn(),
 }));
 vi.mock("@workspace/db", async () => {
@@ -61,6 +62,9 @@ vi.mock("./abuse", async (original) => ({
   ...await original<typeof import("./abuse")>(),
   consumeLimits: state.quota, acquireWork: state.work,
 }));
+vi.mock("./staffSessions", () => ({
+  findStaffSession: async () => state.staff, createStaffSession: vi.fn(), markStaffVerified: vi.fn(), revokeStaffSession: vi.fn(),
+}));
 vi.mock("@workspace/integrations-openai-ai-server", () => ({
   openai: { chat: { completions: { create: state.complete } } },
 }));
@@ -76,17 +80,20 @@ vi.mock("../beds24/tool", () => ({ lodgeTools: [], runTool: vi.fn() }));
 import app from "../app";
 import { AbuseLimitError } from "./abuse";
 import { hashSecret } from "./secrets";
+import { STAFF_COOKIE, accountFingerprint, hashPassword } from "./staffCredentials";
 import { newConversationCredential } from "./conversations";
 
 const origin = "https://devoceanlodge.com";
-const admin = "test-admin-secret-for-security-regressions";
+const staffAccount = { username: "ana", passwordHash: hashPassword("synthetic-password"), totpSecret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ" };
+const staffCookie = { Cookie: `${STAFF_COOKIE}=${"s".repeat(43)}` };
 let server: Server, base: string, publicId: string, token: string;
 const request = (path: string, body?: unknown, headers: Record<string, string> = {}, method = "POST") =>
   fetch(`${base}${path}`, { method, headers: { Origin: origin, "Content-Type": "application/json", ...headers },
     body: method === "GET" ? undefined : JSON.stringify(body ?? {}) });
 
 beforeAll(async () => {
-  vi.stubEnv("ADMIN_API_KEY", admin);
+  vi.stubEnv("STAFF_ACCOUNTS", JSON.stringify([staffAccount]));
+  vi.stubEnv("ADMIN_API_KEY", "retired-static-secret");
   server = createServer(app);
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
@@ -99,6 +106,7 @@ afterAll(async () => {
 beforeEach(() => {
   vi.clearAllMocks();
   state.inserts = 0; state.historyReads = 0; state.broken = false;
+  state.staff = { username: "ana", fingerprint: accountFingerprint(staffAccount), verifiedAgeSeconds: 3600 };
   state.quota.mockResolvedValue(undefined);
   state.release.mockResolvedValue(undefined);
   state.work.mockResolvedValue(state.release);
@@ -139,9 +147,9 @@ describe("conversation authorization before history, mutation and AI", () => {
     expect(state.release).toHaveBeenCalled();
   });
   it("preserves staff numeric access without making it a guest capability", async () => {
-    const response = await request("/api/openai/conversations/101/messages", { content: "Staff follow-up about an earlier enquiry" }, { Authorization: `Bearer ${admin}` });
+    const response = await request("/api/openai/conversations/101/messages", { content: "Staff follow-up about an earlier enquiry" }, staffCookie);
     expect(response.status).toBe(200); await response.text();
-    const read = await request("/api/openai/conversations/101", undefined, { Authorization: `Bearer ${admin}` }, "GET");
+    const read = await request("/api/openai/conversations/101", undefined, staffCookie, "GET");
     expect(read.status).toBe(200);
     const body = await read.json() as { accessTokenHash?: string; conversationToken?: string };
     expect(body.accessTokenHash).toBeUndefined(); expect(body.conversationToken).toBeUndefined();
@@ -163,7 +171,7 @@ describe("closed tool/session surfaces, CORS and request limits", () => {
   it.each(["execute-tool", "session", "new-accidental-route"])("does not expose realtime/%s publicly", async (name) => {
     const path = `/api/openai/realtime/${name}`;
     expect((await request(path, { name: "save_booking_enquiry", conversationId: 101 })).status).toBe(401);
-    if (name !== "new-accidental-route") expect((await request(path, {}, { Authorization: `Bearer ${admin}` })).status).toBe(410);
+    if (name !== "new-accidental-route") expect((await request(path, {}, staffCookie)).status).toBe(410);
     expect(state.inserts).toBe(0); expect(state.complete).not.toHaveBeenCalled();
   });
   it("rejects third-party, absent and null origins on guest bootstrap", async () => {
@@ -197,10 +205,18 @@ describe("closed tool/session surfaces, CORS and request limits", () => {
     expect((await request(`/api/openai/conversations/${publicId}/messages`, { content: "hello" }, { "X-Conversation-Token": token })).status).toBe(503);
     expect(state.complete).not.toHaveBeenCalled();
   });
-  it("constant-time admin login rejects malformed values and honors throttling", async () => {
-    for (const password of ["wrong", "", {}, null]) expect((await request("/api/auth", { password })).status).toBe(401);
-    expect((await request("/api/auth", { password: admin })).status).toBe(200);
-    state.quota.mockRejectedValueOnce(new AbuseLimitError());
-    expect((await request("/api/auth", { password: admin })).status).toBe(429);
+  it("rejects the retired static Bearer secret and requires step-up before deletion", async () => {
+    const bearer = { Authorization: "Bearer retired-static-secret" };
+    for (const path of ["/api/stats", "/api/bookings", "/api/openai/conversations"]) {
+      expect((await request(path, undefined, bearer, "GET")).status).toBe(401);
+    }
+    for (const path of ["/api/bookings/1", "/api/openai/conversations/101"]) {
+      expect((await request(path, {}, {}, "DELETE")).status).toBe(401);
+      const response = await request(path, {}, staffCookie, "DELETE");
+      expect(response.status).toBe(403);
+      expect(await response.json()).toMatchObject({ code: "step_up_required" });
+    }
+    state.staff!.fingerprint = "replaced-credentials";
+    expect((await request("/api/openai/conversations/101", undefined, staffCookie, "GET")).status).toBe(401);
   });
 });

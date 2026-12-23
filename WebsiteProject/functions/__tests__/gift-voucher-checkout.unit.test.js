@@ -7,7 +7,7 @@ function context(headers = {}, body = JSON.stringify({ amount: 20, purchaserName
     request: new Request('https://devoceanlodge.com/api/gift-voucher/checkout', {
       method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body,
     }),
-    env: { AUTOMAILER_URL: 'https://automailer.example', ADMIN_API_KEY: 'test-key' },
+    env: { AUTOMAILER_URL: 'https://automailer.example', AUTOMAILER_SERVICE_KEY: 'test-key' },
   };
 }
 afterEach(() => vi.unstubAllGlobals());

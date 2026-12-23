@@ -42,7 +42,7 @@ describe("Group capacity", () => {
 });
 function setupFetch() {
   vi.stubEnv("AUTOMAILER_URL", "https://booking.test");
-  vi.stubEnv("ADMIN_API_KEY", "test-only");
+  vi.stubEnv("AUTOMAILER_SERVICE_KEY", "test-only");
   const fetch = vi.fn();
   vi.stubGlobal("fetch", fetch);
   return fetch;
