@@ -115,3 +115,9 @@ Do not re-add a blanket npm `minimatch` override; let consumers resolve their ow
 **Why:** An old override forced 9.x on packages expecting 3.x/5.x, and that itself introduced two advisories affecting only 7.x and later. The 3.x/5.x lines carry the earlier ReDoS backports.
 
 **How to apply:** When an advisory hits an overridden package, first check whether the override is what puts it in the affected range; removing it can be the fix.
+
+The email parser's `htmlparser2 > domutils` override pairs an older parser with a newer major of domutils. Remove it once html-to-text ships with htmlparser2 11 or later.
+
+**Why:** the domutils fixes exist only in 4.1.0+, while the email parser still pins htmlparser2 10. It is safe because the email path never calls domutils; it is only loaded.
+
+**How to apply:** the booking server has no lockfile, so an override added at the root must also be added to its own manifest or the live install stays vulnerable.

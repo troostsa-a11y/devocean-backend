@@ -32,6 +32,9 @@
   },
   "overrides": {
     "nodemailer": "$nodemailer",
+    "htmlparser2": {
+      "domutils": "^4.1.2"
+    },
     "express": {
       "body-parser": "1.20.9"
     },
