@@ -2,83 +2,101 @@
 
 ## Project Overview
 
-DEVOCEAN Lodge has two production-facing parts:
+DEVOCEAN Lodge has three production-facing components:
 
-- A public marketing website built in `WebsiteProject/` and deployed through Cloudflare Pages.
-- A Node/Express email automation service in `render-automailer/` that reads booking emails from an IMAP inbox, stores booking and guest data in PostgreSQL, and sends transactional guest emails.
+- A public marketing/booking website in `WebsiteProject/`, deployed through Cloudflare Pages and Pages Functions.
+- A Node/Express email automation service in `render-automailer/` on Render. It reads Beds24 booking email from IMAP, stores bookings/guest data in PostgreSQL, sends guest and operational email, and exposes the booking/gift-voucher/Stripe APIs used by Cloudflare.
+- A public Node/Express + WebSocket AI receptionist in `voice-reception/` on Render. Its guest text/recorded-voice/realtime APIs are public, its management APIs are staff-only, and it uses a dedicated remote Supabase PostgreSQL database plus OpenAI and the booking backend.
 
-The system handles guest contact details, booking references, stay dates, email content, unsubscribe tokens, and secrets for IMAP, SMTP, Resend, and the database. Only production-reachable behavior is in scope. Based on the repo layout and startup scripts, local preview helpers such as `start.js` and the website preview server are usually dev-only unless a production route clearly points to them.
+`.replit` uses a public autoscale target, while `render.yaml` defines the long-running automailer and receptionist services and a keep-alive cron. The production-reachable browser, Cloudflare, Render, and receptionist code is in scope. Local preview helpers, the mockup sandbox, archives, generated output, and `WebsiteProject/server.js` are dev-only unless production reachability is demonstrated.
 
 ## Assets
 
-- **Guest booking data** — names, email addresses, phone numbers, booking references, dates, language, and booking status. This data drives guest communications and lodge operations.
-- **Guest communication channels** — the ability to send emails from lodge-controlled addresses and to schedule or cancel those emails. Abuse here can harm guests and the lodge’s reputation.
-- **Automation state in PostgreSQL** — bookings, scheduled emails, email logs, and pending cancellations. Tampering here can stop, duplicate, or falsify guest messaging.
-- **Application secrets** — `DATABASE_URL`, IMAP/SMTP credentials, Resend API key, and `ADMIN_API_KEY`. Leakage would allow broad service compromise.
-- **Operational availability** — the IMAP inbox, outbound email quota, and database capacity. Public endpoints that trigger expensive work can degrade service.
+- **Guest booking and identity data** — names, email addresses, phone numbers, postal codes, booking references, stay dates, language, booking status, booking-payment state, and conversation transcripts. Unauthorized access, modification, or deletion harms guests and lodge operations.
+- **Guest communication channels and automation state** — the ability to send lodge-branded email and to schedule, cancel, delete, or duplicate booking communications. Abuse can mislead guests and damage the lodge's reputation.
+- **Payment and voucher value** — Stripe booking deposits, discount codes, and paid gift vouchers. Browser/public callers must not select prices, payment status, or another customer's voucher credit.
+- **Staff and service credentials** — `ADMIN_API_KEY`, IMAP/SMTP credentials, Resend, Stripe, OpenAI, Beds24, and database credentials. Their disclosure crosses multiple admin and payment boundaries.
+- **Guest conversation capabilities** — the opaque bearer tokens that authorize one conversation's text, audio, transcript, and WebSocket access until expiry.
+- **Operational availability and upstream quota** — IMAP, PostgreSQL, SMTP/Resend, Beds24, Stripe, and OpenAI capacity. Public workflows must have bounded work and abuse controls and must not let one caller deny service to others.
+- **Client browser integrity** — booking and staff pages load scripts and store session data. Any client-delivered secret or DOM injection sink can compromise the staff/admin boundary.
 
 ## Trust Boundaries
 
-- **Browser to Cloudflare Pages Functions** — all website form input is untrusted. The serverless handlers must not trust client-selected recipients, client-side validation, or browser-only controls.
-- **Public internet to Express automation API** — all HTTP requests to the automation service are untrusted unless authenticated server-side.
-- **IMAP inbox to automation parser** — inbound email content is untrusted until the sender and message authenticity are verified. Treating mailbox contents as authoritative creates a high-risk service-to-service trust boundary.
-- **Automation service to IMAP server** — the IMAP connection itself is security-critical. TLS certificate validation is required because a forged mail server can steal mailbox credentials and feed the parser attacker-chosen messages.
-- **Automation service to PostgreSQL** — the service can create, update, cancel, and delete booking records and scheduled emails.
-- **Automation service to outbound email providers** — the service can send guest and operator emails using trusted lodge identities.
-- **Public vs admin operations** — public website forms are intentionally open; booking-management and manual automation actions must stay behind explicit server-side authorization. Admin secrets such as `ADMIN_API_KEY` must not be sent in URLs because URL-bearing systems commonly replicate them into logs, browser history, and support tooling.
-- **Server-side export to operator desktop** — guest names, email addresses, and other booking-derived fields remain untrusted when exported for staff use. CSV and spreadsheet exports must neutralize formula interpretation because opening an export is a normal admin workflow.
+- **Browser to Cloudflare Pages Functions** — all form, booking, voucher, tracking, and header input is untrusted. Client-side validation, route guards, CAPTCHA widgets, and hidden controls are not server authorization.
+- **Cloudflare Pages Functions to Render APIs** — Pages may hold a shared service key, but it must not let callers choose privileged recipients or confuse public proxy access with staff authorization. Forwarded visitor identity used for security decisions must be generated by the trusted proxy, not copied from caller-controlled headers.
+- **Public internet to Express automation/reception APIs** — every privileged route requires server-side authentication and per-action authorization. Public bearer capabilities (guest conversation tokens, voucher codes, booking session refs) must be high-entropy and scoped to one object.
+- **Staff ↔ admin plane** — staff management is separate from machine-to-machine proxying. A static shared key without MFA, expiry, or per-user identity leaves the full admin/payment boundary dependent on one long-lived secret.
+- **IMAP inbox to automation parser** — inbound email content is untrusted until its provider identity is authenticated. A domain-level allowlist that includes the lodge's own public sending domain crosses a trust boundary: public forms can send authenticated mail from that domain. Raw text markers must not be treated as proof of provider intent.
+- **Automation service to IMAP/SMTP/PostgreSQL** — transport peer authentication is required because a forged server can steal credentials, feed chosen messages, or alter booking/guest data. Platform-managed Cloudflare/Replit ingress TLS is not the same as application-controlled outbound TLS.
+- **Stripe to booking/voucher services** — only signature-verified webhooks or server-side Stripe API retrieval may establish payment. Client redirects, amounts, status fields, and session IDs are not payment proof. Payment, redemption, refund, and release transitions must be atomic and owner-scoped.
+- **Guest capability to AI tools and upstream resources** — the capability authorizes one conversation only. Every text, voice, WebSocket, history, tool, and enquiry path must enforce that object scope and shared resource budgets before billable work.
+- **Server-side data to staff desktop/client** — guest-provided values remain untrusted in CSV/XLSX exports, HTML reports, broadcast previews, and admin DOM rendering. Spreadsheet formulas and HTML must be neutralized at the output boundary.
+- **Public browser widget to receptionist iframe** — postMessage/origin checks are browser-abuse controls, not proof of a human or authorization to a different conversation. The server-side capability remains the authority.
 
 ## Scan Anchors
 
-- **Production entry points:** `WebsiteProject/functions/api/contact.js`, `WebsiteProject/functions/api/experience-inquiry.js`, `render-automailer/server.ts`.
-- **Highest-risk code areas:** `render-automailer/server/services/email-automation.ts`, `email-parser.ts`, `cancellation-handler.ts`, `modification-handler.ts`.
-- **Public surfaces:** website forms and any unauthenticated Express routes such as `/health` and `/`.
-- **Admin boundary:** `render-automailer/server.ts` routes protected by `requireAdminKey`, especially `/api/admin/guests/export/google` and the `/admin` browser flow in `WebsiteProject/src/components/AdminPage.jsx`.
-- **Inbound transport anchor:** `render-automailer/server/services/email-parser.ts` IMAP connection settings.
-- **Usually dev-only unless proven otherwise:** preview/startup helpers such as `start.js`, local website preview server code, archived scripts, and mockup sandbox paths.
+- **Production entry points:** `WebsiteProject/functions/api/**`; `WebsiteProject/src/**`; `render-automailer/server.ts`; `render-automailer/server/routes/**`; `voice-reception/artifacts/api-server/src/{index.ts,routes,security}/**`; `voice-reception/artifacts/receptionist/src/**`.
+- **Highest-risk automation paths:** `email-automation.ts` → `email-parser.ts` / `cancellation-handler.ts` / `modification-handler.ts`; `booking.ts` → Stripe and Beds24; `gift-voucher-lifecycle.ts` and `database.ts` redemption transitions.
+- **Highest-risk receptionist paths:** `security/openaiAccess.ts`, `security/conversations.ts`, `security/realtimeGateway.ts`, `security/abuse.ts`, `routes/openai.ts`, `routes/openaiRealtimeRelay.ts`, `middleware/adminAuth.ts`, and `lib/db/src/index.ts`.
+- **Public forms and proxies:** `contact.js`, `experience-inquiry.js`, `api/booking/*`, `api/gift-voucher/*`, `track-session.js`, and shared inquiry quota/CAPTCHA code.
+- **Admin boundary:** all `requireAdminKey` routes in `render-automailer/server.ts`; `adminAuth` routes in `voice-reception`; `WebsiteProject/src/components/AdminPage.jsx`; receptionist `LoginPage.tsx` and `lib/auth.ts`.
+- **Transports:** IMAP/SMTP configuration, Stripe/Resend/OpenAI/Beds24 HTTPS calls, and the receptionist PostgreSQL pool.
+- **Usually dev-only unless proven otherwise:** `start.js`, local website preview code, `voice-reception/artifacts/mockup-sandbox`, archives, and generated/build output.
 
 ## Threat Categories
 
 ### Spoofing
 
-This project accepts data from two high-risk external sources: public website forms and booking-notification emails. The system must verify who is allowed to trigger sensitive actions. Public form handlers must derive sensitive routing choices from trusted server-side data rather than from client input. Booking automation must verify that inbound messages actually come from the expected booking provider before treating them as cancellations, modifications, or new bookings, and it must authenticate the IMAP server itself with normal TLS certificate validation.
+Public forms and inbound email can supply arbitrary text. The system must prove both sender identity and provider intent before treating mail as a booking operation. SPF/DKIM results must be tied to the exact expected provider identity; accepting the lodge's entire public sending domain lets the lodge's own public auto-replies become authoritative automation input. Staff and service credentials must be distinct, and bearer credentials must not be guessable or reusable outside their intended scope.
 
 ### Tampering
 
-The automation service can cancel bookings, delete existing automation records, and reschedule guest emails. Those state-changing actions must only happen from authenticated admin calls or from trusted, verified provider notifications. Client-side selections and plain-text email contents are not trustworthy enough on their own.
+Booking automation can cancel, delete, recreate, and reschedule records; the receptionist can create/delete booking enquiries; Stripe webhooks can confirm bookings and consume voucher credit. Every state-changing path must enforce the exact actor/object/action relationship server-side. Payment and voucher transitions must use conditional writes/locks rather than read-then-write state assumptions, and provider email must not become a substitute for an authenticated admin command.
 
 ### Information Disclosure
 
-The system stores guest PII and operational data. Responses, logs, admin routes, and export workflows must avoid leaking guest details, secrets, or internal service behavior to the public. Public endpoints should return only the minimum needed result, and admin operations must remain server-side protected. Secrets should not be placed in query strings, and spreadsheet exports should treat booking-derived text as untrusted content.
+Guest PII, transcripts, booking details, voucher codes/balances, and admin capabilities must not leak through public list/read/search endpoints, response metadata, logs, browser bundles, or exports. Guest capabilities and admin keys must stay out of URLs where feasible and must not be exposed to unrelated origins. Client-side HTML rendering and CSV exports must treat all guest-derived fields as hostile.
 
 ### Denial of Service
 
-The automation service performs expensive work: IMAP connections, parsing large email bodies, database updates, and outbound scheduling. Any public endpoint that can trigger that workflow must be authenticated and ideally rate-limited. Public forms must also rely on server-side abuse controls because non-browser clients can bypass browser-only restrictions.
+Public forms, booking quotes/checkouts, voucher confirmation/validation, session tracking, and AI endpoints can trigger database, IMAP, Stripe, Beds24, email, or OpenAI work. Rate limits must be keyed to the real trusted caller, bounded in size, and shared where replicas exist. WebSocket connections must have idle/heartbeat controls and bounded outbound buffering. Resource accounting must reflect work per request, not only request count.
 
 ### Elevation of Privilege
 
-The main privilege boundary is between the public internet and booking-management capabilities. Only authenticated admin requests should create, modify, cancel, or manually trigger booking automation. The website must not let a public user turn a normal inquiry form into an arbitrary outbound mail-sending feature by editing client-submitted fields, and admin credentials must stay out of URLs so they cannot be passively copied into logs and browser artifacts.
+The main privilege boundary is public guest access versus staff/admin booking, PII, voucher, and email control. A shared static secret must not be the sole barrier to financial/admin operations. Staff actions require individual identity, MFA, expiring sessions, and recovery. Public proxy credentials must be narrowly scoped service credentials. Guest conversation capabilities must never be upgraded into staff access, and voucher knowledge must not imply authority over another guest's identity or booking.
 
-## Voice Reception API (Mia / Marin AI receptionist)
-
-The public Express/WebSocket component in `voice-reception/artifacts/api-server` powers the lodge's embedded voice/text receptionist. It uses OpenAI, the existing direct-booking availability proxy, FX/weather services, and the dedicated Reception PostgreSQL database. Public deployment and autoscaling mean browser restrictions and process-local counters alone are insufficient.
+## Voice Reception API
 
 ### Trust boundaries (this component)
-- **Guest ↔ own conversation:** creation issues an opaque UUID and a 256-bit private capability. Only the capability hash is stored. Every message/audio request and WebSocket upgrade checks that capability against the specified conversation before history, mutation, audio parsing, or billable work. Capabilities expire after 24 hours and stay in browser memory. Historical conversations without a capability remain staff-only.
-- **Staff ↔ API:** listings, reads, deletes, translations, bookings and stats require the existing admin bearer secret. Numeric conversation IDs are internal staff identifiers, never guest authorization. Admin password/key comparisons hash to fixed-length buffers and use `timingSafeEqual`; login attempts are throttled.
-- **Browser ↔ widget host:** exact CORS/Origin allow-list and a `frame-ancestors` policy limit browser calls and iframe embedding. Realtime requires an approved Origin and a private WebSocket subprotocol; credentials are not sent in URLs or echoed in the selected protocol. Forwarded IPs are accepted only from configured trusted proxy networks.
-- **API ↔ model tools / SMTP / WhatsApp:** tools are server-only, allow-listed, strictly validated and bound to the gateway-authorized conversation. The unused direct WebRTC session and tool-execution endpoints are closed (unauthenticated callers are rejected; staff receive 410). Enquiries and notifications share per-conversation, IP and global quotas, with bounded outbound timeouts and an unverified-input label for staff.
+
+- **Guest ↔ own conversation:** creation issues an opaque UUID and a 256-bit private capability; only its hash is stored. Every message/audio request and WebSocket upgrade checks that capability against the specified conversation before history, mutation, audio parsing, or billable work. Capabilities expire after 24 hours and stay in browser memory. Historical conversations without a capability remain staff-only.
+- **Staff ↔ API:** listings, reads, deletes, translations, booking enquiries, and stats require the admin bearer secret. Numeric conversation IDs are staff identifiers, never guest authorization. Admin comparisons are fixed-length and timing-safe.
+- **Browser ↔ widget host:** exact CORS/Origin and `frame-ancestors` policies constrain browser use; realtime requires an approved Origin and a private WebSocket subprotocol. Forwarded IPs are accepted only from configured trusted proxy networks. Origin/protocol checks are not human verification and do not replace the conversation capability.
+- **API ↔ model tools / SMTP / WhatsApp:** tools are server-only, allow-listed, validated, and bound to the gateway-authorized conversation. The unused direct WebRTC session and tool-execution endpoints are closed. Enquiries and notifications share per-conversation, IP, and global quotas with bounded outbound timeouts and an unverified-input label.
 
 ### Scan anchors (this component)
-- **Entry points:** `security/openaiAccess.ts`, `security/realtimeGateway.ts`, `routes/openai.ts`, `routes/openaiRealtimeRelay.ts`, admin route middleware and `routes/auth.ts`.
+
+- **Entry points:** `security/openaiAccess.ts`, `security/realtimeGateway.ts`, `routes/openai.ts`, `routes/openaiRealtimeRelay.ts`, `middleware/adminAuth.ts`, and `routes/auth.ts`.
 - **Auth:** `security/conversations.ts` and `security/secrets.ts`; only creation responses include the raw guest capability. Management responses omit hashes/tokens and API responses are `no-store`.
 - **Abuse controls:** shared atomic PostgreSQL quota upserts and expiring concurrency leases in `security/abuse.ts`, with RLS enabled on their tables. Failed protection/ownership lookups fail closed with 503. Local pre-parser/upgrade flood guards bound abuse of the protection queries themselves.
-- **Resource bounds:** 32 KB normal JSON / 8 KB forms; authenticated recorded audio only, 3 MB JSON and 2 MB / 45-second PCM WAV. HTTP AI work ends after 60 seconds; at most three model rounds, four tool calls, 1,024 output tokens per round and 40 messages / 24,000 characters of history. Realtime is capped at five minutes, 30 responses, 12 tool calls, 32 KB client frames and paced audio. Browser commands cannot change prompts/models/tools or fabricate tool results. Paid upstream sockets terminate on disconnect or policy failure.
-- **Dev-only:** `voice-reception/artifacts/mockup-sandbox` (design canvas, preview `/__mockup`) is dev-only unless proven reachable.
+- **Resource bounds:** 32 KB normal JSON / 8 KB forms; authenticated recorded audio only, 3 MB JSON and 2 MB / 45-second PCM WAV. HTTP AI work ends after 60 seconds; at most three model rounds, four tool calls, 1,024 output tokens per round and 40 messages / 24,000 characters of history. Realtime is capped at five minutes, 30 responses, 12 tool calls, 32 KB client frames, and paced audio. Browser commands cannot change prompts/models/tools or fabricate tool results. Paid upstream sockets terminate on disconnect or policy failure.
+- **Database transport:** `voice-reception/lib/db/src/index.ts`; certificate verification must remain enabled for remote PostgreSQL.
+- **Dev-only:** `voice-reception/artifacts/mockup-sandbox` (design canvas, preview `/__mockup`) unless proven reachable.
 
-### Residual risks and operational constraints
-- Anonymous guest access is intentional. Non-browser scripts can forge Origin and create their own capabilities; these are object-ownership tokens, not human verification. Shared global quotas bound wallet exposure but attackers can exhaust a budget and temporarily deny legitimate guests service. Network-scale floods still require host/edge defenses.
-- A stolen capability grants access to its one conversation until expiry. XSS on a trusted widget host or compromise of the database/admin secret remains outside this capability boundary.
-- Do not replace shared quotas/leases with process-local limits on autoscale. Protection tables and ownership columns must be migrated before serving the new widget; startup migrations are additive and old staff IDs remain intact.
-- Register any additional widget/API host as an exact HTTPS origin through `RECEPTION_ALLOWED_ORIGINS`. Configure `RECEPTION_TRUSTED_PROXIES` for actual trusted peers, never a blanket trust flag or hop count. Incorrect proxy configuration may conservatively group guests under one proxy IP.
-- SMTP and WhatsApp are bounded, unverified enquiry notifications, not confirmed reservations. RLS on the protection tables guards anonymous database access; the backend database role must retain its normal direct-connection privileges.
+## Known Findings and Residual Risks
+
+- **Email trust:** the lodge's own sender domain is automatically trusted, while public forms generate DKIM-signed auto-replies from that domain. Cancellation/modification/booking parsers operate on raw RFC822 text. Keep provider identity and structured intent separate.
+- **Admin controls:** both backends rely on shared static admin secrets; the receptionist also stores its raw bearer in `sessionStorage`, has no MFA/session/recovery, and lets Bearer endpoints bypass the shared login limiter.
+- **Monetary randomness:** voucher codes use `Math.random()`. Node's V8 state recovery has been demonstrated on the pinned Node 20.19.0 runtime; do not treat validation throttling as a substitute for CSPRNG generation.
+- **Transport:** the receptionist PostgreSQL pool strips `sslmode` and sets `rejectUnauthorized:false`, exposing credentials/PII to active network interception.
+- **Availability:** booking proxies omit trusted visitor IPs, leading to shared rate-limit buckets. Voucher confirm/validate and session tracking lack adequate abuse controls. Realtime WebSockets leak work leases on malformed handshakes and lack heartbeat/idle and slow-reader controls.
+- **Stored staff-side injection:** the Google Customer Match CSV leaves the email column formula-active; admin report emails interpolate guest names and errors without HTML escaping.
+- **Cryptographic migration:** application-controlled SHA-256 remains in admin/capability/PII hashing. It is a CNSA migration issue, not evidence of a practical preimage attack or plaintext password storage.
+- **Deliberately not promoted:** no `anon` key or PostgREST exposure was found for the Supabase RLS configuration, so it is not currently an exploitable public-access finding. Blind enumeration of the full 60-bit voucher space is not claimed to be practical.
+
+## Operational Constraints
+
+- Do not replace shared quota/lease tables with process-local counters on autoscale/replicated deployments. Keep authorization and payment controls server-side.
+- Register additional widget/API hosts as exact HTTPS origins through `RECEPTION_ALLOWED_ORIGINS`; configure `RECEPTION_TRUSTED_PROXIES` only for actual trusted peers.
+- On Cloudflare, authenticate the origin connection before trusting visitor IP headers. Public proxies should preserve trusted visitor identity in a dedicated header rather than trusting incoming forwarding headers.
+- No live attacks, emails, payment sessions, WebSocket floods, or database mutations were used to produce this scan. Findings rely on source-level reachability and, for voucher PRNG, a local reproduction against the repository-pinned runtime.
