@@ -8,7 +8,7 @@ import { MAX_COMPLETION_TOKENS, REALTIME_DURATION_MS } from "../security/abuse";
 import { validateRelayMessage, RelayBudget } from "../security/relayMessages";
 
 const REALTIME_MODEL = () =>
-  process.env.OPENAI_REALTIME_MODEL ?? "gpt-realtime-2";
+  process.env.OPENAI_REALTIME_MODEL ?? "gpt-realtime-2.1";
 const API_KEY = () => process.env.AI_INTEGRATIONS_OPENAI_API_KEY ?? "";
 
 const HEARTBEAT_MS = 20_000;

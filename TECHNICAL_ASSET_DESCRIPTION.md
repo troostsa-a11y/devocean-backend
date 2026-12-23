@@ -147,7 +147,7 @@ The website, automation service, and voice receptionist are **separate deployabl
 - Schema managed by Drizzle ORM; migrations in `lib/db/drizzle/` run automatically via `drizzle-orm/migrator` on every server startup — no manual migration step.
 
 ### 4.3 AI / voice architecture
-- Model: `gpt-realtime-2` via a WebSocket relay (`artifacts/api-server/src/routes/openaiRealtimeRelay.ts`). Voice: `marin`. Bare `gpt-4o-audio-preview` alias is retired (404) — always use a dated alias or `gpt-realtime-2`.
+- Model: `gpt-realtime-2.1` via a WebSocket relay (`artifacts/api-server/src/routes/openaiRealtimeRelay.ts`). Voice: `marin`. Bare `gpt-4o-audio-preview` alias is retired (404) — always use a dated alias or `gpt-realtime-2.1`.
 - System prompt built in `artifacts/api-server/src/routes/openai.ts` (`buildSystemPrompt`): injects current CAT time for time-aware greetings, enforces a strict "only state facts present in this prompt" accuracy rule, and covers lodge details, room rates/seasons, airport transfers, Mozambique visa/entry requirements, currency conversion, and live weather.
 - Server-side VAD (voice activity detection): `threshold: 0.65`, `silence_duration_ms: 600`, fully muted for the duration of every Marin response (`response.created`→mute, `response.done`→unmute) to prevent Marin's own speaker output from being misdetected as user speech. A `sessionGreetingSent` guard prevents the VAD mute/unmute `session.update` calls from re-triggering the opening greeting in a loop.
 - Tools exposed to the model: `check_availability` (live Beds24 pricing/availability, read-only — Marin never creates bookings), `convert_currency` (live FX), `get_weather` (current + 3-day forecast), `save_booking_enquiry` (persists enquiry + fires a fire-and-forget SMTP alert email to the lodge owner).
@@ -174,7 +174,7 @@ The website, automation service, and voice receptionist are **separate deployabl
 ### 5.2 External dependencies / integrations
 - **Beds24** — property management system; source of truth for availability/pricing, read via REST API (live queries) and via parsed IMAP notification emails (legacy/parallel path).
 - **Stripe** — Checkout + webhooks for native direct-booking deposits.
-- **OpenAI** — Realtime audio model (`gpt-realtime-2`) powering Marin.
+- **OpenAI** — Realtime audio model (`gpt-realtime-2.1`) powering Marin.
 - **Supabase** — two separate Postgres projects (Lodge/Automailer DB; Reception DB for Marin).
 - **Cloudflare** — Pages hosting + Functions (serverless backend for the website) + CORS.
 - **GA4 (Measurement Protocol)** — server-side purchase-event attribution.

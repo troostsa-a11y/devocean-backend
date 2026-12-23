@@ -21,8 +21,18 @@ All dated aliases (including `gpt-4o-audio-preview-2024-12-17`) return `model_no
 
 ## What still works unchanged
 
-- Text chat path (`POST /api/openai/conversations/:id/messages`) — `gpt-4o`, used by chips.
+- Text chat path (`POST /api/openai/conversations/:id/messages`), used by chips.
 - DB schema, conversation/message tables, Beds24 tools.
 - Old `voice-messages` route — still mounted, unused by the new widget.
 
 **Why:** OpenAI retired the audio-preview model family. The Realtime API (WebRTC) is the correct replacement for continuous bidirectional voice.
+
+## Model choice (December 2026)
+
+Voice moved to `gpt-realtime-2.1` (same session schema as 2; `gpt-realtime-2` shuts down 2027-06-01). Text moved to `gpt-6.1-sol` on the Responses API with low reasoning (`gpt-4o` shuts down 2027-01-14). `GET /v1/models/<id>` returns `shutdown_date`.
+
+- **Why not `gpt-6-luna` (OpenAI's suggested replacement):** with tools in Chat Completions it needs reasoning off, and then it repeated answers and skipped availability lookups. With low reasoning it still sometimes sent "how do I reach you without a 4x4?" to the national park. Sol did not, and costs slightly less per token than gpt-4o.
+- GPT-6 models emit working notes labelled `phase: "commentary"`; never show these to guests except a short acknowledgement before a lookup.
+- Sol rejects `temperature` and `reasoning_effort: "none"`.
+- State each knowledge section's scope explicitly in the prompt, and retest transport, availability and enquiry questions several times each when changing models; single runs hid these faults.
+- Model names exist in code defaults, render.yaml and Replit shared env vars; change all three.

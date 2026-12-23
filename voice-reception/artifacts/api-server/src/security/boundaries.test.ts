@@ -66,7 +66,7 @@ vi.mock("./staffSessions", () => ({
   findStaffSession: async () => state.staff, createStaffSession: vi.fn(), markStaffVerified: vi.fn(), revokeStaffSession: vi.fn(),
 }));
 vi.mock("@workspace/integrations-openai-ai-server", () => ({
-  openai: { chat: { completions: { create: state.complete } } },
+  openai: { responses: { create: state.complete } },
 }));
 vi.mock("@workspace/integrations-openai-ai-server/audio", () => ({
   ensureCompatibleFormat: async (buffer: Buffer) => ({ buffer, format: "wav" }),
@@ -110,7 +110,13 @@ beforeEach(() => {
   state.quota.mockResolvedValue(undefined);
   state.release.mockResolvedValue(undefined);
   state.work.mockResolvedValue(state.release);
-  state.complete.mockImplementation(async function* () { yield { choices: [{ delta: { content: "Safe reply." } }] }; });
+  state.complete.mockImplementation(async function* () {
+    yield { type: "response.output_item.added", output_index: 0, item: { type: "message", phase: "commentary" } };
+    yield { type: "response.output_text.delta", output_index: 0, delta: "Working note." };
+    yield { type: "response.output_item.added", output_index: 1, item: { type: "message", phase: "final_answer" } };
+    yield { type: "response.output_text.delta", output_index: 1, delta: "Safe reply." };
+    yield { type: "response.completed", response: { output: [] } };
+  });
   state.voice.mockImplementation(async function* () { yield { type: "transcript", data: "Safe voice reply." }; });
   ({ token } = newConversationCredential());
   publicId = randomUUID();
@@ -138,10 +144,11 @@ describe("conversation authorization before history, mutation and AI", () => {
   it("lets an owner use only their own transcript, with bounded OpenAI work", async () => {
     const response = await request(`/api/openai/conversations/${publicId}/messages`, { content: "Tell me about my earlier enquiry" }, { "X-Conversation-Token": token });
     expect(response.status).toBe(200);
-    expect(await response.text()).toContain("Safe reply.");
+    const body = await response.text();
+    expect(body).toContain("Safe reply."); expect(body).not.toContain("Working note.");
     expect(state.complete).toHaveBeenCalledTimes(1);
     const [payload, options] = state.complete.mock.calls[0];
-    expect(payload.max_completion_tokens).toBe(1024); expect(payload.parallel_tool_calls).toBe(false);
+    expect(payload.max_output_tokens).toBe(1024); expect(payload.store).toBe(false); expect(payload.parallel_tool_calls).toBe(false);
     expect(options.signal).toBeInstanceOf(AbortSignal);
     expect(state.messages.at(-1)?.conversationId).toBe(101);
     expect(state.release).toHaveBeenCalled();

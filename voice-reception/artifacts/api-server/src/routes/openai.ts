@@ -17,23 +17,24 @@ import {
   ensureCompatibleFormat,
   UnsupportedAudioFormatError,
 } from "@workspace/integrations-openai-ai-server/audio";
+import { streamTextReply } from "../lib/textReply";
 import { lodgeTools, runTool } from "../beds24/tool";
 import { getLodgeToday } from "../beds24/dates";
 import { requireRecentVerification } from "../middleware/adminAuth";
 import { newConversationCredential } from "../security/conversations";
 import { clientAddress } from "../security/origins";
 import { boundedHistory } from "../security/aiWork";
-import { MAX_COMPLETION_TOKENS, MAX_HISTORY_MESSAGES, MAX_MODEL_ROUNDS, MAX_TOOLS_PER_TURN } from "../security/abuse";
+import { MAX_HISTORY_MESSAGES } from "../security/abuse";
 import { validateVoiceAudio } from "../security/audio";
 
 const router = Router();
 
 /**
  * Text chat-completion model for Mia's text conversation path.
- * Defaults to gpt-4o (standard OpenAI).
- * Override with OPENAI_TEXT_MODEL env var (e.g. "gpt-5.4" for the Replit proxy).
+ * Override with OPENAI_TEXT_MODEL env var. Must be a reasoning
+ * model that supports low effort in the Responses API.
  */
-const TEXT_MODEL = process.env.OPENAI_TEXT_MODEL ?? "gpt-4o";
+const TEXT_MODEL = process.env.OPENAI_TEXT_MODEL ?? "gpt-6.1-sol";
 
 const DEVOCEAN_SYSTEM_PROMPT = `You are Marin, the friendly AI receptionist for DEVOCEAN Lodge — a small, family-run, eco-friendly lodge in Ponta do Ouro, in the far south of Mozambique, set in tropical gardens near an unspoiled beach.
 
@@ -131,6 +132,7 @@ Public transport between Maputo and Ponta do Ouro (owner-confirmed; about 120 km
 - Guests can arrange an airport pick-up through DEVOCEAN Lodge, including the hybrid taxi-plus-chapa option described above. Arranging the airport pick-up does NOT fix the onward chapa's departure time: it still leaves when full, and the waiting time is not guaranteed. Keep the airport taxi pick-up separate from the onward minibus departure; do not promise that the chapa leaves at the flight's arrival time or at a pre-booked time.
 
 Maputo National Park — getting there without your own vehicle (lodge-confirmed):
+- Use this section ONLY when the guest names the park or a safari. A question about reaching "you", "there" or the lodge, including one that mentions having no car or no 4x4, is about DEVOCEAN Lodge in Ponta do Ouro: answer with the transfer, bus and chapa options to Ponta do Ouro above, say that no 4x4 is needed, and do not give park directions or park access conditions.
 - Guests may call it "Maputo Nature Reserve"; refer to it as Maputo National Park. Use the following local directions instead of conflicting earlier replies or generic cross-border travel suggestions.
 - From Maputo: take a chapa (public minibus) from the chapa rank at the Old Fort near the fishing harbour. Ask the conductor to drop you off at the roadside near the Park Headquarters or Main Entrance. Do not substitute Janete Market for this departure point.
 - From Ponta do Ouro: similar chapa options leave from the exit of the parking area opposite the local market; ask the conductor for the roadside drop-off near the Park Headquarters or Main Entrance.
@@ -267,7 +269,7 @@ DO NOT VOLUNTEER INFORMATION UNPROMPTED: Never open a response by listing rates,
 // lang: selected BCP-47 website/chat locale (e.g. "en-GB", "pt-PT", "de-DE"). When
 // provided (voice sessions), appended as a greeting instruction so the model
 // opens the conversation in the guest's language without a separate response.create
-// call. Reasoning models (gpt-realtime-2) ignore per-response instructions, so
+// call. Reasoning models (gpt-realtime-2.x) ignore per-response instructions, so
 // the greeting must live here at the session level.
 export function buildSystemPrompt(lang?: string, currency?: string, pageContext?: string): string {
   const now = new Date();
@@ -446,12 +448,12 @@ ${JSON.stringify(msgs.map((m) => ({ id: m.id, role: m.role, content: m.content }
   try {
     completion = await openai.chat.completions.create({
       model: TEXT_MODEL,
+      reasoning_effort: "low",
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: "You are a professional translator. Respond with a valid JSON object containing a 'translations' array." },
         { role: "user", content: prompt },
       ],
-      temperature: 0.2,
     });
   } catch (err) {
     req.log.error({ err }, "OpenAI translation request failed");
@@ -515,77 +517,28 @@ router.post("/conversations/:id/messages", async (req, res) => {
   const lang = bodyParsed.data.lang;
   const currency = bodyParsed.data.currency;
   const pageContext = bodyParsed.data.pageContext;
-  const chatMessages: any[] = [
-    { role: "system", content: buildSystemPrompt(lang, currency, pageContext) },
-    ...history.map((m) => ({
-      role: m.role as "user" | "assistant",
-      content: m.content,
-    })),
-  ];
-
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Connection", "keep-alive");
 
   let fullResponse = "";
-  // Tool-calling loop: stream tokens, and if Mia calls a tool (e.g. live
-  // availability), run it, feed the result back, and continue until she answers.
-  let toolsUsed = 0;
   const signal = res.locals.aiSignal as AbortSignal;
   const toolContext = { conversationId, ip: clientAddress(req), signal };
   try {
-  for (let round = 0; round < MAX_MODEL_ROUNDS && !signal.aborted; round++) {
-    const stream = await openai.chat.completions.create({
+    await streamTextReply({
       model: TEXT_MODEL,
-      max_completion_tokens: MAX_COMPLETION_TOKENS,
-      messages: chatMessages as any,
-      ...(round < MAX_MODEL_ROUNDS - 1 && toolsUsed < MAX_TOOLS_PER_TURN
-        ? { tools: lodgeTools as any, parallel_tool_calls: false } : {}),
-      stream: true,
-    }, { signal, timeout: 60_000, maxRetries: 0 });
-
-    const toolCalls: Record<number, { id: string; name: string; args: string }> = {};
-    let assistantContent = "";
-    for await (const chunk of stream) {
-      const choice = chunk.choices[0];
-      const delta = choice?.delta as any;
-      if (delta?.content) {
-        assistantContent += delta.content;
-        fullResponse += delta.content;
-        res.write(`data: ${JSON.stringify({ content: delta.content })}\n\n`);
-      }
-      if (delta?.tool_calls) {
-        for (const tc of delta.tool_calls) {
-          const i = tc.index ?? 0;
-          toolCalls[i] ??= { id: "", name: "", args: "" };
-          if (tc.id) toolCalls[i].id = tc.id;
-          if (tc.function?.name) toolCalls[i].name += tc.function.name;
-          if (tc.function?.arguments) toolCalls[i].args += tc.function.arguments;
-        }
-      }
-    }
-
-    const calls = Object.values(toolCalls);
-    if (calls.length === 0) break;
-
-    chatMessages.push({
-      role: "assistant",
-      content: assistantContent || null,
-      tool_calls: calls.map((c) => ({
-        id: c.id,
-        type: "function",
-        function: { name: c.name, arguments: c.args },
-      })),
+      instructions: buildSystemPrompt(lang, currency, pageContext),
+      history: history.map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
+      signal,
+      onText: (text) => {
+        fullResponse += text;
+        res.write(`data: ${JSON.stringify({ content: text })}\n\n`);
+      },
+      runTool: (name, args) => runTool(name, args, toolContext),
     });
-    for (const c of calls) {
-      const result = ++toolsUsed <= MAX_TOOLS_PER_TURN
-        ? await runTool(c.name, c.args, toolContext)
-        : JSON.stringify({ error: "tool_limit", note: "Please answer with the information already available." });
-      chatMessages.push({ role: "tool", tool_call_id: c.id, content: result });
-    }
-  }
-  } catch {
+  } catch (err) {
     if (!signal.aborted && !res.destroyed) {
+      req.log.error({ err }, "Text chat reply failed");
       res.write(`data: ${JSON.stringify({ error: "The chat service is temporarily unavailable. Please try again." })}\n\n`);
     }
   }

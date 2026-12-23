@@ -105,9 +105,9 @@ services:
       # OPENAI_REALTIME_MODEL — used for the WebRTC Realtime session (voice).
       # SDP handshake goes to https://api.openai.com/v1/realtime?model=<id>
       - key: OPENAI_REALTIME_MODEL
-        value: "gpt-realtime-2"
+        value: "gpt-realtime-2.1"
       - key: OPENAI_TEXT_MODEL
-        value: "gpt-4o"
+        value: "gpt-6.1-sol"
       # Required: Beds24 auth for live availability queries
       # Use either BEDS24_TOKEN (long-lived token) or BEDS24_INVITE_CODE (one-time invite)
       - key: BEDS24_TOKEN

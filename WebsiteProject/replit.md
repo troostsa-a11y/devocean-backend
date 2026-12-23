@@ -6,7 +6,7 @@ Three-part monorepo for DEVOCEAN Lodge, a hospitality property in Ponta do Ouro,
 
 1. **Email Automation Service** (`render-automailer/`, deploys from GitHub main) — reads Beds24 booking notifications via IMAP, stores bookings in PostgreSQL, sends scheduled transactional emails (post-booking, pre-arrival, arrival welcome, post-departure, cancellation).
 2. **Marketing Website** (`WebsiteProject/`, Cloudflare Pages, wrangler-managed, deploys via `bash deploy.sh`) — React + Vite + Tailwind, coastal/hospitality theme. Live at `https://devoceanlodge.com`.
-3. **Marin Voice Receptionist** (`voice-reception/`, deploys as a separate Render `web` service from this repo) — pnpm workspace; Express 5 API server + React/Vite admin dashboard. Guests click a floating mic button on the website to talk to Marin, an AI receptionist powered by OpenAI real-time audio (`gpt-realtime-2`), with live Beds24 availability lookup and live FX conversion.
+3. **Marin Voice Receptionist** (`voice-reception/`, deploys as a separate Render `web` service from this repo) — pnpm workspace; Express 5 API server + React/Vite admin dashboard. Guests click a floating mic button on the website to talk to Marin, an AI receptionist powered by OpenAI real-time audio (`gpt-realtime-2.1`), with live Beds24 availability lookup and live FX conversion.
 
 ## User Preferences
 
@@ -34,7 +34,7 @@ Testing & deploying are done by the user, not the agent. The user prefers to run
 ### Voice Receptionist (voice-reception/)
 - **Stack**: pnpm workspace, Node 24 / TypeScript 5.9, Express 5 API server (`artifacts/api-server/`), React 19 + Vite admin dashboard (`artifacts/receptionist/`), shared libs in `lib/`.
 - **Runtime**: Express serves the API at `/api/*` and also serves the receptionist's compiled Vite build as static files (so `/embed`, `/widget-loader.js`, and the admin SPA all come from the same Render URL). SPA fallback in `app.ts` catches unmatched routes.
-- **AI model**: `gpt-realtime-2` via WebSocket relay in `artifacts/api-server/src/routes/openaiRealtimeRelay.ts`. Env: `AI_INTEGRATIONS_OPENAI_API_KEY`, `AI_INTEGRATIONS_OPENAI_BASE_URL` (`https://api.openai.com/v1`), `OPENAI_REALTIME_MODEL` (`gpt-realtime-2`), `OPENAI_TEXT_MODEL` (`gpt-4o`). Voice: `marin` (OpenAI voice name). Do NOT use the bare `gpt-4o-audio-preview` alias — it is retired and returns 404; always use a dated alias or `gpt-realtime-2`.
+- **AI model**: `gpt-realtime-2.1` via WebSocket relay in `artifacts/api-server/src/routes/openaiRealtimeRelay.ts`. Env: `AI_INTEGRATIONS_OPENAI_API_KEY`, `AI_INTEGRATIONS_OPENAI_BASE_URL` (`https://api.openai.com/v1`), `OPENAI_REALTIME_MODEL` (`gpt-realtime-2.1`), `OPENAI_TEXT_MODEL` (`gpt-6.1-sol`). Voice: `marin` (OpenAI voice name). Do NOT use the bare `gpt-4o-audio-preview` alias — it is retired and returns 404; always use a dated alias or `gpt-realtime-2.1`.
 - **Receptionist name**: **Marin** (not Mia). All UI strings (`VoiceWidget.tsx`, `ConversationDetail.tsx`) and the system prompt use "Marin". The widget embed URL placeholder in `WebsiteProject/index.html` still uses `%%MIA_URL%%` — this is a build-time token, not a user-visible string.
 - **System prompt** (`artifacts/api-server/src/routes/openai.ts`):
   - `buildSystemPrompt(lang)` injects current CAT time (UTC+2) so Marin uses correct time-of-day greetings.
