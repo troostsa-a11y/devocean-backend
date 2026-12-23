@@ -93,7 +93,7 @@
     "esbuild": "^0.25.0",
     "path-to-regexp": "^0.1.13",
     "picomatch": "^4.0.4",
-    "postcss-selector-parser": "7.1.6",
+    "postcss-selector-parser": "7.1.8",
     "proxy-addr": "^2.0.8",
     "qs": "6.16.1",
     "rollup": "^4.60.0",

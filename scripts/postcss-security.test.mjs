@@ -19,7 +19,7 @@ test('all committed locks fix the three PostCSS advisories', () => {
     const lock = JSON.parse(readFileSync(new URL(path, root), 'utf8'));
     for (const [name, minimum] of [
       ['postcss', [8, 5, 23]],
-      ['postcss-selector-parser', [7, 1, 6]],
+      ['postcss-selector-parser', [7, 1, 8]],
     ]) {
       const entries = Object.entries(lock.packages)
         .filter(([key]) => key.endsWith(`node_modules/${name}`));
@@ -31,7 +31,7 @@ test('all committed locks fix the three PostCSS advisories', () => {
   }
   for (const [name, minimum] of [
     ['postcss', [8, 5, 23]],
-    ['postcss-selector-parser', [7, 1, 6]],
+    ['postcss-selector-parser', [7, 1, 8]],
   ]) {
     const versions = [...workspaceLock.matchAll(new RegExp(`^  ${name}@(\\d+\\.\\d+\\.\\d+):`, 'gm'))];
     assert.ok(versions.length, `pnpm: missing ${name}`);
@@ -65,10 +65,21 @@ for (const [name, manifest, consumer] of parserConsumers) {
   test(`${name}: patched selector parsing and serialization terminate safely`, () => {
     runIsolated(parserManifest, `
       const parser = require('postcss-selector-parser');
-      assert.equal(require('postcss-selector-parser/package.json').version, '7.1.6');
+      assert.equal(require('postcss-selector-parser/package.json').version, '7.1.8');
       // The old quadratic implementation takes tens of seconds for this input.
       const flat = '.a'.repeat(200_000);
       assert.equal(parser().processSync(flat), flat);
+      // Each of these took seconds before 7.1.8 because parsing was quadratic.
+      for (const slow of [
+        '1'.repeat(40_000) + '.a'.repeat(40_000),
+        '/**/ '.repeat(40_000),
+        '.a' + '( )'.repeat(16_000),
+        String.fromCharCode(92).repeat(16_000) + '|a',
+      ]) {
+        const start = Date.now();
+        parser().astSync(slow);
+        assert.ok(Date.now() - start < 1000, 'selector parsing is too slow');
+      }
       // Build an AST directly so the serialization guard, not parsing, is tested.
       const root = parser.root();
       let current = parser.selector();
