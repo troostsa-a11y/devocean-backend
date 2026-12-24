@@ -9,7 +9,7 @@ Before diagnosing cache staleness, distinguish HTML routes from intentional redi
 **How to apply:** Verify the expected status, same-origin destination and required state before checking the destination's HTML marker. Keep guide checks on bare URLs; cache-busting queries can hide stale static-file routing. Do not rebuild or purge caches just because a redirect's own response has no marker.
 
 When prod actually shows a pre-deploy UI, check in this order:
-1. **Cloudflare "Google tag gateway"** — injects a `/nik2/` service worker that serves stale full-page HTML. Disable in CF dashboard; verify the SW URL 404s.
+1. **Google tag gateway** — historically injected a `/nik2/` service worker. Do not assume the path is fixed. In December 2026 live HTML also configured DEVOCEAN-Primary via `/p01l/` outside the app source, before consent defaults. Compare live HTML and source, and verify actual firing in Tag Assistant before changing settings; overlapping destinations do not prove duplicate events.
 2. **CF "Cache everything" zone rule** — overrides middleware headers; HTML must be `DYNAMIC`/`no-cache` via curl.
 3. **Long-cached runtime assets fetched by URL** — e.g. `/js/shared-nav.js` (static room pages' menu) had `max-age=604800` + SWR. Fix = `?v=<date>` on the script ref AND `max-age=0, must-revalidate` in `_headers`; header changes alone can't bust already-cached copies.
 4. **Cache Reserve** — persistent R2-backed second-tier cache re-seeds the edge after every "Purge Everything", making purges look ineffective. Fix = "Delete Cache Reserve Data" (~24h) + Development Mode for instant bypass. Also poisoned Googlebot-only copies (X-Robots-Tag noindex from bot features) survived here per-URL — bare URLs failed GSC live test while ?query variants passed.
