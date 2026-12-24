@@ -31,7 +31,11 @@ Full reasoning in `.agents/memory/hero-overlay-lcp.md` + `hero-cls-fix.md`. Key 
 
 ## GA4 Attribution Pipeline
 
-- "Book Now" clicks fire `trackBookingSession()` → CF Function `functions/api/track-session.js` → automailer `/api/track-session` → `booking_sessions` (Supabase). When a Beds24 confirmation email arrives, `matchBookingSession()` joins by language + country within a 30-min window, then `fireGA4Conversion()` sends a `purchase` event via GA4 Measurement Protocol with the original browser `client_id`.
+- Consented client and session IDs are attached to direct checkout. Click IDs are stored separately with ad permission, not sent as invented GA4 traffic sources.
+- The payment webhook queues one purchase after room confirmation. Only direct bookings with valid identifiers qualify. Browser and server use the same transaction ID and discounted room prices.
+- Failed submissions never stamp `ga4_conversion_fired_at`. `submitted` means HTTP acceptance only, not GA4 reporting or Ads credit.
+- Deploy Automailer first (idempotent startup migration `add_ga4_delivery.sql`), then the website. No historical replay. The worker checks every 30 seconds; temporary failures retry after 1, 5, 30 and 120 minutes with the original timestamp. No sending after 24 hours from session start.
+- To verify new confirmations, group by `ga4_state` in `direct_bookings`: `consent_missing`, `client_missing` and `session_missing` are skips; errors with a non-null `ga4_next_attempt` are retryable. Compare `direct_` plus the session reference in GA4 Transactions and check session source separately. Do not expose IDs in public logs.
 - **Render env**: `GA4_MEASUREMENT_ID`, `GA4_API_SECRET`. **CF env**: `AUTOMAILER_URL` (in `wrangler.toml`); `AUTOMAILER_SERVICE_KEY` (CF secret, uploaded by `deploy.sh`).
 
 ## Native Direct Booking (Beds24 REST API + Stripe deposit)
@@ -39,7 +43,7 @@ Full reasoning in `.agents/memory/hero-overlay-lcp.md` + `hero-cls-fix.md`. Key 
 - Native flow at `/book-direct` (confirmation `/booking-confirmed`). Guest picks dates/room, pays a deposit via Stripe Checkout, balance on arrival.
 - **Payment is the source of truth**: Beds24 booking created only from a signature-verified Stripe `checkout.session.completed` webhook. Server recomputes price + deposit from a fresh Beds24 quote at checkout and again at webhook — client amounts never trusted.
 - **Double-booking guard**: room re-checked at webhook time; if sold out, deposit auto-refunded and booking marked `sold_out_refunded`.
-- **Emails + GA4 fire from the webhook, not IMAP**: Beds24 sends no notification email for REST-API bookings. Stripe webhook calls `emailService.createManualBooking(...)` which schedules guest emails and is the GA4 fire point. Attribution via `EmailAutomationService.attributeBooking()` (shared by native + IMAP paths); `ga4_conversion_fired_at` enforces single-fire.
+- **Direct confirmations**: Beds24 does not notify by email for REST API bookings. Scheduling guest emails and delivering GA4 purchases are independent after the webhook confirms the booking.
 - **Data**: `direct_bookings` table (deposit/balance/Stripe refs/Beds24 id/status); SQL in `render-automailer/migrations/add_direct_bookings.sql`.
 - **Backend**: `server/services/beds24.ts`, `stripe-booking.ts`, `server/config/booking-config.ts`. Routes in `server/routes/booking.ts`.
 - **Frontend proxy**: CF Functions in `functions/api/booking/*` inject `x-admin-key` + `cf-ipcountry`; browser never sees the service key.

@@ -1,9 +1,10 @@
+import { submitPurchase, deliveryFields } from './ga4-attribution';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import { createInquiryQuota } from './inquiry-quota';
 import { createStaffSessionStore, type StaffSessionStore } from './staff-session-store';
 import { bookings, scheduledEmails, emailLogs, emailCheckLogs, pendingCancellations, guests, bookingSessions, directBookings, couponCodes, giftVouchers } from '../../shared/schema';
-import type { InsertBooking, InsertScheduledEmail, Booking, ScheduledEmail, Guest, InsertGuest, BookingSession, InsertBookingSession, DirectBooking, InsertDirectBooking, DiscountCode, InsertDiscountCode, GiftVoucher, InsertGiftVoucher } from '../../shared/schema';
+import type { InsertBooking, InsertScheduledEmail, Booking, ScheduledEmail, Guest, InsertGuest, InsertBookingSession, DirectBooking, InsertDirectBooking, DiscountCode, InsertDiscountCode, GiftVoucher, InsertGiftVoucher } from '../../shared/schema';
 import { eq, and, lte, gte, isNull, isNotNull, ne, sql, or, ilike, count, desc } from 'drizzle-orm';
 
 /**
@@ -696,28 +697,6 @@ export class DatabaseService {
   }
 
   /**
-   * Find the most recent session whose language and country match the booking
-   * and was created within 30 minutes before now.  Returns null when no match.
-   */
-  async matchBookingSession(language: string, country: string | null): Promise<BookingSession | null> {
-    const windowStart = new Date(Date.now() - 30 * 60 * 1000);
-    const conditions = [
-      sql`lower(${bookingSessions.language}) = lower(${language})`,
-      gte(bookingSessions.createdAt, windowStart),
-    ];
-    if (country) {
-      conditions.push(sql`lower(${bookingSessions.country}) = lower(${country})`);
-    }
-    const [row] = await this.db
-      .select()
-      .from(bookingSessions)
-      .where(and(...conditions))
-      .orderBy(desc(bookingSessions.createdAt))
-      .limit(1);
-    return row ?? null;
-  }
-
-  /**
    * Delete sessions older than 2 hours to keep the table lean.
    * Called on a timer by the server, never by a public request.
    */
@@ -779,6 +758,14 @@ export class DatabaseService {
     // Idempotent upgrade for native-flow GA4 attribution.
     await this.client`ALTER TABLE direct_bookings ADD COLUMN IF NOT EXISTS ga_client_id TEXT`;
     await this.client`ALTER TABLE direct_bookings ADD COLUMN IF NOT EXISTS ga4_conversion_fired_at TIMESTAMP`;
+    await this.client`
+      ALTER TABLE direct_bookings
+        ADD COLUMN IF NOT EXISTS ga_attribution JSONB,
+        ADD COLUMN IF NOT EXISTS ga4_confirmed_at TIMESTAMPTZ,
+        ADD COLUMN IF NOT EXISTS ga4_state TEXT,
+        ADD COLUMN IF NOT EXISTS ga4_attempts INTEGER NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS ga4_next_attempt TIMESTAMPTZ
+    `;
     await this.client`ALTER TABLE direct_bookings ADD COLUMN IF NOT EXISTS guest_postal_code TEXT`;
     // The long-lived bookings table predates the native direct-booking flow.
     // Keep its export shape compatible with the direct and guests tables.
@@ -1056,70 +1043,26 @@ export class DatabaseService {
     return row;
   }
 
-  /**
-   * Find the confirmed direct booking that a freshly-ingested Beds24 booking
-   * email belongs to, so its exact GA4 client_id + revenue can be attributed.
-   * Considers only confirmed rows that have not already fired a GA4 event and
-   * were created within the last 7 days. Matches first on Beds24 ids (group ref
-   * or any per-room ref vs the stored scalar/per-leg ids — the robust key), then
-   * falls back to guest email + check-in date. Returns null when none match.
-   */
-  async findDirectBookingForAttribution(booking: Booking): Promise<DirectBooking | null> {
-    const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const candidates = await this.db
-      .select()
-      .from(directBookings)
-      .where(and(
-        eq(directBookings.status, 'confirmed'),
-        isNull(directBookings.ga4ConversionFiredAt),
-        gte(directBookings.createdAt, cutoff),
-      ))
-      .orderBy(desc(directBookings.createdAt))
-      .limit(100);
-    if (candidates.length === 0) return null;
-
-    // 1) Exact Beds24 id match (group ref + per-room refs vs scalar + per-leg ids).
-    const ids = new Set(
-      [booking.groupRef, ...(booking.bookingRefs ?? [])]
-        .filter(Boolean)
-        .map((v) => String(v)),
-    );
-    if (ids.size > 0) {
-      for (const cand of candidates) {
-        const candIds = [
-          cand.beds24BookingId,
-          ...((cand.legs ?? []).map((l) => l.beds24BookingId)),
-        ].filter(Boolean) as string[];
-        if (candIds.some((id) => ids.has(String(id)))) return cand;
-      }
+  // Atomic lease: concurrent workers cannot submit the same order. A crash
+  // releases the lease after two minutes; the transaction ID remains stable.
+  async deliverQueuedPurchases(send = submitPurchase): Promise<void> {
+    const d = directBookings;
+    for (let i = 0; i < 10; i++) {
+      const [row] = await this.db.update(d).set({
+        ga4Attempts: sql`${d.ga4Attempts} + 1`, ga4State: 'sending',
+        ga4NextAttempt: sql`now() + interval '2 minutes'`,
+      }).where(sql`${d.id} = (
+        SELECT id FROM direct_bookings WHERE ga4_next_attempt <= now()
+          AND ga4_conversion_fired_at IS NULL AND status = 'confirmed' AND payment_status = 'paid'
+          AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.group_ref = direct_bookings.beds24_booking_id AND b.status = 'cancelled')
+        ORDER BY ga4_next_attempt LIMIT 1 FOR UPDATE SKIP LOCKED
+      )`).returning();
+      if (!row) return;
+      const result = row.ga4Attempts > 5 ? 'ineligible' : await send(row);
+      const patch = deliveryFields(result, row.ga4Attempts);
+      await this.db.update(d).set(patch).where(and(eq(d.id, row.id), eq(d.ga4Attempts, row.ga4Attempts), isNull(d.ga4ConversionFiredAt)));
+      console.info('[ga4] delivery', result, 'attempt', row.ga4Attempts, 'retry', !!patch.ga4NextAttempt);
     }
-
-    // 2) Fallback: same guest email + check-in date (YYYY-MM-DD).
-    const email = (booking.guestEmail ?? '').trim().toLowerCase();
-    const checkIn = (() => {
-      try { return new Date(booking.checkInDate).toISOString().slice(0, 10); }
-      catch { return null; }
-    })();
-    if (email && checkIn) {
-      for (const cand of candidates) {
-        if (
-          (cand.guestEmail ?? '').trim().toLowerCase() === email &&
-          cand.checkInDate === checkIn
-        ) return cand;
-      }
-    }
-    return null;
-  }
-
-  /**
-   * Stamp a direct booking as having fired its GA4 purchase event so it is
-   * never double-attributed (and drops out of the attribution candidate pool).
-   */
-  async markDirectBookingGA4Fired(sessionRef: string): Promise<void> {
-    await this.db
-      .update(directBookings)
-      .set({ ga4ConversionFiredAt: new Date() })
-      .where(eq(directBookings.sessionRef, sessionRef));
   }
 
   async updateDirectBooking(

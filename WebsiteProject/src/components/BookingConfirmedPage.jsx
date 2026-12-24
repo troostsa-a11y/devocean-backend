@@ -51,7 +51,7 @@ export function buildBookingCompleteEvent(result, sessionRef) {
       item_name: leg?.roomName || 'Accommodation',
       item_category: 'Accommodation',
       price: Number.isFinite(Number(leg?.total))
-        ? Number(Number(leg.total).toFixed(2))
+        ? Number((Number(leg.total) - Number(leg.discount || 0)).toFixed(2))
         : undefined,
       quantity: 1,
     })),

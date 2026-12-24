@@ -2,7 +2,7 @@
 - [Localized anchor navigation](localized-anchor-navigation.md) — wait for mounting and stable translated layout; preserve the section below the header without overriding manual scrolling.
 - [Hero overlay LCP](hero-overlay-lcp.md) — full-viewport hero <img> is FCP-only, never LCP; LCP=late IAB-TCF CookieYes <p>; in-code hero-enlarge+font-compact FAILED live; real lever is CookieYes TCF config, not code
 - [Mobile menu pattern](mobile-menu-pattern.md) — always-in-DOM + CSS transform/opacity > mount/unmount for pre-hydration responsiveness and INP
-- [GA4 attribution architecture](ga4-attribution.md) — server-side purchase via one attributeBooking() helper called from BOTH createManualBooking (native, single fire point) and IMAP loop; exact direct cid or lang+country fallback
+- [GA4 attribution](ga4-attribution.md) — never infer identity from language/country; preserve session linkage and distinguish submission from actual Ads credit.
 - [Hero section CLS fix](hero-cls-fix.md) — paddingTop must use --header-h (not --stack-h); section must use items-start (not items-center); translation effect deps must be [lang] only
 - [CF Pages middleware SPA routing](cf-middleware-spa-routing.md) — root middleware intercepts before _redirects; SPA 404→index.html fallback must live in the middleware; /index.html as explicit _redirects destination redirects to /
 - [Dev server CF country parity](dev-server-cf-country-parity.md) — dev server must inject window.__CF_COUNTRY__ from cf-ipcountry, but only for extensionless SPA paths or it hijacks real static .html pages

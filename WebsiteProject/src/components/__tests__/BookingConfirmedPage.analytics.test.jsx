@@ -44,11 +44,12 @@ describe('confirmed-booking GTM ecommerce event', () => {
       currency: 'USD',
       legs: [
         { beds24BookingId: '100', roomName: 'Comfort Tent', total: 399 },
-        { beds24BookingId: '101', roomName: 'Garden Cottage', total: 401 },
+        { beds24BookingId: '101', roomName: 'Garden Cottage', total: 421, discount: 20 },
       ],
     }, 'multi-room-session');
 
     expect(event.items).toHaveLength(2);
+    expect(event.items[1].price).toBe(401);
     expect(event.items.map((item) => item.item_name)).toEqual([
       'Comfort Tent',
       'Garden Cottage',

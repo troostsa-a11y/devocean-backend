@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'wouter';
 import { Star, Anchor } from 'lucide-react';
 import LazyImage from './LazyImage';
-import { trackBookingSession } from '../utils/analytics';
 
 export default function HeroSection({ images = [], ui, bookUrl, lang, currency }) {
   // mountedIndices is React state because it controls DOM mount/unmount of slides.
@@ -242,7 +241,6 @@ export default function HeroSection({ images = [], ui, bookUrl, lang, currency }
                     currency: currency
                   });
                 }
-                trackBookingSession(lang, currency);
               }}
             >
               <span className="sm:whitespace-nowrap">{ui.hero.ctaPrimary}</span>

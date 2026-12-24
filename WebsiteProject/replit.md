@@ -162,7 +162,7 @@ To find/reset credentials:
 ## Maintenance Guidelines
 
 - **Keep the hero asset lightweight**: any image replacing `hero01-mobile.webp` must stay under 15 KB compressed. The 5 s overlay delay is tuned to a ~1.5 s load on Slow 4G.
-- **Monitor attribution match rate**: check Render logs for `matchBookingSession`. The 30-min language + country window should bind most confirmed bookings to a `client_id`. A low rate signals clock drift, missing `cf-ipcountry`, or sessions expiring before the booking email arrives.
+- **Monitor direct purchase delivery**: compare new paid bookings by `ga4_state` with GA4 Transactions. `submitted` is HTTP acceptance, not processing or ad attribution. Do not reintroduce language/country guessing or replay historical bookings.
 - **Defer new third-party scripts**: load any future tracking/widgets with the `requestIdleCallback` + first-interaction pattern used for GTM.
 - **Render Blueprint sync**: when adding new env vars to `render.yaml`, verify the service `name` and `type` match the live Render service exactly before pushing — a mismatch silently creates a duplicate service rather than erroring.
 - **GEO static pages ↔ Marin prompt ↔ experienceDetails.js must stay in sync**: three places hold activity facts — the static `experiences/*.html` pages, `DEVOCEAN_SYSTEM_PROMPT` in `voice-reception/artifacts/api-server/src/routes/openai.ts`, and the source data in `WebsiteProject/src/data/experienceDetails.js`. When any fact changes (pricing, seasonal window, operator, site name), update all three. Marin's CRITICAL ACCURACY RULE means she can only state what is in her prompt — an outdated prompt causes deflection rather than answers.

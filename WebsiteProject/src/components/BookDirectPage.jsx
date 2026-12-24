@@ -11,7 +11,7 @@ import { localizeUnits } from '../utils/localize';
 import CurrencyPicker from './CurrencyPicker';
 import BookingPaymentNotice from './BookingPaymentNotice';
 import DateRangePicker from './DateRangePicker';
-import { trackBookingSession, getBookingAttributionId } from '../utils/analytics';
+import { bookingAttribution } from '../utils/bookingAttribution';
 import MarinPanel from './MarinPanel';
 import RoomCard, { money, approxMoney, getUnitKey, getRoomCapacity, requiredUnitsForParty, defaultRoomOccFor, BED_TOGGLE_UNIT_KEYS, ROOM_CARD_MEDIA_CLASS, ROOM_CARD_IMAGE_CLASS } from './RoomCard';
 
@@ -547,14 +547,7 @@ export default function BookDirectPage({ lang = 'en-GB', countryCode, ui, curren
     if (!guest.phone.trim()) return setError(t.phone + ' *');
     if (!guest.postalCode.trim()) return setError(t.postalCode + ' *');
     setLoading(true);
-    // Record the GA4 session for this booking (fallback heuristic) and capture
-    // the exact client_id to thread through checkout → webhook → email-ingest so
-    // the confirmed booking is attributed precisely. Never blocks checkout.
-    let gaClientId = null;
-    try {
-      trackBookingSession(lang, currency);
-      gaClientId = getBookingAttributionId();
-    } catch { /* analytics must never break checkout */ }
+    const attribution = await bookingAttribution();
     try {
       const res = await fetch('/api/booking/checkout', {
         method: 'POST',
@@ -568,7 +561,7 @@ export default function BookDirectPage({ lang = 'en-GB', countryCode, ui, curren
           infants: effInfants,
           discountCode: discountCode.trim() || undefined,
           voucher: voucherCode.trim() || undefined,
-          gaClientId,
+          attribution,
           // Preference only: never submit a client FX rate or converted amount.
           preferredCurrency: currency,
           // Send the EFFECTIVE preference for every room with a bed selector:

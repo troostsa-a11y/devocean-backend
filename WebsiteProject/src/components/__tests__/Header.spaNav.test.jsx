@@ -39,7 +39,6 @@ vi.mock('../LazyImage', () => ({
 vi.mock('../../data/content', () => ({ IMG: { units: {} } }));
 
 // ── Analytics ─────────────────────────────────────────────────────────────────
-vi.mock('../../utils/analytics', () => ({ trackBookingSession: vi.fn() }));
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Minimal ui prop (covers all keys referenced in Header)

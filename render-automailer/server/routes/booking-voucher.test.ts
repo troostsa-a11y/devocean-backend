@@ -204,6 +204,33 @@ const checkoutBody = () => ({
     email: 'guest@example.test', phone: '+000', postalCode: '0000' },
 });
 
+test('only confirmed payment queues GA4, and replay does not requeue a submitted order', async () => {
+  const f = fixture([]);
+  await withServer(f, async url => {
+    const sessionId = Math.floor(Date.now()/1000) - 60;
+    const attribution = { analytics: true, ads: true, clientId: '11.22', sessionId, gclid: 'fixture' };
+    const response = await fetch(`${url}/checkout`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...checkoutBody(), attribution }),
+    });
+    assert.equal(response.status, 200);
+    const { sessionRef } = await response.json() as any;
+    const pending = f.records.get(sessionRef);
+    assert.equal(pending.gaClientId, '11.22');
+    assert.equal(pending.gaAttribution.sessionId, sessionId);
+    assert.equal(pending.gaAttribution.gclid, 'fixture');
+    assert.ok(!pending.ga4NextAttempt);
+    assert.equal((await webhook(url, pending)).status, 200);
+    const confirmed = f.records.get(sessionRef);
+    assert.equal(confirmed.ga4State, 'queued');
+    assert.ok(confirmed.ga4NextAttempt);
+    Object.assign(confirmed, {ga4State: 'submitted', ga4NextAttempt: null, ga4ConversionFiredAt: new Date()});
+    assert.equal((await webhook(url, confirmed)).status, 200);
+    assert.equal(f.records.get(sessionRef).ga4State, 'submitted');
+    assert.equal(f.records.get(sessionRef).ga4NextAttempt, null);
+  });
+});
+
 test('public checkout keeps unpaid credit available and paid guest markup inert in the email', async () => {
   const f = fixture([]);
   await withServer(f, async url => {

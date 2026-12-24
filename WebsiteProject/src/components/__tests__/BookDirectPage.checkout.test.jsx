@@ -71,9 +71,8 @@ vi.mock('../../utils/seoMeta', () => ({
   useSeoPage: () => {},
 }));
 
-vi.mock('../../utils/analytics', () => ({
-  trackBookingSession:    vi.fn(),
-  getBookingAttributionId: vi.fn(() => null),
+vi.mock('../../utils/bookingAttribution', () => ({
+  bookingAttribution: async () => ({ analytics: true, clientId: '11.22', sessionId: 1798100000 }),
 }));
 
 vi.mock('../../i18n/bookingStrings', () => ({
@@ -2357,6 +2356,7 @@ describe('adult-only per-unit allocation', () => {
     await submitGuestDetails();
     expect(quoteCalls().at(-1).rooms.map((line) => line.adults)).toEqual([2, 2, 2]);
     expect(checkoutBody).toMatchObject({ adults: 6, children: 0, infants: 0 });
+    expect(checkoutBody.attribution).toEqual({ analytics: true, clientId: '11.22', sessionId: 1798100000 });
     expect(checkoutBody.rooms).toHaveLength(3);
     expect(checkoutBody.rooms.every((line) => line.qty === 1 && line.adults === 2)).toBe(true);
   });

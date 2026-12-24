@@ -3,7 +3,9 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'        // ← relative, no leading slash
 import ErrorBoundary from './ErrorBoundary.jsx'
 import './index.css'               // ← relative
+import { startBookingAttribution } from './utils/bookingAttribution'
 
+startBookingAttribution()
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>

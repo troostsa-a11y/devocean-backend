@@ -142,7 +142,12 @@ if (process.env.LODGE_DATABASE_URL) {
     .then(() => console.log('✅ Guests table ready'))
     .catch((err) => console.error('❌ Failed to create guests table:', err));
   guestDb.initDirectBookingsTable()
-    .then(() => console.log('✅ Direct bookings table ready'))
+    .then(() => {
+      console.log('✅ Direct bookings table ready');
+      const deliver = () => guestDb.deliverQueuedPurchases().catch(() => console.error('[ga4] queue unavailable'));
+      void deliver();
+      setInterval(deliver, 30_000).unref();
+    })
     .catch((err) => console.error('❌ Failed to create direct_bookings table:', err));
   guestDb.initDiscountCodesTable()
     .then(() => console.log('✅ Discount codes table ready'))

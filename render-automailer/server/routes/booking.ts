@@ -15,6 +15,7 @@
 
 import express, { type Router, type RequestHandler } from 'express';
 import crypto from 'crypto';
+import { checkoutAttribution, purchaseQueueFields } from '../services/ga4-attribution';
 import nodemailer from 'nodemailer';
 import type { DatabaseService } from '../services/database';
 import { BOOKING_CLIENT_HEADER, publicRateLimit } from '../security/public-limits';
@@ -510,15 +511,6 @@ export function createBookingRouter(deps: {
     const postalCode = String(guest.postalCode || '').trim().slice(0, 20);
     const language = String(guest.language || 'EN').trim().slice(0, 5).toUpperCase();
 
-    // GA4 attribution: the visitor's client_id (or "fb." fallback) captured
-    // browser-side. Stored on the pending booking so the email-ingest path can
-    // attribute the confirmed booking with the exact session + revenue.
-    const rawGaClientId = req.body?.gaClientId;
-    const gaClientId =
-      typeof rawGaClientId === 'string' && rawGaClientId.length > 0 && rawGaClientId.length <= 64
-        ? rawGaClientId
-        : null;
-
     if (!firstName) return res.status(400).json({ error: 'First name is required' });
     if (!lastName) return res.status(400).json({ error: 'Last name is required' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -586,7 +578,7 @@ export function createBookingRouter(deps: {
         guestCountry: country || null,
         guestPostalCode: postalCode,
         guestLanguage: language,
-        gaClientId,
+        ...checkoutAttribution(req.body?.attribution),
         currency: quote.currency,
         totalAmount: quote.total.toFixed(2),
         depositAmount: quote.deposit.toFixed(2),
@@ -1000,6 +992,7 @@ export function createBookingRouter(deps: {
       // All legs created → confirm.
       await db.updateDirectBooking(record.sessionRef, {
         status: 'confirmed',
+        ...purchaseQueueFields(record),
         legs,
         beds24BookingId: legs[0].beds24BookingId || null,
       });

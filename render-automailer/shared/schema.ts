@@ -1,3 +1,4 @@
+import type { Attribution } from '../server/services/ga4-attribution';
 import { pgTable, text, integer, timestamp, decimal, boolean, jsonb, serial } from "drizzle-orm/pg-core";
 import { z } from "zod";
 
@@ -292,9 +293,12 @@ export const directBookings = pgTable("direct_bookings", {
   beds24BookingId: text("beds24_booking_id"),                          // first leg's id (back-compat); all leg ids live in `legs`
   errorMessage: text("error_message"),
 
-  // GA4 attribution (native flow): the visitor's GA4 client_id captured at
-  // checkout, plus the timestamp the server-side `purchase` event was fired so
-  // the IMAP email-ingest path attributes each booking exactly once.
+  // Attribution and a durable delivery queue, isolated from payment state.
+  gaAttribution: jsonb('ga_attribution').$type<Attribution>(),
+  ga4ConfirmedAt: timestamp('ga4_confirmed_at', { withTimezone: true }),
+  ga4State: text('ga4_state'),
+  ga4Attempts: integer('ga4_attempts').notNull().default(0),
+  ga4NextAttempt: timestamp('ga4_next_attempt', { withTimezone: true }),
   gaClientId: text("ga_client_id"),
   ga4ConversionFiredAt: timestamp("ga4_conversion_fired_at"),
 

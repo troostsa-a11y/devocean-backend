@@ -9,7 +9,6 @@ const preloadStory = () => import('./StoryPage').catch(() => {});
 const preloadMeals = () => import('./MealsPage').catch(() => {});
 
 import { IMG } from '../data/content';
-import { trackBookingSession } from '../utils/analytics';
 import LazyImage from './LazyImage';
 
 function Header({ ui, lang, currency, onLangChange, bookUrl }) {
@@ -85,7 +84,6 @@ function Header({ ui, lang, currency, onLangChange, bookUrl }) {
         currency: currency
       });
     }
-    trackBookingSession(lang, currency);
   };
 
   return (

@@ -74,9 +74,9 @@ The website, automation service, and voice receptionist are **separate deployabl
 - Dual-month date-range picker (`DateRangePicker.jsx`) built on **luxon**, with rate-tier colour bucketing sourced from a live Beds24 price calendar.
 
 ### 2.3 GA4 attribution pipeline
-- "Book Now" clicks fire a client-side `trackBookingSession()` call → CF Function `track-session.js` → Automailer `/api/track-session` → `booking_sessions` table.
-- When a Beds24 confirmation email arrives (IMAP path) or a Stripe webhook fires (native path), `matchBookingSession()` / `attributeBooking()` join the session by language + country within a 30-minute window, then `fireGA4Conversion()` sends a `purchase` event via the GA4 Measurement Protocol using the original browser `client_id`.
-- Single-fire is enforced via a `ga4_conversion_fired_at` column.
+- Consented client and session IDs are attached to direct checkout. Click IDs are stored separately with ad permission, not sent as invented GA4 traffic sources.
+- The payment webhook queues one purchase after room confirmation. Only direct bookings with valid identifiers qualify. Browser and server use the same transaction ID and discounted room prices.
+- Failed submissions never stamp `ga4_conversion_fired_at`. `submitted` means HTTP acceptance only, not GA4 reporting or Ads credit.
 
 ### 2.4 Internationalization
 - 20 base languages / 22 locale variants: EN (en-GB, en-US), PT (pt-PT, pt-BR), DE, FR, ES, IT, NL, SV, PL, RO, SR, HR, CS, TR, JA, ZH, RU, AF, ZU, SW.
