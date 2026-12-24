@@ -91,3 +91,17 @@ mtime_ms = 1798035906251
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/90777bbe-9fb1-4eaa-9069-6617df40c062/e8a59999-e9a7-4858-b37a-21845c8d688c"
 storage_version_token = "1798035920571174"
 content_type = "audio/mpeg"
+
+[[outputs]]
+id = "bGxvZyU3jpulVffa3QSH2"
+uri = "file://DEVOCEAN-placement-review.csv"
+type = "table"
+title = "DEVOCEAN | 719 placements ranked by spend"
+description = "24 November–23 December 2026. Filter for high-cost clicks, high-volume placements without conversion credit and possible topic mismatches."
+logical_id = "07fe3867-a1a9-46ac-b73b-1dcfac5ac8fc"
+content_hash = "sha256:53dfa38687f4acfb6c1aa67d5c70aaaf698af7e8e9f29fc41828079ceead393d"
+size = 40970
+mtime_ms = 1798126619339
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/07fe3867-a1a9-46ac-b73b-1dcfac5ac8fc/0658f4a9-82fd-4358-8cab-daf65d5885f7"
+storage_version_token = "1798126625448103"
+content_type = "text/csv"
