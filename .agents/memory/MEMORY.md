@@ -1,3 +1,4 @@
+- [Ponta do Ouro guest markets](guest-markets.md) — distinguish Western divers, visitors touring South Africa and regional NGO/embassy staff.
 - [Between-screens flash](between-screens-flash.md) — startTransition+Wouter custom hook keeps old route visible while lazy chunk loads; Suspense fallback = blank slate-50 div, no text
 - [Localized anchor navigation](localized-anchor-navigation.md) — wait for mounting and stable translated layout; preserve the section below the header without overriding manual scrolling.
 - [Hero overlay LCP](hero-overlay-lcp.md) — full-viewport hero <img> is FCP-only, never LCP; LCP=late IAB-TCF CookieYes <p>; in-code hero-enlarge+font-compact FAILED live; real lever is CookieYes TCF config, not code
