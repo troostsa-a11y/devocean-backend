@@ -49,3 +49,7 @@ Booking.com commission for the lodge: standard 18%, Preferred 20%, Preferred Plu
 The owner previously asked Beds24 to send Google hotel booking links to the lodge's own website without success.
 **Why:** The owner wants the native DEVOCEAN booking experience instead of the hosted page.
 **How to apply:** Distinguish replacing the checkout from styling a Google-specific Beds24 layout. Do not repeat the same support request.
+
+The owner identified the number shown in Beds24’s Google Ads Customer ID field as the intended Hotel Center ID, not a missing Ads account.
+**Why:** Beds24 documents that field for paid Ads links, not as a selector for the free rate feed.
+**How to apply:** Verify which Hotel Center account receives the feed before suggesting configuration changes.
