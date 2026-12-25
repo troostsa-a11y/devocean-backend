@@ -8,6 +8,12 @@ The owner describes Ponta do Ouro as mainly a world-class diving destination for
 
 **How to apply:** Evaluate campaigns against their intended audiences, not proximity to the lodge. A matched-location report's “Added” label alone does not establish historical targeting.
 
+The owner estimates five South Africa holiday patterns are equally common: Kruger via Mozambique; Durban–St Lucia–Kosi Bay; Johannesburg via Eswatini; Cape Town or Johannesburg by air to Maputo; and independent Southern Africa rental-car trips. Additional routes are Vilankulos–Tofo–Inhambane–Maputo–Ponta do Ouro and, increasingly, Pemba–Maputo–Ponta do Ouro.
+
+**Why:** The owner attributes growth on the Pemba route to large gas projects in northern Mozambique.
+
+**How to apply:** Treat these as guest observations, not measured traffic shares. Distinguish travel within Mozambique from cross-border extensions.
+
 DEVOCEAN provides accommodation and introduces guests to independent dive centres. It lists all operators on its diving operators contact form, has no preferred operators or negotiated rates, and does not arrange dive reservations. Combined accommodation and diving packages are a possibility, not a current offering.
 
 **Why:** The owner clarified that the lodge sells the stay, not the diving.
