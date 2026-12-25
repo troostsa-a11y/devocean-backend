@@ -45,3 +45,7 @@ Prefer “chat” to “speak” in DEVOCEAN ad headlines.
 Booking.com commission for the lodge: standard 18%, Preferred 20%, Preferred Plus 23%; position boosting can increase it further.
 **Why:** The owner clarified that 23% is tier-specific, not a universal commission.
 **How to apply:** Compare actual net receipts for equivalent bookings. Distinguish guest discounts from commission and don't assume a tier or who funded a discount.
+
+The owner previously asked Beds24 to send Google hotel booking links to the lodge's own website without success.
+**Why:** The owner wants the native DEVOCEAN booking experience instead of the hosted page.
+**How to apply:** Distinguish replacing the checkout from styling a Google-specific Beds24 layout. Do not repeat the same support request.
