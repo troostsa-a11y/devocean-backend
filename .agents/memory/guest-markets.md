@@ -14,6 +14,10 @@ The owner estimates five South Africa holiday patterns are equally common: Kruge
 
 **How to apply:** Treat these as guest observations, not measured traffic shares. Distinguish travel within Mozambique from cross-border extensions.
 
+For guests travelling south from Vilankulos, Tofo or Inhambane, position Ponta do Ouro as a final coastal stay before returning to Maputo.
+
+**Why:** The owner reports most return to Maputo for their international flight home. Some continue through Kosi Bay into South Africa, but much less frequently.
+
 DEVOCEAN provides accommodation and introduces guests to independent dive centres. It lists all operators on its diving operators contact form, has no preferred operators or negotiated rates, and does not arrange dive reservations. Combined accommodation and diving packages are a possibility, not a current offering.
 
 **Why:** The owner clarified that the lodge sells the stay, not the diving.
