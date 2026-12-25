@@ -105,3 +105,17 @@ mtime_ms = 1798126619339
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/07fe3867-a1a9-46ac-b73b-1dcfac5ac8fc/0658f4a9-82fd-4358-8cab-daf65d5885f7"
 storage_version_token = "1798126625448103"
 content_type = "text/csv"
+
+[[outputs]]
+id = "BleVaOkX2aHgT5jC4B3gQ"
+uri = "file://DEVOCEAN-sitelink-inventory.csv"
+type = "table"
+title = "DEVOCEAN sitelink inventory"
+description = "80 distinct text and destination combinations, with descriptions, association counts, eligibility and review notes."
+logical_id = "521b137b-b055-4557-9d9f-9a14ded47e42"
+content_hash = "sha256:418dbcd8f243ae850adbc9106cd275d88fbb83a8e915db2ce257ad4fbf413a9b"
+size = 10832
+mtime_ms = 1798186755460
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/521b137b-b055-4557-9d9f-9a14ded47e42/0cd7cbd9-efad-4ef4-95e6-512a27e6b307"
+storage_version_token = "1798186761559506"
+content_type = "text/csv"
