@@ -1,8 +1,22 @@
+import { useEffect } from 'react';
+import { localizedUrl } from '../i18n/localeCatalog';
+import { scrollToAnchor } from '../utils/scrollToAnchor';
 import { useSeoPage, getGettingThereTitle, getGettingThereDescription } from '../utils/seoMeta';
 import './GuidePage.css';
 
 
 export default function GettingTherePage({ lang = 'en-GB', bookUrl = '/book-direct' }) {
+  // Direct links can arrive before this lazy route has mounted.
+  useEffect(() => {
+    if (window.location.hash !== '#airport-transfers') return;
+    const frame = requestAnimationFrame(() => {
+      if (window.location.hash === '#airport-transfers') {
+        scrollToAnchor('airport-transfers', 'instant');
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   const localTitle = getGettingThereTitle(lang);
   const localDescription = getGettingThereDescription(lang);
   useSeoPage({
@@ -66,7 +80,7 @@ export default function GettingTherePage({ lang = 'en-GB', bookUrl = '/book-dire
                   <li><strong>Distance:</strong> ~120 km from Maputo</li>
                   <li><strong>Drive time:</strong> ~2 hours</li>
                   <li><strong>Road:</strong> Mostly tarred coastal road</li>
-                  <li>Private transfers available</li>
+                  <li><a href="#airport-transfers">Maputo airport transfers</a></li>
                 </ul>
               </div>
             </div>
@@ -94,8 +108,27 @@ export default function GettingTherePage({ lang = 'en-GB', bookUrl = '/book-dire
               </div>
               <div className="card">
                 <h3>Private transfer</h3>
-                <p>DEVOCEAN Lodge can arrange private transfers from the Kosi Bay border (~20 min) or from Maputo city and airport (~2 hours). Book in advance — ask Marin when you make your reservation. The most comfortable option if you are arriving without a vehicle.</p>
+                <p>DEVOCEAN Lodge can arrange private transfers from the Kosi Bay border (~20 min) or Maputo city (~2 hours). Ask Marin in advance when you make your reservation. Flying in? See <a href="#airport-transfers">Maputo airport transfers</a>.</p>
               </div>
+            </div>
+          </section>
+
+          <section className="section" id="airport-transfers" aria-labelledby="airport-title">
+            <h2 className="section-title" id="airport-title">Maputo Airport Transfers</h2>
+            <p>The drive between Maputo International Airport (MPM) and DEVOCEAN Lodge in Ponta do Ouro takes <strong>about two hours</strong>, depending on traffic.</p>
+            <div className="grid-2">
+              <div className="card">
+                <h3>Arriving at Maputo Airport</h3>
+                <p>We can arrange a private transfer from the airport to the lodge. Contact us before you travel to confirm availability, the fare and where to meet your driver.</p>
+              </div>
+              <div className="card">
+                <h3>Flying home from Maputo</h3>
+                <p>Ask us about return transfer options before your departure. Allow time for traffic as well as your airline’s recommended check-in time.</p>
+              </div>
+            </div>
+            <div className="highlight-box">
+              <h3>Enquire about a transfer</h3>
+              <p><a href={localizedUrl('/', lang, '', '#contact')}>Contact DEVOCEAN Lodge</a> with your travel date, flight number, arrival or departure time and number of passengers. Let us know if you’re bringing dive gear or other bulky luggage.</p>
             </div>
           </section>
 
