@@ -14,9 +14,9 @@ The owner estimates five South Africa holiday patterns are equally common: Kruge
 
 **How to apply:** Treat these as guest observations, not measured traffic shares. Distinguish travel within Mozambique from cross-border extensions.
 
-For guests travelling south from Vilankulos, Tofo or Inhambane, position Ponta do Ouro as a final coastal stay before returning to Maputo.
+Give both directions of the Mozambique coastal journey equal weight: Maputo International Airport (MPM) → Ponta do Ouro → north along the coast, and the reverse.
 
-**Why:** The owner reports most return to Maputo for their international flight home. Some continue through Kosi Bay into South Africa, but much less frequently.
+**Why:** The owner clarified these directions are about equally common. Among southbound guests, returning to Maputo for the flight home is much more common than continuing through Kosi Bay into South Africa.
 
 DEVOCEAN provides accommodation and introduces guests to independent dive centres. It lists all operators on its diving operators contact form, has no preferred operators or negotiated rates, and does not arrange dive reservations. Combined accommodation and diving packages are a possibility, not a current offering.
 
