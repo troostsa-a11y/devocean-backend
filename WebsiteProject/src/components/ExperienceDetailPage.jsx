@@ -6,6 +6,7 @@ import ExperienceInquiryForm from './ExperienceInquiryForm';
 import { getExpText } from '../i18n/experiencePageTranslations';
 import { getBookingStrings } from '../i18n/bookingStrings';
 import { useSeoPage, getExperienceDescription } from '../utils/seoMeta';
+import { scrollToAnchor } from '../utils/scrollToAnchor';
 import MarinPanel from './MarinPanel';
 
 // Dynamic content loaders - each experience content is loaded on demand
@@ -119,10 +120,17 @@ export default function ExperienceDetailPage({ units, experiences, ui, lang, cur
     twitterImage: expHeroImage,
   });
 
-  // Scroll to top on page load
+  // A direct inquiry link must wait for the translated content above the form.
   useEffect(() => {
+    if (window.location.hash === '#inquiry-form' && baseExp?.operators?.length) return;
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [experienceKey]);
+  }, [experienceKey, baseExp]);
+
+  useEffect(() => {
+    if (!isLoadingContent && window.location.hash === '#inquiry-form') {
+      scrollToAnchor('inquiry-form', 'instant');
+    }
+  }, [isLoadingContent]);
 
   // Remove the static hero placeholder (index.html #exp-hero-placeholder) once
   // the real hero has rendered. useLayoutEffect (not useEffect) so the removal
@@ -563,7 +571,7 @@ export default function ExperienceDetailPage({ units, experiences, ui, lang, cur
 
           {/* Inquiry Form Section */}
           {exp.operators && exp.operators.length > 0 && (
-            <div id="inquiry-form" className="mt-16">
+            <div id="inquiry-form" data-anchor className="mt-16">
               <div className="text-center mb-8">
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
                   {getExpText('contactOperatorsDirectly', lang)}

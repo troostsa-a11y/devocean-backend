@@ -791,7 +791,8 @@ app.use(async (req, res, next) => {
     // e.g. /story → story.html, /devocean-lodge-meals → devocean-lodge-meals.html
     // Falls back to index.html (React SPA) when no matching file is found.
     let templatePath = join(__dirname, 'index.html');
-    if (req.path !== '/') {
+    // Cloudflare serves the React experience pages ahead of legacy HTML.
+    if (req.path !== '/' && !/^\/experiences\/[a-z-]+$/.test(req.path)) {
       const candidate = join(__dirname, req.path.slice(1) + '.html');
       try { await access(candidate); templatePath = candidate; } catch { /* SPA fallback */ }
     }

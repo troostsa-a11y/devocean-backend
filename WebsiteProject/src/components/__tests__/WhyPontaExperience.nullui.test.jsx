@@ -9,12 +9,12 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 
 // ── Wouter mock ───────────────────────────────────────────────────────────────
 vi.mock('wouter', () => ({
   Link: ({ href, children, ...props }) => <a href={href} {...props}>{children}</a>,
-  useRoute: () => [true, { key: 'dolphins' }],
+  useRoute: () => [true, { key: window.location.pathname.endsWith('/diving') ? 'diving' : 'dolphins' }],
   useLocation: () => ['/experiences/dolphins'],
 }));
 
@@ -107,6 +107,23 @@ describe('WhyPontaPage — null ui', () => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 describe('ExperienceDetailPage — null ui', () => {
+  it('lands a direct diving inquiry link on the form after content loads', async () => {
+    const originalUrl = window.location.href;
+    window.history.replaceState(null, '', '/experiences/diving#inquiry-form');
+    try {
+      render(<ExperienceDetailPage {...baseProps} ui={fullUi} />);
+      const target = document.querySelector('#inquiry-form[data-anchor]');
+      expect(target.contains(screen.getByTestId('inquiry-form'))).toBe(true);
+      target.scrollIntoView = vi.fn();
+      await waitFor(() => expect(target.scrollIntoView).toHaveBeenCalledWith({
+        behavior: 'instant', block: 'start',
+      }));
+    } finally {
+      window.history.replaceState(null, '', originalUrl);
+      delete document.documentElement.dataset.anchorNavigation;
+    }
+  });
+
   it('renders without crashing when ui is null', async () => {
     expect(() =>
       render(<ExperienceDetailPage {...baseProps} ui={null} />)
