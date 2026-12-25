@@ -14,6 +14,12 @@ DEVOCEAN provides accommodation and introduces guests to independent dive centre
 
 **How to apply:** Make booking calls to action explicitly about accommodation and direct guests to independent operators for dives. Do not advertise packages or imply a dive centre affiliation.
 
+The owner decided in 2015 to stop operating the PADI 5-star Dive Center.
+
+**Why:** The owner estimated that a sustainable, professional, insured, fully licensed and inspected centre needed an average USD 80 per dive against a then-going rate of USD 27. Rates have since risen, but the owner still considers pricing tight.
+
+**How to apply:** Treat the figures as historical business context, not present-day prices, claims about other centres or a current PADI affiliation.
+
 The owner intended the camping exclusion to “discourage camping place seekers”.
 **Why:** Guests looking for a pitch are distinct from guests booking furnished safari tents.
 **How to apply:** Preserve that distinction when reviewing negative keywords.
