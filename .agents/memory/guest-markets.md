@@ -37,3 +37,7 @@ The owner intended the camping exclusion to “discourage camping place seekers�
 The owner chose “Book Direct for the Best Rates” for branded advertising.
 **Why:** The owner plans to monitor and adjust for Booking.com frequent-booker discounts of up to 20%.
 **How to apply:** This is not a fixed direct discount or formal price-match guarantee. Confirm comparable rates before relying on the claim.
+
+Prefer “chat” to “speak” in DEVOCEAN ad headlines.
+**Why:** In the owner's experience, speaking demands 80% of the effort for barely 20% of the results.
+**How to apply:** Encourage written enquiries without implying live human chat when the destination is Marin.
