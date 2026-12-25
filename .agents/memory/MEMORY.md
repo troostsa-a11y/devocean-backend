@@ -71,7 +71,7 @@
 - [KAYAK Travel Award](property-awards.md) — owner disabled both the badge and backlink due to lack of reciprocal value; do not reintroduce them.
 - [Breakfast bread identity](breakfast-bread.md) — owner identifies breakfast bread as Mozambican pãozinho, not Portuguese bread.
 - [Breakfast eggs provenance](breakfast-eggs.md) — daily fresh breakfast eggs come from DEVOCEAN's own indigenous chickens; no husbandry certifications were specified.
-- [Daytime drinks and food](complimentary-hot-drinks.md) — distinguish free instant hot drinks from specialty coffees, fresh bakes and lunch ordered through the kitchen.
+- [Dining and drinks](complimentary-hot-drinks.md) — use “restaurant” to avoid implying self-catering; distinguish free hot drinks from other orders.
 - [Shared middleware runtimes](shared-middleware-runtimes.md) — a successful bundle does not prove native Node import compatibility; keep bundled JSON under src.
 - [Website domain ownership](website-domain-ownership.md) — Ponta Oasis is an alternate domain for the same website; confirm its exact hostname before DNS changes.
 - [Lighthouse trail access](lighthouse-trail-access.md) — DEVOCEAN's security-company licence covers guests for free trail access only when they carry a copy.
