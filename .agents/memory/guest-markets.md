@@ -33,3 +33,7 @@ The owner decided in 2015 to stop operating the PADI 5-star Dive Center.
 The owner intended the camping exclusion to “discourage camping place seekers”.
 **Why:** Guests looking for a pitch are distinct from guests booking furnished safari tents.
 **How to apply:** Preserve that distinction when reviewing negative keywords.
+
+The owner chose “Book Direct for the Best Rates” for branded advertising.
+**Why:** The owner plans to monitor and adjust for Booking.com frequent-booker discounts of up to 20%.
+**How to apply:** This is not a fixed direct discount or formal price-match guarantee. Confirm comparable rates before relying on the claim.
