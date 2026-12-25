@@ -41,3 +41,7 @@ The owner chose “Book Direct for the Best Rates” for branded advertising.
 Prefer “chat” to “speak” in DEVOCEAN ad headlines.
 **Why:** In the owner's experience, speaking demands 80% of the effort for barely 20% of the results.
 **How to apply:** Encourage written enquiries without implying live human chat when the destination is Marin.
+
+Booking.com commission for the lodge: standard 18%, Preferred 20%, Preferred Plus 23%; position boosting can increase it further.
+**Why:** The owner clarified that 23% is tier-specific, not a universal commission.
+**How to apply:** Compare actual net receipts for equivalent bookings. Distinguish guest discounts from commission and don't assume a tier or who funded a discount.
