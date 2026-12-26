@@ -57,3 +57,7 @@ The owner identified the number shown in Beds24’s Google Ads Customer ID field
 The owner wants only the managed DEVOCEAN Lodge listing retained on Google, not separate vacation rental entries for the property, individual room types or Devocean Resorts.
 **Why:** The owner found outdated third-party listings directing guests elsewhere.
 **How to apply:** Distinguish duplicate rental records from the genuine lodge, its room inventory and legitimate booking links.
+
+The owner identified DEVOCEAN Resorts as the old name still on Facebook. Legacy travel listings also use that name with “41 South Road”.
+**Why:** Name alone cannot attribute obsolete vacation rental records to Facebook.
+**How to apply:** Compare the old address and dive camp copy when tracing distribution; request source IDs before attributing a feed.
