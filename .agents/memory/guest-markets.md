@@ -53,3 +53,7 @@ The owner previously asked Beds24 to send Google hotel booking links to the lodg
 The owner identified the number shown in Beds24’s Google Ads Customer ID field as the intended Hotel Center ID, not a missing Ads account.
 **Why:** Beds24 documents that field for paid Ads links, not as a selector for the free rate feed.
 **How to apply:** Verify which Hotel Center account receives the feed before suggesting configuration changes.
+
+The owner wants only the managed DEVOCEAN Lodge listing retained on Google, not separate vacation rental entries for the property, individual room types or Devocean Resorts.
+**Why:** The owner found outdated third-party listings directing guests elsewhere.
+**How to apply:** Distinguish duplicate rental records from the genuine lodge, its room inventory and legitimate booking links.
