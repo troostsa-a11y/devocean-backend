@@ -61,3 +61,7 @@ The owner wants only the managed DEVOCEAN Lodge listing retained on Google, not 
 The owner identified DEVOCEAN Resorts as the old name still on Facebook. Legacy travel listings also use that name with “41 South Road”.
 **Why:** Name alone cannot attribute obsolete vacation rental records to Facebook.
 **How to apply:** Compare the old address and dive camp copy when tracing distribution; request source IDs before attributing a feed.
+
+The owner recalls SafariNow only tentatively and has requested removal of three freetobook accounts.
+**Why:** Neither a former distribution relationship with SafariNow nor completed withdrawal from partner feeds is established.
+**How to apply:** Distinguish account closure from withdrawal of specific listings; do not assume either provider supplied the duplicates.
