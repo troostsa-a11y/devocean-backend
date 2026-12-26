@@ -16,13 +16,12 @@ import { LOCALES } from '../i18n/localeCatalog.js';
 const PINNED = new Set(['en-GB', 'pt-PT', 'de-DE', 'nl-NL', 'fr-FR', 'af-ZA', 'es-ES']);
 const PINNED_LOCALES = LOCALES.filter((l) => PINNED.has(l.code));
 
-function match(locale, q) {
-  const lower = q.toLowerCase();
-  return (
-    locale.label.toLowerCase().includes(lower) ||
-    locale.code.toLowerCase().includes(lower)
-  );
-}
+// Keep the native labels, but let visitors search by English name too.
+const english = Intl.DisplayNames && new Intl.DisplayNames('en', { type: 'language' });
+const searchIndex = LOCALES.map((locale) => ({
+  locale,
+  terms: [locale.label, locale.code, english?.of(locale.code) ?? ''].map(s => s.toLowerCase()),
+}));
 
 function LocaleOption({ locale, current, onSelect }) {
   const active = locale.code === current;
@@ -79,7 +78,10 @@ export default function LanguagePicker({ lang, onLangChange, className = '' }) {
     onLangChange(code);
   };
 
-  const filtered = query ? LOCALES.filter((l) => match(l, query)) : null;
+  const term = query.trim().toLowerCase();
+  const filtered = term
+    ? searchIndex.filter(({ terms }) => terms.some(s => s.includes(term))).map(({ locale }) => locale)
+    : null;
 
   return (
     <div ref={containerRef} className={`relative w-56 max-w-[calc(100vw-1rem)] ${className}`}>

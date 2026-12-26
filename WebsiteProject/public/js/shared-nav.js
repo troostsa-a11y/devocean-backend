@@ -160,11 +160,11 @@
   // for a Mozambique ocean-lodge destination.
   var PINNED_CODES = ['en-GB','pt-PT','de-DE','nl-NL','fr-FR','af-ZA','es-ES'];
 
-  function pickerMatch(pair, q) {
-    var low = q.toLowerCase();
-    return pair[0].toLowerCase().indexOf(low) !== -1
-        || pair[1].toLowerCase().indexOf(low) !== -1;
-  }
+  // Match the React picker without changing the displayed native labels.
+  var english = Intl.DisplayNames && new Intl.DisplayNames('en', { type: 'language' });
+  var searchTerms = LANG_LABELS.map(function (pair) {
+    return pair.concat(english ? english.of(pair[0]) : '').map(function (s) { return s.toLowerCase(); });
+  });
 
   function buildPickerItem(code, label) {
     var active = code === lang;
@@ -177,8 +177,11 @@
   function renderPickerList(query) {
     var list = document.getElementById('sn-lp-list');
     if (!list) return;
-    if (query) {
-      var filtered = LANG_LABELS.filter(function(p){ return pickerMatch(p, query); });
+    var term = query.trim().toLowerCase();
+    if (term) {
+      var filtered = LANG_LABELS.filter(function (_, i) {
+        return searchTerms[i].some(function (s) { return s.includes(term); });
+      });
       if (filtered.length === 0) {
         list.innerHTML = '<p class="sn-lp-empty">No match</p>';
       } else {

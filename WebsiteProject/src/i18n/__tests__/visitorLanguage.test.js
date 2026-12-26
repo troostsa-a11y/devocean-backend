@@ -89,7 +89,7 @@ describe('first-paint language bootstrap', () => {
       '/translations/story-i18n.js', '/translations/meals-i18n.js', '/legal/legal-i18n.js',
     ]) {
       expect(injectLocaleBootstrap(`<head></head><script src="${path}?v=old"></script>`))
-        .toContain(`${path}?v=20261027-locale-paths"`);
+        .toContain(`${path}?v=20261226-language-search"`);
     }
   });
 
@@ -246,9 +246,9 @@ describe('first-paint language bootstrap', () => {
       '<script>var src="https://reception.example/widget-loader.js";</script>' +
       '<script src="/translations/accommodation-detail-i18n.js?v=4"></script>';
     const result = injectLocaleBootstrap(injectLocaleBootstrap(html));
-    expect(result).toContain('/js/shared-nav.js?v=20261027-locale-paths"');
+    expect(result).toContain('/js/shared-nav.js?v=20261226-language-search"');
     expect(result).toContain('/widget-loader.js?v=20261010-browser-first"');
-    expect(result).toContain('/translations/accommodation-detail-i18n.js?v=20261027-locale-paths"');
+    expect(result).toContain('/translations/accommodation-detail-i18n.js?v=20261226-language-search"');
     expect(result).not.toContain('browser-first?v=');
   });
 });
