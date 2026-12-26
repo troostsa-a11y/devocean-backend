@@ -4,6 +4,9 @@ import { afterEach, expect, it, vi } from 'vitest';
 import LanguagePicker from '../LanguagePicker.jsx';
 
 const searches = [
+  ['Chinês', '中文（简体）'], ['chines', '中文（简体）'], ['Japonais', '日本語'],
+  ['Russisch', 'Русский'], ['中国語', '中文（简体）'], ['日语', '日本語'],
+  ['японский', '日本語'], ['Kichina', '中文（简体）'], ['Rusça', 'Русский'],
   ['Chinese', '中文（简体）'], [' JAPANESE ', '日本語'], ['Russian', 'Русский'],
   ['zh', '中文（简体）'], ['日本語', '日本語'], ['рус', 'Русский'], ['German', 'Deutsch'],
 ];

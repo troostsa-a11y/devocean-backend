@@ -161,10 +161,25 @@
   var PINNED_CODES = ['en-GB','pt-PT','de-DE','nl-NL','fr-FR','af-ZA','es-ES'];
 
   // Match the React picker without changing the displayed native labels.
-  var english = Intl.DisplayNames && new Intl.DisplayNames('en', { type: 'language' });
-  var searchTerms = LANG_LABELS.map(function (pair) {
-    return pair.concat(english ? english.of(pair[0]) : '').map(function (s) { return s.toLowerCase(); });
-  });
+  function normalizeSearch(value) {
+    return value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  var searchTerms;
+  function buildSearchTerms() {
+    var names = Intl.DisplayNames ? KNOWN_LANGS.concat('sr-Latn').map(function (code) {
+      return new Intl.DisplayNames(code, { type: 'language' });
+    }) : [];
+    return LANG_LABELS.map(function (pair) {
+      var base = pair[0].split('-')[0];
+      var terms = new Set(pair);
+      names.forEach(function (language) {
+        terms.add(language.of(base));
+        if (base !== pair[0]) terms.add(language.of(pair[0]));
+      });
+      return Array.from(terms, normalizeSearch);
+    });
+  }
 
   function buildPickerItem(code, label) {
     var active = code === lang;
@@ -177,8 +192,9 @@
   function renderPickerList(query) {
     var list = document.getElementById('sn-lp-list');
     if (!list) return;
-    var term = query.trim().toLowerCase();
+    var term = normalizeSearch(query);
     if (term) {
+      if (!searchTerms) searchTerms = buildSearchTerms();
       var filtered = LANG_LABELS.filter(function (_, i) {
         return searchTerms[i].some(function (s) { return s.includes(term); });
       });

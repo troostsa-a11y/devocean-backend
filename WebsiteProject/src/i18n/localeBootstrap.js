@@ -159,7 +159,7 @@ export function injectLocaleBootstrap(html) {
   // request URL too. Covers both script tags and inline widget-loader imports.
   output = output.replace(
     /(\/(?:js\/shared-nav|translations\/(?:accommodation-detail|story|meals)-i18n|legal\/legal-i18n)\.js)(?:\?[^"'<>\s]*)?/g,
-    '$1?v=20261226-language-search',
+    '$1?v=20261226-multilingual-search',
   ).replace(
     /(\/widget-loader\.js)(?:\?[^"'<>\s]*)?/g,
     '$1?v=20261010-browser-first',

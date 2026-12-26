@@ -16,12 +16,29 @@ import { LOCALES } from '../i18n/localeCatalog.js';
 const PINNED = new Set(['en-GB', 'pt-PT', 'de-DE', 'nl-NL', 'fr-FR', 'af-ZA', 'es-ES']);
 const PINNED_LOCALES = LOCALES.filter((l) => PINNED.has(l.code));
 
-// Keep the native labels, but let visitors search by English name too.
-const english = Intl.DisplayNames && new Intl.DisplayNames('en', { type: 'language' });
-const searchIndex = LOCALES.map((locale) => ({
-  locale,
-  terms: [locale.label, locale.code, english?.of(locale.code) ?? ''].map(s => s.toLowerCase()),
-}));
+function normalizeSearch(value) {
+  return value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+// Build once on first search, not during page load. Include base names because
+// a regional name can differ from the generic language name (e.g. Portuguese).
+let searchIndex;
+function getSearchIndex() {
+  if (searchIndex) return searchIndex;
+  const names = Intl.DisplayNames
+    ? [...LOCALES.map(l => l.code), 'sr-Latn'].map(code => new Intl.DisplayNames(code, { type: 'language' }))
+    : [];
+  searchIndex = LOCALES.map(locale => {
+    const base = locale.code.split('-')[0];
+    const terms = new Set([locale.label, locale.code]);
+    for (const language of names) {
+      terms.add(language.of(base));
+      if (base !== locale.code) terms.add(language.of(locale.code));
+    }
+    return { locale, terms: Array.from(terms, normalizeSearch) };
+  });
+  return searchIndex;
+}
 
 function LocaleOption({ locale, current, onSelect }) {
   const active = locale.code === current;
@@ -78,9 +95,9 @@ export default function LanguagePicker({ lang, onLangChange, className = '' }) {
     onLangChange(code);
   };
 
-  const term = query.trim().toLowerCase();
+  const term = normalizeSearch(query);
   const filtered = term
-    ? searchIndex.filter(({ terms }) => terms.some(s => s.includes(term))).map(({ locale }) => locale)
+    ? getSearchIndex().filter(({ terms }) => terms.some(s => s.includes(term))).map(({ locale }) => locale)
     : null;
 
   return (
