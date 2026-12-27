@@ -14,3 +14,7 @@ Keep domestic transport to Maputo National Park separate from the Durban/Kosi Ba
 Always accompany these directions with the park's 4x4-only access, the absence of accommodation near the entrance gate, and the need for a confirmed park game-drive reservation before travelling this way.
 
 **Why:** A chapa drop-off is not access to a game drive, and arriving unprepared can leave a guest without onward transport or nearby accommodation.
+
+The owner described a separate private safari on the return transfer to Maputo. Breakfast at 06:15 is specific to that arrangement, not a new general breakfast time.
+**Why:** Guests go on to their hotel or flight instead of returning to the lodge for breakfast.
+**How to apply:** Keep this exception separate from early excursions; the 15:00 deadline refers to leaving the park, not airport arrival.

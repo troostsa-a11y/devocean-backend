@@ -24,6 +24,16 @@ describe("Owner-confirmed arrival and breakfast guidance", () => {
     expect(prompt).toContain("NO takeaway, packed or take-away breakfast service");
   });
 
+  it("keeps early breakfast and the combined fare specific to the outbound safari transfer", () => {
+    const transfer = prompt.split("Private safari transfer from DEVOCEAN Lodge")[1].split("\n\n")[0];
+    expect(transfer).toContain("For this arrangement only, breakfast is at 6:15 AM");
+    expect(transfer).toContain("leaving by 3:00 PM");
+    expect(transfer).toContain("MZN 24,000 total for two");
+    expect(transfer).toContain("MZN 25,000 total for three");
+    expect(transfer).toContain("Two children under 12 can take the place of one adult");
+    expect(transfer).toContain("Do not add the ordinary taxi or day-trip prices");
+  });
+
   it("offers the included breakfast after an excursion, even at lunchtime", () => {
     expect(prompt).toContain("offer breakfast after they return");
     expect(prompt).toContain("There is no breakfast time limit");
