@@ -232,10 +232,6 @@ export class Beds24Service {
   private priceRounding: 'nearestOne' | 'twoDecimals' = 'twoDecimals';
   private depositPolicy: DepositPolicy | null = null;
 
-  // Price-calendar cache, keyed by `${startDate}_${endDate}` (~30 min TTL).
-  private calendarCache = new Map<string, { at: number; data: PriceCalendarResult }>();
-
-
   constructor(cfg: BookingConfig = getBookingConfig()) {
     this.cfg = cfg;
     this.currency = cfg.currency;
@@ -788,18 +784,14 @@ export class Beds24Service {
 
   /**
    * Compute the per-date price for every room over [startDate, endDate] using
-   * local season-based pricing (no Beds24 call needed — prices are deterministic).
+   * local season-based pricing and cached property metadata.
    * Returns the MINIMUM nightly rate across rooms for each date, which is used
    * only for relative bucketing into colour tiers in the date picker.
    *
-   * Cached for performance (the computation is O(n × rooms) but cheap).
+   * Keep results request-local: callers can supply arbitrary date ranges.
    */
   async getPriceCalendar(input: { startDate: string; endDate: string }): Promise<PriceCalendarResult> {
     const { startDate, endDate } = input;
-    const key = `${startDate}_${endDate}`;
-    const cached = this.calendarCache.get(key);
-    if (cached && Date.now() - cached.at < 30 * 60_000) return cached.data;
-
     await this.loadProperty();
     const prices: Record<string, number> = {};
 
@@ -812,9 +804,7 @@ export class Beds24Service {
       if (Number.isFinite(minRate) && minRate > 0) prices[date] = minRate;
     }
 
-    const result: PriceCalendarResult = { currency: this.currency, startDate, endDate, prices };
-    this.calendarCache.set(key, { at: Date.now(), data: result });
-    return result;
+    return { currency: this.currency, startDate, endDate, prices };
   }
 
   // ─── Booking creation ────────────────────────────────────────────────────

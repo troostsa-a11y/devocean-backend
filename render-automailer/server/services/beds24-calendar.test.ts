@@ -56,6 +56,19 @@ function fixture(shape = 'range') {
   return { service, state, requests };
 }
 
+test('price calendars share property metadata but not range results', async () => {
+  const { service, requests } = fixture();
+  const range = { startDate: stay.checkIn, endDate: stay.checkOut };
+  const first = await service.getPriceCalendar(range);
+  assert.deepEqual(Object.keys(first.prices), dates(range.startDate, range.endDate));
+  assert.ok(first.prices[range.startDate] > 0);
+  await service.getPriceCalendar({ ...range, endDate: '2027-01-04' });
+  const repeat = await service.getPriceCalendar(range);
+  assert.deepEqual(repeat, first);
+  assert.notStrictEqual(repeat.prices, first.prices);
+  assert.deepEqual(requests.map(url => url.pathname), ['/properties']);
+});
+
 for (const shape of ['range', 'day', 'object']) {
   test(`Christmas minimum blocks 3 nights in search and cart (${shape} calendar)`, async () => {
     const { service, state, requests } = fixture(shape);
