@@ -87,3 +87,12 @@ test('voucher confirmation activates once and returns only what the page needs',
   Object.assign(voucher, { status: 'active', code: 'GV-AAAA-BBBB-CCCC' });
   assert.deepEqual(await call(), { status: 'active', code: 'GV-AAAA-BBBB-CCCC', amountUsd: 50, recipientName: 'Friend' });
 });
+
+test('ordinary activity at the old shared checkout cap does not lock out another client', () => {
+  const limit = createPublicLimiter({ perClient: 10 });
+  for (let network = 0; network < 6; network++) {
+    for (let n = 0; n < 10; n++) assert.equal(limit(`network-${network}`), 0);
+    assert.ok(limit(`network-${network}`) > 0);
+  }
+  assert.equal(limit('new-guest'), 0);
+});

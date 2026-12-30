@@ -34,7 +34,7 @@ const MAX_CLIENT_BUFFER_BYTES = 1024 * 1024;
  *   - Mia's assistant turns (role: "assistant") ARE stored after each
  *     response.done event for quality-control purposes.
  */
-export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: string | undefined, context: ToolContext): void {
+export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: string | undefined, context: ToolContext, dispatch: () => void): void {
   const model = REALTIME_MODEL();
   const apiKey = API_KEY();
 
@@ -44,6 +44,8 @@ export function handleRealtimeWs(clientWs: WebSocket, lang: string, currency: st
     return;
   }
 
+  if (clientWs.readyState !== WebSocket.OPEN) return;
+  dispatch();
   const openaiWs = new WebSocket(
     `wss://api.openai.com/v1/realtime?model=${encodeURIComponent(model)}`,
     {

@@ -8,6 +8,7 @@ import router from "./routes";
 import { logger } from "./lib/logger";
 import { allowedOrigins, originAllowed, trustedProxies } from "./security/origins";
 import { ingressGuard } from "./security/ingress";
+import { verificationConfig } from "./security/verification";
 import { openaiAccess } from "./security/openaiAccess";
 import { resolveStaff } from "./middleware/adminAuth";
 
@@ -43,7 +44,7 @@ app.use(
     },
   }),
 );
-app.use("/api", ingressGuard(), (req, res, next) => {
+app.use("/api", (req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   if (req.headers.origin && !originAllowed(req.headers.origin)) {
@@ -60,7 +61,12 @@ app.use("/api", cors({
   credentials: false,
   maxAge: 600,
 }));
-app.use("/api", resolveStaff);
+// Bound cookie lookups before DB access; only resolved sessions use staff capacity.
+app.use("/api", ingressGuard(true), resolveStaff, ingressGuard());
+app.get("/api/guest-verification", (_req, res) => {
+  const config = verificationConfig(res);
+  if (config) res.json({ siteKey: config.siteKey });
+});
 app.use("/api/openai", openaiAccess);
 const normalJson = express.json({ limit: "32kb", inflate: false });
 const audioJson = express.json({ limit: "3mb", inflate: false });

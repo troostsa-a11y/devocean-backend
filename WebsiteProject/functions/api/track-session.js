@@ -1,3 +1,4 @@
+import { edgeLimit } from '../_lib/booking-admission.js';
 /**
  * Cloudflare Pages Function — POST /api/track-session
  *
@@ -17,6 +18,8 @@ const optional = (value, pattern) =>
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const denied = edgeLimit(request, 'track-session', 20);
+  if (denied) return denied;
 
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey      = env.AUTOMAILER_SERVICE_KEY;

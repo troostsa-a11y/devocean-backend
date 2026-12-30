@@ -403,3 +403,21 @@ test('spent, historically-used and expired vouchers block checkout instead of ch
     });
   }
 });
+
+test('malformed stays and guest fields are rejected; result lookup failures reach Express', async () => {
+  const f = fixture();
+  f.deps.db.getDirectBookingByRef = async () => { throw new Error('fixture database unavailable'); };
+  await withServer(f, async url => {
+    const post = (path: string, body: unknown) => fetch(`${url}/${path}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+    });
+    const invalid = {};
+    for (const path of ['availability', 'quote', 'checkout']) {
+      assert.equal((await post(path, { ...checkoutBody(), adults: invalid })).status, 400);
+    }
+    assert.equal((await post('nearest-available', { roomId: 'garden-cottage', fromDate: '2030-01-10', nights: invalid })).status, 400);
+    assert.equal((await post('checkout', { ...checkoutBody(), guest: { ...checkoutBody().guest, firstName: invalid } })).status, 400);
+    assert.equal((await fetch(`${url}/result/00000000-0000-4000-8000-000000000000`)).status, 500);
+    assert.equal((await fetch(`${url}/result/invalid`)).status, 400);
+  });
+});

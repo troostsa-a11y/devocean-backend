@@ -52,13 +52,13 @@ test('durable inquiry quotas serialize replicas, expire, and bound all identitie
     assert.ok(await reserve('new-ip', 'new@example.com', 'OPERATOR@example.com') > 0);
 
     await client`TRUNCATE public_inquiry_quotas`;
-    for (let i = 0; i < 60; i++) assert.equal(await reserve(`ip${i}`, `guest${i}@example.com`), 0);
+    for (let i = 0; i < 300; i++) assert.equal(await reserve(`ip${i}`, `guest${i}@example.com`), 0);
     assert.ok(await otherReplica('new-ip', 'new@example.com') > 0);
     const [global] = await client`SELECT count FROM public_inquiry_quotas WHERE bucket = 'global:day'`;
-    assert.equal(global.count, 60); // Rejections do not partially consume quotas.
+    assert.equal(global.count, 300); // Rejections do not partially consume quotas.
 
     await client`TRUNCATE public_inquiry_quotas`;
-    await client`INSERT INTO public_inquiry_quotas VALUES ('global:day', 200, clock_timestamp() + interval '1 day')`;
+    await client`INSERT INTO public_inquiry_quotas VALUES ('global:day', 1000, clock_timestamp() + interval '1 day')`;
     assert.ok(await reserve('new-ip', 'new@example.com') > 0);
     const [count] = await client`SELECT count(*)::int AS total FROM public_inquiry_quotas`;
     assert.equal(count.total, 1);

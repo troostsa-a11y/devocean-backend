@@ -1,3 +1,4 @@
+import { edgeLimit, invalidBooking } from '../../_lib/booking-admission.js';
 /**
  * Cloudflare Pages Function — POST /api/booking/nearest-available
  *
@@ -12,6 +13,8 @@
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const denied = edgeLimit(request, 'booking/nearest-available', 6);
+  if (denied) return denied;
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
@@ -25,6 +28,8 @@ export async function onRequestPost(context) {
   } catch {
     return json({ error: 'Invalid JSON' }, 400);
   }
+  const invalid = invalidBooking(body);
+  if (invalid) return invalid;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 25000);

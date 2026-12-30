@@ -3,8 +3,6 @@ import { randomBytes } from "node:crypto";
 import { db, conversations } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { hashSecret, matchesSecretHash } from "./secrets";
-import { AbuseLimitError, consumeLimits, aiLimits, creationLimits } from "./abuse";
-import { clientAddress } from "./origins";
 import { staffOf } from "../middleware/adminAuth";
 
 export const PUBLIC_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -47,22 +45,3 @@ export const conversationAuth: RequestHandler = async (req, res, next) => {
     res.status(503).json({ error: "Conversation authorization temporarily unavailable" });
   }
 };
-
-function rateLimit(limits: (ip: string, id: number, voice: boolean) => ReturnType<typeof creationLimits>): RequestHandler {
-  return async (req, res, next) => {
-    try {
-      await consumeLimits(limits(clientAddress(req), res.locals.conversationId, req.path.endsWith("/voice-messages")));
-      next();
-    } catch (err) {
-      if (err instanceof AbuseLimitError) {
-        res.setHeader("Retry-After", err.retryAfter);
-        res.status(429).json({ error: err.message });
-      } else {
-        res.status(503).json({ error: "Abuse protection temporarily unavailable" });
-      }
-    }
-  };
-}
-
-export const limitCreation = rateLimit((ip) => creationLimits(ip));
-export const limitAi = rateLimit((ip, id, voice) => aiLimits(ip, id, voice ? "voice" : "text"));

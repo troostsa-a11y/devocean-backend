@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import type { IncomingMessage } from "node:http";
 import proxyaddr from "proxy-addr";
 
@@ -46,5 +47,17 @@ export function trustedProxies(): (address: string, index: number) => boolean {
 }
 
 export function clientAddress(req: IncomingMessage): string {
-  return proxyaddr(req, trustedProxies());
+  return networkKey(proxyaddr(req, trustedProxies()));
+}
+export function networkKey(ip: string): string {
+  if (isIP(ip) !== 6) return ip;
+  const canonical = new URL(`http://[${ip.split('%')[0]}]/`).hostname.slice(1, -1);
+  const [left, right] = canonical.split('::');
+  const prefix = left ? left.split(':') : [];
+  const suffix = right ? right.split(':') : [];
+  const words = [...prefix, ...Array(8 - prefix.length - suffix.length).fill('0'), ...suffix];
+  if (words.slice(0, 6).join(':') === '0:0:0:0:0:ffff') {
+    return words.slice(6).flatMap(word => [parseInt(word, 16) >> 8, parseInt(word, 16) & 255]).join('.');
+  }
+  return words.slice(0, 4).join(':') + '::/64';
 }

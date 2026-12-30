@@ -123,3 +123,21 @@ describe("strict tool schemas", () => {
     for (const [name, args] of cases) expect(validateToolArguments(name, args).ok, String(args)).toBe(false);
   });
 });
+
+describe("ingress fairness", () => {
+  it("groups IPv6 by network and preserves independent staff and login budgets", async () => {
+    const { ingressGuard } = await import("./ingress");
+    const guard = ingressGuard();
+    function admit(ip: string, path = "/unknown", staff?: object) {
+      const next = vi.fn();
+      guard({ method: "GET", socket: { remoteAddress: ip }, headers: {}, path } as any,
+        { locals: { staff }, setHeader() {}, status() { return this; }, json() {} } as any, next);
+      return next.mock.calls.length === 1;
+    }
+    for (let i = 0; i < 60; i++) expect(admit("2001:db8::1")).toBe(true);
+    expect(admit("2001:0db8:0:0:ffff::1")).toBe(false);
+    expect(admit("2001:db8:0:1::1")).toBe(true);
+    expect(admit("2001:db8::2", "/auth")).toBe(true);
+    expect(admit("2001:db8::2", "/stats", { account: { username: "fixture" } })).toBe(true);
+  });
+});

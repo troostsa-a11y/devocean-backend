@@ -13,6 +13,7 @@
  *    event. If the room sold out in the meantime the deposit is auto-refunded.
  */
 
+import { asyncHandler } from '../security/async-handler';
 import express, { type Router, type RequestHandler } from 'express';
 import crypto from 'crypto';
 import { checkoutAttribution, purchaseQueueFields } from '../services/ga4-attribution';
@@ -70,13 +71,18 @@ interface StayInput {
   infants: number;
 }
 
+function count(value: unknown): number {
+  if (typeof value === 'string' && /^\d+$/.test(value)) value = Number(value);
+  return typeof value === 'number' && Number.isSafeInteger(value) ? value : NaN;
+}
+
 function parseStay(body: any): { value?: StayInput; error?: string } {
   const cfg = getBookingConfig();
   const checkIn = body?.checkIn;
   const checkOut = body?.checkOut;
-  const adults = Number.parseInt(body?.adults, 10);
-  const children = Number.parseInt(body?.children ?? 0, 10);
-  const infants = Number.parseInt(body?.infants ?? 0, 10);
+  const adults = count(body?.adults);
+  const children = count(body?.children ?? 0);
+  const infants = count(body?.infants ?? 0);
 
   if (!isValidDate(checkIn) || !isValidDate(checkOut)) {
     return { error: 'Invalid check-in/check-out date (expected YYYY-MM-DD)' };
@@ -174,15 +180,14 @@ export function createBookingRouter(deps: {
     }
   }
 
-  // Requests per minute. The service-wide budgets sit far above normal traffic and
-  // cap Beds24/Stripe work when requests come from many addresses.
-  const limiter = (perClient: number, global: number) =>
-    publicRateLimit(BOOKING_CLIENT_HEADER, { perClient, global });
-  const availabilityLimiter = limiter(30, 300);
-  const quoteLimiter = limiter(40, 400);       // debounced live cart
-  const checkoutLimiter = limiter(10, 60);
-  const calendarLimiter = limiter(20, 200);
-  const nearestAvailLimiter = limiter(6, 60);  // each call scans one calendar window
+  // Fairness per network; independent in-flight pools below keep searches
+  // from consuming checkout, result or webhook capacity.
+  const limiter = (perClient: number) => publicRateLimit(BOOKING_CLIENT_HEADER, { perClient });
+  const availabilityLimiter = limiter(30);
+  const quoteLimiter = limiter(40);       // debounced live cart
+  const checkoutLimiter = limiter(10);
+  const calendarLimiter = limiter(20);
+  const nearestAvailLimiter = limiter(6);  // each call scans one calendar window
 
   function guardConfigured(res: any): boolean {
     if (!isBookingConfigured()) {
@@ -242,7 +247,7 @@ export function createBookingRouter(deps: {
   // Lets trusted scripts (e.g. WebsiteProject/deploy.sh post-deploy smoke
   // check) send an ops email through the same alert transport used for the
   // payment-no-booking alert, instead of failing only in a terminal.
-  router.post('/ops-alert', requireServiceKey, async (req, res) => {
+  router.post('/ops-alert', requireServiceKey, asyncHandler(async (req, res) => {
     const subject = typeof req.body?.subject === 'string' ? req.body.subject.trim() : '';
     const rawLines = Array.isArray(req.body?.lines) ? req.body.lines : [];
     const lines = rawLines
@@ -254,7 +259,7 @@ export function createBookingRouter(deps: {
     }
     await sendBookingAlert(subject.slice(0, 200), lines);
     res.json({ ok: true, delivered: !!alertTransporter });
-  });
+  }));
 
   // ─── Public config (deposit %, cancellation policy) ───────────────────────
   router.get('/config', requireServiceKey, (_req, res) => {
@@ -268,7 +273,7 @@ export function createBookingRouter(deps: {
   });
 
   // ─── Diagnostic: raw Beds24 offer list vs our OFFER_PLANS (admin only) ────
-  router.get('/debug-offers', requireServiceKey, requireStaff, async (req, res) => {
+  router.get('/debug-offers', requireServiceKey, requireStaff, asyncHandler(async (req, res) => {
     const checkIn  = String(req.query.checkIn  || '2026-09-15');
     const checkOut = String(req.query.checkOut || '2026-09-18');
     try {
@@ -276,10 +281,10 @@ export function createBookingRouter(deps: {
     } catch (err: any) {
       res.status(502).json({ error: err.message });
     }
-  });
+  }));
 
   // ─── Diagnostic: raw Beds24 calendar data (admin only) ───────────────────
-  router.get('/debug-calendar', requireServiceKey, requireStaff, async (req, res) => {
+  router.get('/debug-calendar', requireServiceKey, requireStaff, asyncHandler(async (req, res) => {
     const start = String(req.query.start || '2026-08-20');
     const end   = String(req.query.end   || '2026-08-25');
     try {
@@ -288,10 +293,10 @@ export function createBookingRouter(deps: {
     } catch (err: any) {
       res.status(502).json({ error: err.message });
     }
-  });
+  }));
 
   // ─── Availability + quote ──────────────────────────────────────────────────
-  router.post('/availability', requireServiceKey, availabilityLimiter, async (req, res) => {
+  router.post('/availability', requireServiceKey, availabilityLimiter, asyncHandler(async (req, res) => {
     if (!guardConfigured(res)) return;
     const parsed = parseStay(req.body);
     if (parsed.error || !parsed.value) return res.status(400).json({ error: parsed.error });
@@ -353,12 +358,12 @@ export function createBookingRouter(deps: {
       console.error(`[BOOKING] availability error ${tag} (${Date.now() - t0}ms):`, err.message);
       res.status(status).json({ error: 'Could not load availability. Please try again.' });
     }
-  });
+  }, 12));
 
   // ─── Nearest available date search ─────────────────────────────────────────
   // Used by the book-direct page to show the earliest bookable window for a
   // room that is sold-out for the guest's requested dates.
-  router.post('/nearest-available', requireServiceKey, nearestAvailLimiter, async (req, res) => {
+  router.post('/nearest-available', requireServiceKey, nearestAvailLimiter, asyncHandler(async (req, res) => {
     if (!guardConfigured(res)) return;
     const { roomId, fromDate, nights, adults, children, infants } = req.body || {};
 
@@ -368,13 +373,17 @@ export function createBookingRouter(deps: {
     if (!fromDate || typeof fromDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(fromDate)) {
       return res.status(400).json({ error: 'fromDate is required (YYYY-MM-DD)' });
     }
-    const nightsN = Number(nights);
+    const nightsN = count(nights);
     if (!Number.isInteger(nightsN) || nightsN < 1 || nightsN > 365) {
       return res.status(400).json({ error: 'nights must be between 1 and 365' });
     }
-    const adultsN = Math.max(1, Number(adults) || 1);
-    const childrenN = Math.max(0, Number(children) || 0);
-    const infantsN = Math.max(0, Number(infants) || 0);
+    const adultsN = count(adults ?? 1);
+    const childrenN = count(children ?? 0);
+    const infantsN = count(infants ?? 0);
+    const total = adultsN + childrenN + infantsN;
+    if (!Number.isFinite(total) || adultsN < 1 || childrenN < 0 || infantsN < 0 || total > getBookingConfig().maxGuests) {
+      return res.status(400).json({ error: 'Invalid guest counts' });
+    }
 
     const t0 = Date.now();
     const tag = `room:${roomId} from:${fromDate} nights:${nightsN} adults:${adultsN}`;
@@ -394,12 +403,12 @@ export function createBookingRouter(deps: {
       console.error(`[BOOKING] nearest-available error ${tag} (${Date.now() - t0}ms):`, err.message);
       res.status(status).json({ error: 'Could not search for availability. Please try again.' });
     }
-  });
+  }, 4));
 
   // ─── Live cart quote (per-type cart → combined price/deposit) ──────────────
   // Drives the debounced cart preview on /book-direct. Recomputes everything
   // server-side from fresh Beds24 offers; never trusts client amounts.
-  router.post('/quote', requireServiceKey, quoteLimiter, async (req, res) => {
+  router.post('/quote', requireServiceKey, quoteLimiter, asyncHandler(async (req, res) => {
     if (!guardConfigured(res)) return;
     const parsed = parseStay(req.body);
     if (parsed.error || !parsed.value) return res.status(400).json({ error: parsed.error });
@@ -447,14 +456,14 @@ export function createBookingRouter(deps: {
         code: isCart || err instanceof PaymentQuoteError ? err.code : undefined,
       });
     }
-  });
+  }, 12));
 
   // ─── Per-date price calendar (drives the picker's rate-tier colouring) ─────
   // Only needs Beds24 (no db/Stripe), so it is not behind guardConfigured; an
   // unconfigured Beds24 surfaces as a 503 via Beds24Error.
-  router.get('/calendar', requireServiceKey, calendarLimiter, async (req, res) => {
-    const startRaw = String(req.query.startDate || '');
-    const endRaw = String(req.query.endDate || '');
+  router.get('/calendar', requireServiceKey, calendarLimiter, asyncHandler(async (req, res) => {
+    const startRaw = req.query.startDate;
+    const endRaw = req.query.endDate;
     if (!isValidDate(startRaw) || !isValidDate(endRaw)) {
       return res.status(400).json({ error: 'Invalid startDate/endDate (expected YYYY-MM-DD)' });
     }
@@ -478,10 +487,10 @@ export function createBookingRouter(deps: {
       console.error(`[BOOKING] calendar error ${startDate}→${endDate} (${Date.now() - t0}ms):`, err.message);
       res.status(status).json({ error: 'Could not load the rate calendar.' });
     }
-  });
+  }, 6));
 
   // ─── Create Stripe checkout session ──────────────────────────────────────
-  router.post('/checkout', requireServiceKey, checkoutLimiter, async (req, res) => {
+  router.post('/checkout', requireServiceKey, checkoutLimiter, asyncHandler(async (req, res) => {
     if (!guardConfigured(res)) return;
     const parsed = parseStay(req.body);
     if (parsed.error || !parsed.value) return res.status(400).json({ error: parsed.error });
@@ -491,6 +500,7 @@ export function createBookingRouter(deps: {
     // to a single-room `roomId`/`offerId` for backward compatibility.
     let cartLines = req.body?.rooms;
     if (!Array.isArray(cartLines) || cartLines.length === 0) {
+      if (typeof req.body?.roomId !== 'string') return res.status(400).json({ error: 'Invalid room' });
       const roomId = String(req.body?.roomId || '').trim();
       cartLines = roomId ? [{ roomId, offerId: req.body?.offerId ?? null, qty: 1 }] : [];
     }
@@ -503,6 +513,12 @@ export function createBookingRouter(deps: {
         : {};
 
     const guest = req.body?.guest || {};
+    if (typeof guest !== 'object' || Array.isArray(guest) ||
+        ['firstName', 'lastName', 'email', 'phone', 'country', 'postalCode', 'language'].some(
+          key => guest[key] !== undefined && typeof guest[key] !== 'string') ||
+        Object.values(bedPreferences).some(value => typeof value !== 'string')) {
+      return res.status(400).json({ error: 'Invalid checkout details' });
+    }
     const firstName = String(guest.firstName || '').trim().slice(0, 80);
     const lastName = String(guest.lastName || '').trim().slice(0, 80);
     const email = String(guest.email || '').trim().slice(0, 120);
@@ -625,10 +641,10 @@ export function createBookingRouter(deps: {
         code: isCart || err instanceof PaymentQuoteError ? err.code : undefined,
       });
     }
-  });
+  }, 8));
 
   // ─── Stripe webhook (raw body, signature-verified) ────────────────────────
-  router.post('/webhook', async (req, res) => {
+  router.post('/webhook', asyncHandler(async (req, res) => {
     const cfg = getBookingConfig();
     let event;
     try {
@@ -1027,12 +1043,16 @@ export function createBookingRouter(deps: {
         await db.updateDirectBooking(record.sessionRef, { paymentStatus: 'failed', status: 'failed' });
       }
     }
-  });
+  }));
 
   // ─── Result lookup for the confirmation page ─────────────────────────────
-  router.get('/result/:sessionRef', requireServiceKey, async (req, res) => {
+  router.get('/result/:sessionRef', requireServiceKey, limiter(60), asyncHandler(async (req, res) => {
     if (!db) return res.status(503).json({ error: 'Booking storage is not available.' });
-    const record = await db.getDirectBookingByRef(String(req.params.sessionRef));
+    const ref = req.params.sessionRef;
+    if (typeof ref !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(ref)) {
+      return res.status(400).json({ error: 'Invalid booking reference' });
+    }
+    const record = await db.getDirectBookingByRef(ref);
     if (!record) return res.status(404).json({ error: 'Booking not found' });
     res.json({
       status: record.status,
@@ -1069,7 +1089,7 @@ export function createBookingRouter(deps: {
           }))
         : null,
     });
-  });
+  }, 12));
 
   return router;
 }

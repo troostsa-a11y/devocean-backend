@@ -1,8 +1,7 @@
 import type { RequestHandler } from "express";
 import { adminAuth, staffOf } from "../middleware/adminAuth";
-import { conversationAuth, limitCreation, limitAi } from "./conversations";
+import { conversationAuth } from "./conversations";
 import { originAllowed } from "./origins";
-import { guardAiWork } from "./aiWork";
 
 // Also mounted before body parsing: an unauthenticated caller must not be
 // able to make Express buffer/decode a multi-megabyte audio request.
@@ -21,15 +20,9 @@ export const openaiAccess: RequestHandler = (req, res, next) => {
       res.status(403).json({ error: "Widget origin not allowed" });
       return;
     }
-    if (creation) { void limitCreation(req, res, complete); return; }
+    if (creation) { complete(); return; }
     req.params.id = path.split("/")[2];
-    void conversationAuth(req, res, (err) => {
-      if (err) { next(err); return; }
-      void limitAi(req, res, (limitError) => {
-        if (limitError) { next(limitError); return; }
-        void guardAiWork(req, res, complete);
-      });
-    });
+    void conversationAuth(req, res, complete);
     return;
   }
   // Exact public allow-list: adding a /realtime/* handler never makes it

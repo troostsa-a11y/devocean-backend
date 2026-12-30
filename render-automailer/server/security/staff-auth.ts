@@ -1,3 +1,4 @@
+import { asyncHandler } from './async-handler';
 import express, { type Request, type RequestHandler, type Response, type Router } from 'express';
 import type { StaffSessionStore } from '../services/staff-session-store';
 import {
@@ -48,7 +49,7 @@ export function createStaffAuth(database: () => StaffSessionStore | null | undef
     return { account, tokenHash, verifiedAgeSeconds: session.verifiedAgeSeconds };
   }
 
-  const requireStaff: RequestHandler = async (req, res, next) => {
+  const requireStaff: RequestHandler = asyncHandler(async (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     try {
       const session = await currentSession(req);
@@ -64,7 +65,7 @@ export function createStaffAuth(database: () => StaffSessionStore | null | undef
       return;
     }
     next();
-  };
+  });
 
   /** Use after requireStaff on routes that expose bulk PII, money or guest mail. */
   const requireRecentVerification: RequestHandler = (_req, res, next) => {
@@ -78,7 +79,7 @@ export function createStaffAuth(database: () => StaffSessionStore | null | undef
   const router: Router = express.Router();
   router.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 
-  router.post('/login', async (req, res) => {
+  router.post('/login', asyncHandler(async (req, res) => {
     try {
       const accounts = loadStaffAccounts();
       const username = normalizeUsername(req.body?.username);
@@ -100,13 +101,13 @@ export function createStaffAuth(database: () => StaffSessionStore | null | undef
       res.set('Set-Cookie', sessionCookie(token));
       res.json({ username });
     } catch (error) { fail(res, error); }
-  });
+  }));
 
   router.get('/', requireStaff, (_req, res) => {
     res.json({ username: res.locals.staff.account.username });
   });
 
-  router.post('/verify', requireStaff, async (req, res) => {
+  router.post('/verify', requireStaff, asyncHandler(async (req, res) => {
     try {
       const { account, tokenHash } = res.locals.staff;
       if (!await store().consume([{ key: `verify:${account.username}`, max: 10, seconds: WINDOW }])) { tooMany(res); return; }
@@ -118,16 +119,16 @@ export function createStaffAuth(database: () => StaffSessionStore | null | undef
       await store().markVerified(tokenHash);
       res.json({ ok: true });
     } catch (error) { fail(res, error); }
-  });
+  }));
 
-  router.post('/logout', async (req, res) => {
+  router.post('/logout', asyncHandler(async (req, res) => {
     try {
       const token = readSessionToken(req.headers.cookie);
       if (token) await store().revoke(hashToken(token));
       res.set('Set-Cookie', sessionCookie('', 0));
       res.json({ ok: true });
     } catch (error) { fail(res, error); }
-  });
+  }));
 
   return { requireStaff, requireRecentVerification, router };
 }

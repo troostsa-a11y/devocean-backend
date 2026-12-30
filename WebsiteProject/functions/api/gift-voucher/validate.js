@@ -1,3 +1,4 @@
+import { edgeLimit } from '../../_lib/booking-admission.js';
 /**
  * Cloudflare Pages Function — GET /api/gift-voucher/validate?code=...
  * Validates a gift voucher code and returns its remaining balance.
@@ -6,6 +7,8 @@
 
 export async function onRequestGet(context) {
   const { request, env } = context;
+  const denied = edgeLimit(request, 'gift-voucher/validate', 10);
+  if (denied) return denied;
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 

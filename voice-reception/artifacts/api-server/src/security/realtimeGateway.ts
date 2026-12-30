@@ -12,8 +12,9 @@ export function attachRealtimeGateway(server: Server): WebSocketServer {
     handleProtocols: (protocols) => protocols.has("marin-v1") ? "marin-v1" : false,
   });
   const attempts = new Map<string, { count: number; until: number }>();
+  const checking = new Map<string, number>();
   let pending = 0;
-  let total = { count: 0, until: 0 };
+  let sweep = 0;
   server.on("upgrade", async (req, socket, head) => {
     socket.on("error", () => {});
     const reject = (status: number) => {
@@ -32,19 +33,20 @@ export function attachRealtimeGateway(server: Server): WebSocketServer {
       !/^[A-Za-z0-9+/]{22}==$/.test(req.headers["sec-websocket-key"] ?? "") ||
       req.headers["sec-websocket-version"] !== "13") { reject(400); return; }
     const now = Date.now();
-    if (total.until <= now) {
-      total = { count: 0, until: now + 60_000 };
+    if (sweep <= now) {
+      sweep = now + 60_000;
       for (const [key, entry] of attempts) if (entry.until <= now) attempts.delete(key);
     }
     const ip = clientAddress(req);
     const key = hashSecret(ip);
     let entry = attempts.get(key);
     if (entry && entry.until <= now) { attempts.delete(key); entry = undefined; }
-    if (!entry && attempts.size < 1000) {
+    if (!entry) {
+      if (attempts.size >= 10000) attempts.delete(attempts.keys().next().value!);
       entry = { count: 0, until: now + 60_000 };
       attempts.set(key, entry);
     }
-    if (!entry || ++entry.count > 12 || ++total.count > 60 || pending >= 16) { reject(429); return; }
+    if (++entry.count > 12) { reject(429); return; }
     const protocols = req.headers["sec-websocket-protocol"]?.split(",").map((value) => value.trim()) ?? [];
     const credential = protocols.find((value) => /^conversation\.[A-Za-z0-9_-]{43}$/.test(value));
     const publicId = url.searchParams.get("conversationId") ?? "";
@@ -57,15 +59,25 @@ export function attachRealtimeGateway(server: Server): WebSocketServer {
       reject(400); return;
     }
     // Credentials go in a subprotocol, never a URL or logged query string.
-    pending++;
+    // Bound credential lookups per network. Only verified guests can take
+    // a shared upgrade slot, and only while setting up the relay.
+    const active = checking.get(key) ?? 0;
+    if (active >= 2) { reject(429); return; }
+    checking.set(key, active + 1);
+    let admitted = false;
+    let cancel: (() => Promise<void>) | undefined;
     let release: (() => Promise<void>) | undefined;
     const timer = setTimeout(() => socket.destroy(), 10_000);
     try {
       const conversationId = await authorizeConversation(publicId, credential.slice("conversation.".length));
       if (!conversationId) { reject(401); return; }
       if (socket.destroyed) return;
-      await consumeLimits(aiLimits(ip, conversationId, "realtime"));
-      release = await acquireWork(ip, conversationId, REALTIME_DURATION_MS);
+      if (pending >= 16) { reject(429); return; }
+      pending++;
+      admitted = true;
+      release = await acquireWork(ip, conversationId, REALTIME_DURATION_MS, true);
+      if (socket.destroyed) { await release(); return; }
+      cancel = await consumeLimits(aiLimits(ip, conversationId, "realtime"));
       if (socket.destroyed) { await release(); return; }
       const releaseWork = release;
       let upgraded = false;
@@ -74,7 +86,7 @@ export function attachRealtimeGateway(server: Server): WebSocketServer {
         clearTimeout(timer);
         ws.on("error", () => {}); // Oversized/malformed frames must not crash Node.
         ws.once("close", () => { void releaseWork().catch(() => {}); });
-        handleRealtimeWs(ws, lang, currency, { conversationId, ip });
+        handleRealtimeWs(ws, lang, currency, { conversationId, ip }, () => { cancel = undefined; });
       });
       // Without verifyClient the callback runs synchronously, so a missing call means
       // ws refused the handshake and no close event will ever release the lease.
@@ -84,7 +96,11 @@ export function attachRealtimeGateway(server: Server): WebSocketServer {
       reject(err instanceof AbuseLimitError ? 429 : 503);
     } finally {
       clearTimeout(timer);
-      pending--;
+      if (admitted) pending--;
+      const remaining = checking.get(key)! - 1;
+      if (remaining) checking.set(key, remaining);
+      else checking.delete(key);
+      await cancel?.().catch(() => console.error("Realtime quota cancellation failed"));
     }
   });
   return wss;

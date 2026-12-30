@@ -1,3 +1,4 @@
+import { asyncHandler } from './server/security/async-handler';
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
@@ -20,6 +21,10 @@ import { csvRow } from './server/utils/csv';
  * DEVOCEAN Lodge Email Automation Server
  * Automatically processes Beds24 booking notifications and sends scheduled emails
  */
+
+process.on('unhandledRejection', reason => {
+  console.error('Unhandled background rejection', reason instanceof Error ? reason.name : 'unknown');
+});
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -188,10 +193,10 @@ const { requireRecentVerification } = staffAuth;
 app.use('/api/admin/session', requireServiceKey, staffAuth.router);
 app.use('/api/admin', requireServiceKey, staffAuth.requireStaff);
 
-app.post('/api/inquiry/reserve', requireServiceKey, createInquiryQuotaHandler(() => guestDb));
+app.post('/api/inquiry/reserve', requireServiceKey, asyncHandler(createInquiryQuotaHandler(() => guestDb), 12));
 
 // Admin: Create a manual booking and schedule all emails
-app.post('/api/admin/booking', async (req, res) => {
+app.post('/api/admin/booking', asyncHandler(async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -251,10 +256,10 @@ app.post('/api/admin/booking', async (req, res) => {
       message: error.message,
     });
   }
-});
+}));
 
 // Admin: Cancel a booking by group reference
-app.post('/api/admin/cancel', requireRecentVerification, async (req, res) => {
+app.post('/api/admin/cancel', requireRecentVerification, asyncHandler(async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -291,10 +296,10 @@ app.post('/api/admin/cancel', requireRecentVerification, async (req, res) => {
       message: error.message,
     });
   }
-});
+}));
 
 // Admin: Modify booking dates and resend post-booking confirmation
-app.post('/api/admin/modify-dates', async (req, res) => {
+app.post('/api/admin/modify-dates', asyncHandler(async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -337,10 +342,10 @@ app.post('/api/admin/modify-dates', async (req, res) => {
       message: error.message,
     });
   }
-});
+}));
 
 // Admin: Update guest email for a booking
-app.post('/api/admin/update-email', async (req, res) => {
+app.post('/api/admin/update-email', asyncHandler(async (req, res) => {
   if (!emailService) {
     return res.status(503).json({ error: 'Email automation service not initialized' });
   }
@@ -403,15 +408,15 @@ app.post('/api/admin/update-email', async (req, res) => {
       message: error.message,
     });
   }
-});
+}));
 
 // GA4 attribution session storage — called by Cloudflare Pages Function when
 // visitor clicks "Book Now", storing their GA4 client_id for later matching.
 app.post(
   '/api/track-session',
   requireServiceKey,
-  publicRateLimit(BOOKING_CLIENT_HEADER, { perClient: 20, global: 300 }),
-  createTrackSessionHandler(() => guestDb),
+  publicRateLimit(BOOKING_CLIENT_HEADER, { perClient: 20 }),
+  asyncHandler(createTrackSessionHandler(() => guestDb), 12),
 );
 
 const SESSION_CLEANUP_MS = 15 * 60 * 1000;
@@ -421,7 +426,7 @@ setInterval(() => {
 }, SESSION_CLEANUP_MS).unref();
 
 // Manual email check endpoint (admin only)
-app.post('/api/admin/check-emails', async (req, res) => {
+app.post('/api/admin/check-emails', asyncHandler(async (req, res) => {
   if (!emailService) {
     return res.status(503).json({
       error: 'Email automation service not initialized',
@@ -443,7 +448,7 @@ app.post('/api/admin/check-emails', async (req, res) => {
       message: error.message,
     });
   }
-});
+}));
 
 // API documentation endpoint
 app.get('/', (req, res) => {
@@ -526,7 +531,7 @@ app.get('/', (req, res) => {
 // ─── Guest CRM Routes ──────────────────────────────────────────────────────────
 
 // POST /api/admin/guests/import  — bulk upsert
-app.post('/api/admin/guests/import', async (req: any, res: any) => {
+app.post('/api/admin/guests/import', asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const { records } = req.body as { records: any[] };
@@ -546,10 +551,10 @@ app.post('/api/admin/guests/import', async (req: any, res: any) => {
     console.error('Guest import error:', err);
     res.status(500).json({ error: err.message });
   }
-});
+}));
 
 // GET /api/admin/guests  — paginated list
-app.get('/api/admin/guests', async (req: any, res: any) => {
+app.get('/api/admin/guests', asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const { page, limit, subscribed, source, search, country } = req.query;
@@ -570,10 +575,10 @@ app.get('/api/admin/guests', async (req: any, res: any) => {
       detail: pg.message !== err.message ? pg.message : (pg.detail ?? pg.code ?? undefined),
     });
   }
-});
+}));
 
 // GET /api/admin/guests/export/google  — Google Customer Match CSV
-app.get('/api/admin/guests/export/google', requireRecentVerification, async (req: any, res: any) => {
+app.get('/api/admin/guests/export/google', requireRecentVerification, asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const contacts = await guestDb.getSubscribedGuests();
@@ -587,10 +592,10 @@ app.get('/api/admin/guests/export/google', requireRecentVerification, async (req
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
-});
+}));
 
 // POST /api/admin/guests/broadcast  — send marketing email to all subscribers
-app.post('/api/admin/guests/broadcast', requireRecentVerification, async (req: any, res: any) => {
+app.post('/api/admin/guests/broadcast', requireRecentVerification, asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
 
   const { subject, html, testEmail } = req.body as { subject: string; html: string; testEmail?: string };
@@ -657,10 +662,10 @@ app.post('/api/admin/guests/broadcast', requireRecentVerification, async (req: a
     }
     console.log(`📧 Broadcast complete: ${sent} sent, ${failed} failed out of ${total}`);
   })();
-});
+}));
 
 // GET /unsubscribe/:token  — public, one-click unsubscribe
-app.get('/unsubscribe/:token', async (req: any, res: any) => {
+app.get('/unsubscribe/:token', asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).send('<h2>Service unavailable</h2>');
   const { token } = req.params;
   try {
@@ -672,10 +677,10 @@ app.get('/unsubscribe/:token', async (req: any, res: any) => {
   } catch (err: any) {
     res.status(500).send('<h2>Error</h2>');
   }
-});
+}));
 
 // ─── Admin: discount codes (reusable phrase-discount codes for /book-direct) ─
-app.get('/api/admin/discount-codes', async (req: any, res: any) => {
+app.get('/api/admin/discount-codes', asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const codes = await guestDb.listDiscountCodes();
@@ -684,9 +689,9 @@ app.get('/api/admin/discount-codes', async (req: any, res: any) => {
     console.error('[ADMIN] list discount codes error:', err.message);
     res.status(500).json({ error: 'Could not load discount codes' });
   }
-});
+}));
 
-app.post('/api/admin/discount-codes', requireRecentVerification, async (req: any, res: any) => {
+app.post('/api/admin/discount-codes', requireRecentVerification, asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   const code = String(req.body?.code || '').trim();
   const type = req.body?.type;
@@ -718,9 +723,9 @@ app.post('/api/admin/discount-codes', requireRecentVerification, async (req: any
     console.error('[ADMIN] create discount code error:', err.message);
     res.status(500).json({ error: 'Could not save discount code' });
   }
-});
+}));
 
-app.post('/api/admin/discount-codes/:code/deactivate', async (req: any, res: any) => {
+app.post('/api/admin/discount-codes/:code/deactivate', asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const coupon = await guestDb.setDiscountCodeActive(req.params.code, false);
@@ -730,9 +735,9 @@ app.post('/api/admin/discount-codes/:code/deactivate', async (req: any, res: any
     console.error('[ADMIN] deactivate discount code error:', err.message);
     res.status(500).json({ error: 'Could not deactivate discount code' });
   }
-});
+}));
 
-app.post('/api/admin/discount-codes/:code/activate', requireRecentVerification, async (req: any, res: any) => {
+app.post('/api/admin/discount-codes/:code/activate', requireRecentVerification, asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const coupon = await guestDb.setDiscountCodeActive(req.params.code, true);
@@ -742,16 +747,16 @@ app.post('/api/admin/discount-codes/:code/activate', requireRecentVerification, 
     console.error('[ADMIN] activate discount code error:', err.message);
     res.status(500).json({ error: 'Could not activate discount code' });
   }
-});
+}));
 
 // ─── Gift voucher checkout (create Stripe session for purchaser) ──────────
-app.post('/api/gift-voucher/checkout', requireServiceKey, createVoucherCheckoutHandler({
+app.post('/api/gift-voucher/checkout', requireServiceKey, publicRateLimit(VOUCHER_CLIENT_HEADER, { perClient: 10 }), asyncHandler(createVoucherCheckoutHandler({
   database: () => guestDb,
   createSession: async (input) => {
     const { createGiftVoucherCheckoutSession } = await import('./server/services/stripe-booking');
     return createGiftVoucherCheckoutSession(input);
   },
-}));
+}), 8));
 
 // ─── Gift voucher confirm (poll after Stripe redirect) ───────────────────
 const reconcilePublicVoucher = createReconcileGuard(async (sessionId) => {
@@ -761,20 +766,20 @@ const reconcilePublicVoucher = createReconcileGuard(async (sessionId) => {
 app.get(
   '/api/gift-voucher/confirm/:sessionId',
   requireServiceKey,
-  publicRateLimit(VOUCHER_CLIENT_HEADER, { perClient: 20, global: 120 }),
-  createVoucherConfirmHandler({ database: () => guestDb, reconcile: reconcilePublicVoucher }),
+  publicRateLimit(VOUCHER_CLIENT_HEADER, { perClient: 20 }),
+  asyncHandler(createVoucherConfirmHandler({ database: () => guestDb, reconcile: reconcilePublicVoucher }), 8),
 );
 
 // ─── Gift voucher validate (from /book-direct voucher input) ─────────────
 app.get(
   '/api/gift-voucher/validate',
   requireServiceKey,
-  publicRateLimit(VOUCHER_CLIENT_HEADER, { perClient: 10, global: 120 }),
-  createVoucherValidateHandler(() => guestDb),
+  publicRateLimit(VOUCHER_CLIENT_HEADER, { perClient: 10 }),
+  asyncHandler(createVoucherValidateHandler(() => guestDb), 12),
 );
 
 // ─── Admin: list all gift vouchers ───────────────────────────────────────────
-app.get('/api/admin/gift-vouchers', requireRecentVerification, async (req: any, res: any) => {
+app.get('/api/admin/gift-vouchers', requireRecentVerification, asyncHandler(async (req: any, res: any) => {
   res.set('Cache-Control', 'no-store');
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
@@ -802,19 +807,17 @@ app.get('/api/admin/gift-vouchers', requireRecentVerification, async (req: any, 
     console.error('[ADMIN] list gift vouchers error:', err.message);
     res.status(500).json({ error: 'Could not load gift vouchers' });
   }
-});
-
-// Error handling
-app.use((err, req, res, next) => {
-  console.error('Server error:', err);
-  res.status(500).json({
-    error: 'Internal server error',
-    message: err.message,
-  });
-});
+}));
 
 // Native direct-booking API (availability/checkout/result + Stripe webhook)
 app.use('/api/booking', createBookingRouter({ db: guestDb, requireServiceKey, requireStaff: staffAuth.requireStaff, emailService }));
+
+app.use((err, req, res, next) => {
+  console.error('Request failed:', req.method, err?.name);
+  if (res.headersSent) return next(err);
+  const status = [400, 413, 415].includes(err?.status) ? err.status : 500;
+  res.status(status).json({ error: status === 500 ? 'Internal server error' : 'Invalid request body' });
+});
 
 // Start server
 app.listen(PORT, '0.0.0.0', () => {

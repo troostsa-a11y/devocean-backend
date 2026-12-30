@@ -1,3 +1,4 @@
+import { networkKey } from '../security/public-limits';
 import { createHash } from 'node:crypto';
 import type postgres from 'postgres';
 
@@ -6,10 +7,11 @@ const hash = (value: string) => createHash('sha512').update(value.trim().toLower
 // Hashed keys carry a format version so a future hash change cannot collide.
 export function inquiryBuckets(ip: string, email: string, operatorEmail?: string) {
   return [
-    { key: `v2:ip:${hash(ip)}`, limit: 3, seconds: 15 * 60 },
+    { key: `v2:ip:${hash(networkKey(ip))}`, limit: 3, seconds: 15 * 60 },
     { key: `v2:recipient:${hash(email)}`, limit: 3, seconds: 60 * 60 },
-    { key: 'global:hour', limit: 60, seconds: 60 * 60 },
-    { key: 'global:day', limit: 200, seconds: 24 * 60 * 60 },
+    { key: `v2:ip:day:${hash(networkKey(ip))}`, limit: 8, seconds: 86400 },
+    { key: 'global:hour', limit: 300, seconds: 60 * 60 },
+    { key: 'global:day', limit: 1000, seconds: 24 * 60 * 60 },
     ...(operatorEmail ? [{ key: `v2:operator:${hash(operatorEmail)}`, limit: 20, seconds: 60 * 60 }] : []),
   ];
 }

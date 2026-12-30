@@ -11,7 +11,7 @@
  */
 
 export async function onRequestGet(context) {
-  const { params, env } = context;
+  const { params, env, request } = context;
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
@@ -20,8 +20,8 @@ export async function onRequestGet(context) {
   }
 
   const ref = params.ref;
-  if (!ref || typeof ref !== 'string') {
-    return json({ error: 'Missing booking reference' }, 400);
+  if (typeof ref !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(ref)) {
+    return json({ error: 'Invalid booking reference' }, 400);
   }
 
   try {
@@ -29,7 +29,7 @@ export async function onRequestGet(context) {
       `${automailerUrl}/api/booking/result/${encodeURIComponent(ref)}`,
       {
         method: 'GET',
-        headers: { 'x-admin-key': serviceKey },
+        headers: { 'x-admin-key': serviceKey, 'x-booking-client-ip': request.headers.get('CF-Connecting-IP') || 'unknown' },
       },
     );
     const data = await upstream.text();

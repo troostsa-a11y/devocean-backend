@@ -360,7 +360,7 @@ export function useRealtimeSession({
     } catch (err) {
       if (attempt !== attemptRef.current) return;
       const msg = err instanceof GuestApiError && err.status === 429
-        ? `[voice_rate_limited] ${err.message}` : voiceFailure(err, stage);
+        ? `[voice_rate_limited] ${err.message}` : err instanceof GuestApiError ? `[voice_service_error] ${err.message}` : voiceFailure(err, stage);
       cbRef.current.onError?.(msg);
       disconnect();
       setError(msg);

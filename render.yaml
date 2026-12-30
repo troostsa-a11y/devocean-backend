@@ -70,6 +70,11 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # Invisible Turnstile widget for the receptionist iframe host.
+      - key: TURNSTILE_SITE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
       # Only private reverse-proxy peers may supply forwarded client addresses.
       # Do not use `true`, a hop count, or 0.0.0.0/0 for proxy trust.
       - key: RECEPTION_TRUSTED_PROXIES

@@ -1,3 +1,4 @@
+import { edgeLimit, invalidBooking } from '../../_lib/booking-admission.js';
 /**
  * Cloudflare Pages Function — POST /api/booking/availability
  *
@@ -14,6 +15,8 @@
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const denied = edgeLimit(request, 'booking/availability', 30);
+  if (denied) return denied;
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
@@ -27,6 +30,8 @@ export async function onRequestPost(context) {
   } catch {
     return json({ error: 'Invalid JSON' }, 400);
   }
+  const invalid = invalidBooking(body);
+  if (invalid) return invalid;
 
   // 25 s timeout — CF Pages Functions have a 30 s wall-clock limit.
   // Without this, a slow Beds24 response kills the Worker before the catch

@@ -92,6 +92,14 @@ const request = (path: string, body?: unknown, headers: Record<string, string> =
     body: method === "GET" ? undefined : JSON.stringify(body ?? {}) });
 
 beforeAll(async () => {
+  vi.stubEnv("TURNSTILE_SECRET_KEY", "test-secret");
+  vi.stubEnv("TURNSTILE_SITE_KEY", "test-site");
+  const localFetch = globalThis.fetch;
+  vi.stubGlobal("fetch", (input: string, init: RequestInit) => {
+    if (input !== "https://challenges.cloudflare.com/turnstile/v0/siteverify") return localFetch(input, init);
+    const token = (init.body as URLSearchParams).get("response");
+    return Promise.resolve(Response.json({ success: true, hostname: token === "valid" ? "devoceanlodge.com" : "invalid.test", action: "guest_conversation" }));
+  });
   vi.stubEnv("STAFF_ACCOUNTS", JSON.stringify([staffAccount]));
   vi.stubEnv("ADMIN_API_KEY", "retired-static-secret");
   server = createServer(app);
@@ -101,7 +109,7 @@ beforeAll(async () => {
 afterAll(async () => {
   server.closeAllConnections();
   await new Promise<void>((resolve) => server.close(() => resolve()));
-  vi.unstubAllEnvs();
+  vi.unstubAllEnvs(); vi.unstubAllGlobals();
 });
 beforeEach(() => {
   vi.clearAllMocks();
@@ -163,7 +171,7 @@ describe("conversation authorization before history, mutation and AI", () => {
     expect((await request("/api/openai/conversations/101", undefined, { "X-Conversation-Token": token }, "GET")).status).toBe(401);
   });
   it("returns a random capability once, storing only its hash", async () => {
-    const response = await request("/api/openai/conversations", { title: "New guest" });
+    const response = await request("/api/openai/conversations", { title: "New guest", turnstileToken: "valid" });
     expect(response.status).toBe(201);
     const body = await response.json() as { publicId: string; conversationToken: string; accessTokenHash?: string };
     expect(body.publicId).toMatch(/^[0-9a-f-]{36}$/);
@@ -199,15 +207,30 @@ describe("closed tool/session surfaces, CORS and request limits", () => {
     expect((await request(path, { audio: "A".repeat(3_200_000) }, { "X-Conversation-Token": token })).status).toBe(413);
     expect((await request(path, { audio: "AAAA" }, { "X-Conversation-Token": token })).status).toBe(400);
     expect((await request("/api/openai/conversations", {}, { "Content-Encoding": "gzip" })).status).toBe(415);
+    expect(state.quota).not.toHaveBeenCalled();
+    expect(state.work).not.toHaveBeenCalled();
     expect(state.voice).not.toHaveBeenCalled();
     expect(state.complete).not.toHaveBeenCalled();
   });
+  it("rejects missing or foreign proofs without consuming creation capacity", async () => {
+    for (const turnstileToken of [undefined, "foreign"]) {
+      expect((await request("/api/openai/conversations", { title: "Guest", turnstileToken })).status).toBe(403);
+    }
+    expect(state.quota).not.toHaveBeenCalled();
+    expect(state.inserts).toBe(0);
+  });
+  it("does not charge AI for a busy lease", async () => {
+    state.work.mockRejectedValueOnce(new AbuseLimitError());
+    const result = await request(`/api/openai/conversations/${publicId}/messages`, { content: "hello" }, { "X-Conversation-Token": token });
+    expect(result.status).toBe(429);
+    expect(state.quota).not.toHaveBeenCalled();
+  });
   it("fails closed when the shared limits or ownership store are unavailable", async () => {
     state.quota.mockRejectedValueOnce(new AbuseLimitError(120));
-    const limited = await request("/api/openai/conversations", { title: "X" });
+    const limited = await request("/api/openai/conversations", { title: "X", turnstileToken: "valid" });
     expect(limited.status).toBe(429); expect(limited.headers.get("retry-after")).toBe("120");
     state.quota.mockRejectedValueOnce(new Error("store unavailable"));
-    expect((await request("/api/openai/conversations", { title: "X" })).status).toBe(503);
+    expect((await request("/api/openai/conversations", { title: "X", turnstileToken: "valid" })).status).toBe(503);
     state.broken = true;
     expect((await request(`/api/openai/conversations/${publicId}/messages`, { content: "hello" }, { "X-Conversation-Token": token })).status).toBe(503);
     expect(state.complete).not.toHaveBeenCalled();

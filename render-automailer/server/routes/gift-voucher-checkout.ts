@@ -1,9 +1,10 @@
+import { trustedClient, VOUCHER_CLIENT_HEADER } from '../security/public-limits';
 import type { Request, Response } from 'express';
 
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_CUSTOMER_LIMIT = 5;
-const GLOBAL_LIMIT = 100;
-const MAX_KEYS = 2000;
+const GLOBAL_LIMIT = 1000;
+const MAX_KEYS = 2100;
 
 // Centralized here, not in a Pages isolate: all public edge requests share the
 // automailer process's limits. Counters are bounded and expire; rejected attempts
@@ -85,7 +86,7 @@ export function createVoucherCheckoutHandler(deps: CheckoutDependencies) {
     // This route MUST be mounted after requireServiceKey. Only the authenticated
     // Pages proxy supplies this dedicated header; missing identities share a
     // conservative bucket rather than bypassing limits.
-    const ip = req.get('x-voucher-client-ip') || 'unknown';
+    const ip = trustedClient(req, VOUCHER_CLIENT_HEADER);
     const retryAfter = limit(ip.slice(0, 64), purchaserEmail.trim());
     if (retryAfter) {
       res.set('Retry-After', String(retryAfter));

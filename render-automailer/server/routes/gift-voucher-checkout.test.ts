@@ -78,12 +78,12 @@ test('email limits are case-insensitive and survive changing IP addresses', asyn
 
 test('global limit caps requests even with rotating email and IP identities', async () => {
   const h = harness();
-  for (let i = 0; i < 100; i++) {
-    assert.equal((await h.request({ ...valid, purchaserEmail: `guest${i}@example.com` }, `192.0.2.${i}`)).statusCode, 200);
+  for (let i = 0; i < 1000; i++) {
+    assert.equal((await h.request({ ...valid, purchaserEmail: `guest${i}@example.com` }, `192.0.${Math.floor(i / 256)}.${i % 256}`)).statusCode, 200);
   }
   assert.equal((await h.request(valid, '198.51.100.1')).statusCode, 429);
-  assert.equal(h.sessions.length, 100);
-  assert.equal(h.rows.length, 100);
+  assert.equal(h.sessions.length, 1000);
+  assert.equal(h.rows.length, 1000);
 });
 
 test('missing proxy identity shares a limited bucket', async () => {

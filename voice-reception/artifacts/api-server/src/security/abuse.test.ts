@@ -67,6 +67,16 @@ describe("shared atomic quotas", () => {
     const rows = await state.db.select().from(schema.receptionAbuseBuckets);
     expect(rows).toHaveLength(1); expect(rows[0].key).toBe(hashSecret("z"));
   });
+  it("cancels an unused reservation once without crediting a newer window", async () => {
+    const limits = [{ key: "reserved", max: 1, windowMs: 60000 }];
+    const cancel = await consumeLimits(limits);
+    await cancel(); await cancel();
+    const late = await consumeLimits(limits);
+    await client.exec("UPDATE reception_abuse_buckets SET expires_at = now() - interval '1 second'");
+    await consumeLimits(limits);
+    await late();
+    await expect(consumeLimits(limits)).rejects.toBeInstanceOf(AbuseLimitError);
+  });
   it("resets expired buckets using the database clock", async () => {
     await consumeLimits([{ key: "expired", max: 1, windowMs: 60_000 }]);
     await client.exec("UPDATE reception_abuse_buckets SET expires_at = now() - interval '1 second'");
@@ -91,7 +101,8 @@ describe("shared atomic quotas", () => {
     expect(aiLimits("ip", 1, "text").every((limit) => limit.cost === 1)).toBe(true);
     expect(aiLimits("ip", 1, "voice").every((limit) => limit.cost === 2)).toBe(true);
     expect(aiLimits("ip", 1, "realtime").every((limit) => limit.cost === 10)).toBe(true);
-    for (const limits of [creationLimits("ip"), loginLimits("ip"), toolLimits("ip", 1), enquiryLimits("ip", 1)]) {
+    expect(loginLimits("ip").map(limit => limit.key)).toEqual(["login:ip:ip"]);
+    for (const limits of [creationLimits("ip"), toolLimits("ip", 1), enquiryLimits("ip", 1)]) {
       expect(limits.some((limit) => limit.key.includes(":global"))).toBe(true);
       expect(limits.every((limit) => limit.max > 0 && limit.windowMs > 0)).toBe(true);
     }
@@ -99,6 +110,11 @@ describe("shared atomic quotas", () => {
 });
 
 describe("shared concurrency leases", () => {
+  it("keeps slots free for text when realtime is full", async () => {
+    for (let i = 1; i <= 4; i++) await acquireWork(`ip${i}`, i, 60000, true);
+    await expect(acquireWork("other", 5, 60000, true)).rejects.toBeInstanceOf(AbuseLimitError);
+    await acquireWork("other", 5, 60000);
+  });
   it("allows only one paid operation for a conversation and releases idempotently", async () => {
     const release = await acquireWork("198.51.100.1", 1, 60_000);
     await expect(acquireWork("198.51.100.2", 1, 60_000)).rejects.toBeInstanceOf(AbuseLimitError);

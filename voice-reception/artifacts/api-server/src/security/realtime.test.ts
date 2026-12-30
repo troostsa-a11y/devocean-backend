@@ -4,7 +4,7 @@ import { WebSocket, type WebSocketServer } from "ws";
 import { randomUUID } from "node:crypto";
 
 const state = vi.hoisted(() => ({
-  owner: vi.fn(), quota: vi.fn(), work: vi.fn(), release: vi.fn(), relay: vi.fn(),
+  owner: vi.fn(), cancel: vi.fn(), quota: vi.fn(), work: vi.fn(), release: vi.fn(), relay: vi.fn(),
 }));
 vi.mock("@workspace/db", async () => ({ ...await import("@workspace/db/schema"), db: {} }));
 vi.mock("./conversations", async (original) => ({
@@ -33,9 +33,11 @@ function connect(path = url, offered = protocols, origin = "https://devoceanlodg
 }
 beforeEach(async () => {
   vi.clearAllMocks();
-  state.owner.mockResolvedValue(101); state.quota.mockResolvedValue(undefined);
+  state.owner.mockResolvedValue(101); state.cancel.mockResolvedValue(undefined); state.quota.mockResolvedValue(state.cancel);
   state.release.mockResolvedValue(undefined); state.work.mockResolvedValue(state.release);
-  state.relay.mockImplementation((ws: WebSocket) => ws.send('{"type":"session.ready"}'));
+  state.relay.mockImplementation((ws: WebSocket, _lang, _currency, _context, dispatch) => {
+    dispatch(); ws.send('{"type":"session.ready"}');
+  });
   server = createServer();
   wss = attachRealtimeGateway(server);
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -67,6 +69,7 @@ describe("Realtime upgrade authorization before a paid relay", () => {
     expect(await connect()).toBe(429);
     state.work.mockRejectedValueOnce(new AbuseLimitError());
     expect(await connect()).toBe(429);
+    expect(state.quota).toHaveBeenCalledOnce();
     state.owner.mockRejectedValueOnce(new Error("database unavailable"));
     expect(await connect()).toBe(503);
     expect(state.relay).not.toHaveBeenCalled();
@@ -81,6 +84,7 @@ describe("Realtime upgrade authorization before a paid relay", () => {
     const closed = new Promise<void>((resolve) => ws.once("close", () => resolve()));
     ws.close(); await closed;
     expect(state.release).toHaveBeenCalled();
+    expect(state.cancel).not.toHaveBeenCalled();
   });
   it("rejects malformed handshakes before ownership, quota or a lease", async () => {
     const good = {
@@ -108,6 +112,7 @@ describe("Realtime upgrade authorization before a paid relay", () => {
     const ws = new WebSocket(url, protocols, { origin: "https://devoceanlodge.com" });
     ws.on("error", () => {});
     await vi.waitFor(() => expect(state.release).toHaveBeenCalledOnce());
+    expect(state.cancel).toHaveBeenCalledOnce();
     expect(state.relay).not.toHaveBeenCalled();
   });
   it("bounds client frame sizes without crashing the server", async () => {

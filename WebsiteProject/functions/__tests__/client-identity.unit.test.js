@@ -47,3 +47,14 @@ it('validates tracking input and takes the country only from Cloudflare', async 
     expect(result.options).toBeUndefined();
   }
 });
+
+it('rejects invalid booking counts before forwarding and keeps checkout capacity separate', async () => {
+  const headers = { 'CF-Connecting-IP': '198.51.100.42' };
+  const invalid = await send(availability, 'POST', headers, { adults: {} });
+  expect(invalid.response.status).toBe(400);
+  expect(invalid.options).toBeUndefined();
+  for (let i = 0; i < 6; i++) expect((await send(nearest, 'POST', headers)).response.status).toBe(200);
+  expect((await send(nearest, 'POST', headers)).response.status).toBe(429);
+  expect((await send(checkout, 'POST', headers)).response.status).toBe(200);
+  expect((await send(nearest, 'POST', { 'CF-Connecting-IP': '198.51.100.43' })).response.status).toBe(200);
+});

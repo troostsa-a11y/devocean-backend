@@ -39,11 +39,11 @@ class Client extends EventEmitter {
 }
 let client: Client, upstream: any;
 beforeEach(() => {
-  vi.useFakeTimers(); vi.stubEnv("OPENAI_API_KEY", "sk-synthetic-test");
+  vi.useFakeTimers(); vi.stubEnv("AI_INTEGRATIONS_OPENAI_API_KEY", "sk-synthetic-test");
   state.sockets.length = 0; vi.clearAllMocks();
   state.tool.mockResolvedValue('{"success":true}');
   client = new Client();
-  handleRealtimeWs(client as unknown as WebSocket, "en", "USD", { conversationId: 101, ip: "198.51.100.1" });
+  handleRealtimeWs(client as unknown as WebSocket, "en", "USD", { conversationId: 101, ip: "198.51.100.1" }, vi.fn());
   upstream = state.sockets[0]; upstream.emit("open");
 });
 afterEach(() => { if (client.readyState !== 3) client.close(); vi.useRealTimers(); vi.unstubAllEnvs(); });

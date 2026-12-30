@@ -1,3 +1,4 @@
+import { edgeLimit } from '../../_lib/booking-admission.js';
 /**
  * Cloudflare Pages Function — GET /api/booking/calendar?startDate&endDate
  *
@@ -14,12 +15,15 @@
 
 export async function onRequestGet(context) {
   const { request, env } = context;
+  const denied = edgeLimit(request, 'booking/calendar', 20);
+  if (denied) return denied;
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 
   if (!automailerUrl || !serviceKey) {
     return json({ error: 'Booking is not available right now.' }, 503);
   }
+
 
   const search = new URL(request.url).search; // includes leading "?" (or empty)
 

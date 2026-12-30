@@ -21,9 +21,10 @@ import { streamTextReply } from "../lib/textReply";
 import { lodgeTools, runTool } from "../beds24/tool";
 import { getLodgeToday } from "../beds24/dates";
 import { requireRecentVerification } from "../middleware/adminAuth";
+import { admitCreation } from "../security/verification";
 import { newConversationCredential } from "../security/conversations";
 import { clientAddress } from "../security/origins";
-import { boundedHistory } from "../security/aiWork";
+import { guardAiWork, boundedHistory } from "../security/aiWork";
 import { MAX_HISTORY_MESSAGES } from "../security/abuse";
 import { validateVoiceAudio } from "../security/audio";
 
@@ -344,6 +345,7 @@ router.post("/conversations", async (req, res) => {
     res.status(400).json({ error: "Invalid request body" });
     return;
   }
+  if (!await admitCreation(req, res)) return;
   const credential = newConversationCredential();
   const [created] = await withDbRetry(() =>
     db.insert(conversations).values({ title: parsed.data.title, accessTokenHash: credential.hash }).returning({
@@ -507,6 +509,8 @@ router.post("/conversations/:id/messages", async (req, res) => {
   const conversationId = res.locals.conversationId as number;
   const userContent = bodyParsed.data.content.trim();
 
+  const dispatch = await guardAiWork(req, res, "text");
+  if (!dispatch) return;
   // Save user message
   await withDbRetry(() =>
     db.insert(messages).values({
@@ -524,6 +528,7 @@ router.post("/conversations/:id/messages", async (req, res) => {
   const lang = bodyParsed.data.lang;
   const currency = bodyParsed.data.currency;
   const pageContext = bodyParsed.data.pageContext;
+  if (res.destroyed || res.writableEnded) return;
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Connection", "keep-alive");
@@ -531,6 +536,7 @@ router.post("/conversations/:id/messages", async (req, res) => {
   let fullResponse = "";
   const signal = res.locals.aiSignal as AbortSignal;
   const toolContext = { conversationId, ip: clientAddress(req), signal };
+  if (!dispatch()) return;
   try {
     await streamTextReply({
       model: TEXT_MODEL,
@@ -589,6 +595,8 @@ router.post("/conversations/:id/voice-messages", async (req, res) => {
     return;
   }
 
+  const dispatch = await guardAiWork(req, res, "voice");
+  if (!dispatch) return;
   let buffer: Buffer;
   let format: "wav" | "mp3";
   try {
@@ -614,6 +622,7 @@ router.post("/conversations/:id/voice-messages", async (req, res) => {
     content: m.content,
   }));
 
+  if (res.destroyed || res.writableEnded) return;
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Connection", "keep-alive");
@@ -626,6 +635,7 @@ router.post("/conversations/:id/voice-messages", async (req, res) => {
   let stream: AsyncIterable<{ type: "transcript" | "audio"; data: string }>;
   const signal = res.locals.aiSignal as AbortSignal;
   const toolContext = { conversationId, ip: clientAddress(req), signal };
+  if (!dispatch()) return;
   try {
     try {
       stream = await voiceChatStreamWithTools(

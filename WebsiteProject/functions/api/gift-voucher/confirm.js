@@ -1,3 +1,4 @@
+import { edgeLimit } from '../../_lib/booking-admission.js';
 /**
  * Cloudflare Pages Function — GET /api/gift-voucher/confirm?session_id=...
  * Fetches confirmed gift voucher details after a successful Stripe Checkout.
@@ -6,6 +7,8 @@
 
 export async function onRequestGet(context) {
   const { request, env } = context;
+  const denied = edgeLimit(request, 'gift-voucher/confirm', 20);
+  if (denied) return denied;
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 

@@ -1,3 +1,4 @@
+import { edgeLimit } from '../../_lib/booking-admission.js';
 /**
  * Cloudflare Pages Function — POST /api/gift-voucher/checkout
  * Proxies gift-voucher Stripe Checkout creation to the automailer.
@@ -6,6 +7,8 @@
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const denied = edgeLimit(request, 'gift-voucher/checkout', 10);
+  if (denied) return denied;
   const automailerUrl = env.AUTOMAILER_URL;
   const serviceKey = env.AUTOMAILER_SERVICE_KEY;
 

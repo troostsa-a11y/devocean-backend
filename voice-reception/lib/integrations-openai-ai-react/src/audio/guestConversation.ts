@@ -1,3 +1,5 @@
+import { guestProof } from "./turnstile";
+
 export interface GuestConversation {
   id: number;
   publicId: string;
@@ -21,11 +23,23 @@ export async function guestRequestError(response: Response): Promise<GuestApiErr
 }
 
 export async function createGuestConversation(title: string, signal?: AbortSignal): Promise<GuestConversation> {
+  const timeout = AbortSignal.timeout(20_000);
+  const verificationSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  let turnstileToken: string;
+  try {
+    const config = await fetch("/api/guest-verification", { signal: verificationSignal, credentials: "omit" });
+    if (!config.ok) throw await guestRequestError(config);
+    const { siteKey } = await config.json();
+    turnstileToken = await guestProof(siteKey, verificationSignal);
+  } catch (error) {
+    if (signal?.aborted || error instanceof GuestApiError) throw error;
+    throw new GuestApiError(503, "Guest verification unavailable. Please allow Cloudflare Turnstile and retry.");
+  }
   const response = await fetch("/api/openai/conversations", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "omit",
-    body: JSON.stringify({ title }),
+    body: JSON.stringify({ title, turnstileToken }),
     signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(10_000)]) : AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw await guestRequestError(response);
