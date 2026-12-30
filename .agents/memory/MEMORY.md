@@ -1,3 +1,4 @@
+- [Guest contact channels](guest-contact-channels.md) — direct guest email is available; Booking.com relay access expires after checkout.
 - [Lodge amenities](lodge-amenities.md) — high-speed Starlink Wi-Fi, free secure parking and massage terminology.
 - [Ponta do Ouro guest markets](guest-markets.md) — distinguish Western divers, visitors touring South Africa and regional NGO/embassy staff.
 - [Between-screens flash](between-screens-flash.md) — startTransition+Wouter custom hook keeps old route visible while lazy chunk loads; Suspense fallback = blank slate-50 div, no text
