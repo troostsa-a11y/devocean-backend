@@ -1,18 +1,28 @@
-// Store the referring URL when page loads (before any redirects)
-(function() {
-  // Check for return URL in query parameter first (most reliable)
-  const urlParams = new URLSearchParams(window.location.search);
-  const returnUrl = urlParams.get('return') || urlParams.get('returnUrl') || urlParams.get('back');
-
-  // Storage can throw in private/embedded browsers; a failure here must not
-  // stop the rest of this script (including markHeroHandoffSeen below).
+// Keep the absolute URL: even a same-origin pathname can start with //.
+function safeLegalReturn(value) {
+  if (!value) return '/';
   try {
-    if (returnUrl) {
-      sessionStorage.setItem('legalPageReferrer', returnUrl);
-    } else if (document.referrer && !sessionStorage.getItem('legalPageReferrer')) {
-      sessionStorage.setItem('legalPageReferrer', document.referrer);
+    const url = new URL(value, window.location.origin);
+    if ((url.protocol !== 'https:' && url.protocol !== 'http:') ||
+        url.origin !== window.location.origin) return '/';
+    if (url.searchParams.has('lang')) url.searchParams.delete('lang');
+    return url.href;
+  } catch (_) {
+    return '/';
+  }
+}
+
+// Keep a safe fallback for browsers that block session storage.
+const legalReturnFallback = (function() {
+  const params = new URLSearchParams(window.location.search);
+  const explicit = params.get('return') || params.get('returnUrl') || params.get('back');
+  const destination = safeLegalReturn(explicit || document.referrer);
+  try {
+    if (explicit || (document.referrer && !sessionStorage.getItem('legalPageReferrer'))) {
+      sessionStorage.setItem('legalPageReferrer', destination);
     }
   } catch (_) { }
+  return destination;
 })();
 
 // A visitor leaving a legal page for the homepage has already been using the
@@ -39,7 +49,6 @@ document.addEventListener('click', function(event) {
 // intro on the way back.
 markHeroHandoffSeen();
 
-// Smart back button that handles external referrers (like Hotelrunner)
 function smartBack() {
   // If opened as a new tab (noopener links pass ?newtab=1), close this tab
   const _sp = new URLSearchParams(window.location.search);
@@ -48,39 +57,13 @@ function smartBack() {
     return;
   }
 
-  // Try to get the stored referrer first (most reliable)
-  const storedReferrer = sessionStorage.getItem('legalPageReferrer');
-  const referrer = storedReferrer || document.referrer;
-  
-  // Clear the stored referrer after using it
-  if (storedReferrer) {
+  // Revalidate on use, including values saved by older versions of this script.
+  let destination = legalReturnFallback;
+  try {
+    destination = sessionStorage.getItem('legalPageReferrer') ?? destination;
     sessionStorage.removeItem('legalPageReferrer');
-  }
-  
-  // Clean-URL policy: never append ?lang= to internal navigation — the
-  // language is persisted in localStorage (site.lang) and picked up there.
-  function stripLangParam(url) {
-    try {
-      const urlObj = new URL(url, window.location.origin);
-      urlObj.searchParams.delete('lang');
-      return urlObj.toString();
-    } catch (_) {
-      return url;
-    }
-  }
-
-  // Check if there's browser history to go back to (internal navigation)
-  if (window.history.length > 1 && referrer && referrer.indexOf(window.location.host) !== -1) {
-    // Same-site navigation - go back to the clean referrer URL
-    window.location.href = stripLangParam(referrer);
-  } else if (referrer) {
-    // External referrer (like Hotelrunner) - redirect to referrer
-    window.location.href = referrer;
-  } else {
-    // No referrer - go to home page (language comes from stored preference)
-    markHeroHandoffSeen();
-    window.location.href = '/';
-  }
+  } catch (_) { }
+  window.location.href = safeLegalReturn(destination);
 }
 
 // Utility functions for copy link and mobile menu toggle
