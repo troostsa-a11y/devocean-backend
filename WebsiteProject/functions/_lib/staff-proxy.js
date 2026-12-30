@@ -1,3 +1,32 @@
+// Match the backend's IPv6 /64 and IPv4-mapped address handling.
+function networkKey(ip) {
+  if (!ip.includes(':')) return ip;
+  const canonical = new URL(`http://[${ip.split('%')[0]}]/`).hostname.slice(1, -1);
+  const [left, right] = canonical.split('::');
+  const prefix = left ? left.split(':') : [];
+  const suffix = right ? right.split(':') : [];
+  const words = [...prefix, ...Array(8 - prefix.length - suffix.length).fill('0'), ...suffix];
+  if (words.slice(0, 6).join(':') === '0:0:0:0:0:ffff') {
+    return words.slice(6).flatMap(word => [parseInt(word, 16) >> 8, parseInt(word, 16) & 255]).join('.');
+  }
+  return words.slice(0, 4).join(':') + '::/64';
+}
+
+// Cheap per-isolate burst guard. The backend also enforces durable limits
+// across isolates. Evict old entries rather than blocking new addresses.
+const loginBursts = new Map();
+function allowLogin(ip) {
+  const now = Date.now();
+  let burst = loginBursts.get(ip);
+  if (!burst || burst.until <= now) {
+    loginBursts.delete(ip);
+    if (loginBursts.size >= 4096) loginBursts.delete(loginBursts.keys().next().value);
+    burst = { count: 0, until: now + 60_000 };
+    loginBursts.set(ip, burst);
+  }
+  return ++burst.count <= 12;
+}
+
 /**
  * Same-origin gateway for the staff admin page.
  *
@@ -16,6 +45,18 @@ export async function proxyStaffRequest({ method, url, headers, body, clientIp, 
     return json({ error: 'Request origin not allowed' }, 403);
   }
   if (!url.pathname.startsWith('/api/admin/')) return json({ error: 'Not found' }, 404);
+
+  if (method === 'POST' && /^\/api\/admin\/session\/login\/?$/i.test(url.pathname)) {
+    if (!clientIp) return json({ error: 'Could not determine client address.' }, 503);
+    let network;
+    try { network = networkKey(clientIp); }
+    catch { return json({ error: 'Invalid client address.' }, 503); }
+    if (!allowLogin(network)) {
+      const response = json({ error: 'Too many attempts. Please try again in a minute.' }, 429);
+      response.headers.set('Retry-After', '60');
+      return response;
+    }
+  }
 
   const outgoing = {
     'x-admin-key': env.AUTOMAILER_SERVICE_KEY,

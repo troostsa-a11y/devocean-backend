@@ -39,27 +39,65 @@ export function createStaffSessionStore(client: postgres.Sql) {
     return ready;
   };
 
+  // Reserve before password hashing so concurrent requests cannot bypass the
+  // IP ceiling. A successful check releases only its own window's charge.
+  async function reserve(limits: AttemptLimit[]) {
+    await init();
+    const buckets = limits.map((limit) => ({
+      ...limit, key: createHash('sha512').update(limit.key).digest('hex'),
+    }));
+    const charges = await client.begin(async (tx) => {
+      await tx`SELECT pg_advisory_xact_lock(638214, 3)`;
+      await tx`DELETE FROM staff_auth_attempts WHERE expires_at <= clock_timestamp()`;
+      const rows = await tx`
+        SELECT bucket, count FROM staff_auth_attempts WHERE bucket IN ${tx(buckets.map((b) => b.key))}`;
+      if (buckets.some((b) => Number(rows.find((row) => row.bucket === b.key)?.count ?? 0) >= b.max)) return null;
+      const charged: { key: string; count: number; expiry: string }[] = [];
+      for (const b of buckets) {
+        const [row] = await tx`
+          INSERT INTO staff_auth_attempts (bucket, count, expires_at)
+          VALUES (${b.key}, 1, clock_timestamp() + ${b.seconds} * interval '1 second')
+          ON CONFLICT (bucket) DO UPDATE SET count = staff_auth_attempts.count + 1
+          RETURNING count, expires_at::text AS expiry`;
+        charged.push({ key: b.key, count: row.count, expiry: row.expiry });
+      }
+      return charged;
+    });
+    if (!charges) return null;
+    let released = false;
+    return {
+      counts: charges.map(item => item.count),
+      async release() {
+        if (released) return;
+        released = true;
+        await client.begin(async (tx) => {
+          await tx`SELECT pg_advisory_xact_lock(638214, 3)`;
+          for (const item of charges) {
+            await tx`UPDATE staff_auth_attempts SET count = count - 1
+              WHERE bucket = ${item.key} AND expires_at::text = ${item.expiry}`;
+          }
+        });
+      },
+    };
+  }
+
   return {
-    /** Atomically count one attempt in every bucket. False when any is full. */
+    reserve,
     async consume(limits: AttemptLimit[]): Promise<boolean> {
+      return !!await reserve(limits);
+    },
+
+    // Telemetry only: never consult this counter when admitting a login.
+    async noteLoginFailure(seconds: number) {
       await init();
-      const buckets = limits.map((limit) => ({
-        ...limit, key: createHash('sha512').update(limit.key).digest('hex'),
-      }));
-      return client.begin(async (tx) => {
-        await tx`SELECT pg_advisory_xact_lock(638214, 3)`;
-        await tx`DELETE FROM staff_auth_attempts WHERE expires_at <= clock_timestamp()`;
-        const rows = await tx`
-          SELECT bucket, count FROM staff_auth_attempts WHERE bucket IN ${tx(buckets.map((b) => b.key))}`;
-        if (buckets.some((b) => Number(rows.find((row) => row.bucket === b.key)?.count ?? 0) >= b.max)) return false;
-        for (const b of buckets) {
-          await tx`
-            INSERT INTO staff_auth_attempts (bucket, count, expires_at)
-            VALUES (${b.key}, 1, clock_timestamp() + ${b.seconds} * interval '1 second')
-            ON CONFLICT (bucket) DO UPDATE SET count = staff_auth_attempts.count + 1`;
-        }
-        return true;
-      }) as Promise<boolean>;
+      const [row] = await client`
+        INSERT INTO staff_auth_attempts (bucket, count, expires_at)
+        VALUES ('failed-logins', 1, clock_timestamp() + ${seconds} * interval '1 second')
+        ON CONFLICT (bucket) DO UPDATE SET
+          count = CASE WHEN staff_auth_attempts.expires_at <= now() THEN 1 ELSE staff_auth_attempts.count + 1 END,
+          expires_at = CASE WHEN staff_auth_attempts.expires_at <= now() THEN excluded.expires_at ELSE staff_auth_attempts.expires_at END
+        RETURNING count`;
+      if (row.count === 100) console.warn('[STAFF] 100 rejected sign-ins within 15 minutes');
     },
 
     async create(tokenHash: string, username: string, fingerprint: string, seconds: number): Promise<void> {

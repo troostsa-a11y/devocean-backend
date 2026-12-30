@@ -10,7 +10,7 @@ import postgres from 'postgres';
 import { createStaffSessionStore } from '../services/staff-session-store';
 import { createStaffAuth } from './staff-auth';
 import { requireServiceKey } from './service-auth';
-import { hashPassword, loadStaffAccounts, totpCode } from './staff-credentials';
+import { hashToken, hashPassword, loadStaffAccounts, totpCode } from './staff-credentials';
 
 const secret = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ'; // RFC 6238 test key
 const password = 'synthetic-staff-password';
@@ -62,16 +62,22 @@ test('admin routes need the proxy key, an individual MFA session, and recent ver
 
     // The service key alone is no longer an administrator.
     assert.equal((await call('/plain')).status, 401);
-    assert.equal((await login('ana', '', 'a')).status, 401);
-    assert.equal((await login('ana', totpCode(secret, step()), 'a', 'wrong')).status, 401);
+    assert.equal((await login('ana', '', 'invalid')).status, 503);
+    assert.equal((await login('ana', '', '2001:db8::1')).status, 401);
+    assert.equal((await login('ana', totpCode(secret, step()), '2001:db8::1', 'wrong')).status, 401);
 
+    // Full legacy shared counters must never veto a valid login.
+    await client`INSERT INTO staff_auth_attempts (bucket, count, expires_at) VALUES
+      (${hashToken('login:account:ana')}, 10, now() + interval '15 minutes'),
+      (${hashToken('login:global')}, 100, now() + interval '15 minutes'),
+      ('failed-logins', 100, now() + interval '15 minutes') ON CONFLICT (bucket) DO UPDATE SET count = excluded.count`;
     const first = step();
-    const response = await login('ana', totpCode(secret, first), 'a');
+    const response = await login('ana', totpCode(secret, first), '2001:db8::1');
     assert.equal(response.status, 200);
     const setCookie = response.headers.get('set-cookie')!;
     assert.match(setCookie, /HttpOnly; Secure; SameSite=Strict/);
     const cookie = setCookie.split(';')[0];
-    assert.equal((await login('ana', totpCode(secret, first), 'a')).status, 401, 'a code works once');
+    assert.equal((await login('ana', totpCode(secret, first), '2001:db8::1')).status, 401, 'a code works once');
     assert.equal((await call('/plain', undefined, { cookie })).status, 200);
     assert.equal((await call('/export', undefined, { cookie })).status, 200);
     assert.equal((await call('/plain', undefined, { cookie, 'x-admin-key': 'x' })).status, 401);
@@ -85,12 +91,15 @@ test('admin routes need the proxy key, an individual MFA session, and recent ver
     assert.equal((await call('/session/verify', { code: totpCode(secret, first + 1) }, { cookie })).status, 200);
     assert.equal((await call('/export', undefined, { cookie })).status, 200);
 
-    // The fifth attempt from this address is the last one admitted.
-    assert.equal((await login('ana', 'x', 'a')).status, 401);
-    assert.equal((await login('ana', 'x', 'a')).status, 429);
+    // The successful login did not count. Only the fifth failure fills this IP.
+    assert.equal((await login('ana', 'x', '2001:db8::1')).status, 401);
+    assert.equal((await login('ana', 'x', '2001:db8::1')).status, 401);
+    assert.equal((await login('ana', 'x', '2001:db8::2')).status, 429);
+
+    assert.equal((await login('ana', 'x', '2001:db8:0:1::1')).status, 401);
 
     // Replacing one person's credentials revokes only that person.
-    const ben = (await login('ben', totpCode(secret, step()), 'b')).headers.get('set-cookie')!.split(';')[0];
+    const ben = (await login('ben', totpCode(secret, step()), '192.0.2.5')).headers.get('set-cookie')!.split(';')[0];
     process.env.STAFF_ACCOUNTS = JSON.stringify([account('ana'), loadStaffAccounts()[1]]);
     assert.equal((await call('/plain', undefined, { cookie })).status, 401);
     assert.equal((await call('/plain', undefined, { cookie: ben })).status, 200);

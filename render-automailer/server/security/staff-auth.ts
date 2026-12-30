@@ -1,3 +1,5 @@
+import { isIP } from 'node:net';
+import { networkKey } from './public-limits';
 import { asyncHandler } from './async-handler';
 import express, { type Request, type RequestHandler, type Response, type Router } from 'express';
 import type { StaffSessionStore } from '../services/staff-session-store';
@@ -83,17 +85,30 @@ export function createStaffAuth(database: () => StaffSessionStore | null | undef
     try {
       const accounts = loadStaffAccounts();
       const username = normalizeUsername(req.body?.username);
-      const ip = String(req.headers['x-staff-client-ip'] || 'unknown').slice(0, 64);
-      if (!await store().consume([
+      const address = req.get('x-staff-client-ip');
+      if (!address || !isIP(address)) throw new Error('Missing or invalid trusted client address');
+      const ip = networkKey(address);
+      const db = store();
+      const attempt = await db.reserve([
         { key: `login:ip:${ip}`, max: 5, seconds: WINDOW },
-        { key: `login:account:${username}`, max: 10, seconds: WINDOW },
-        { key: 'login:global', max: 100, seconds: WINDOW },
-      ])) { tooMany(res); return; }
-      const verified = await verifyStaffLogin(accounts, username, req.body?.password, req.body?.code);
-      if (!verified || !await reserveCode(username, verified.counter)) {
-        console.warn('[STAFF] Rejected sign-in');
-        res.status(401).json({ error: 'Incorrect details, or a code that was already used. Wait for a new code and try again.' });
-        return;
+        { key: `login:pair:${JSON.stringify([ip, username])}`, max: 5, seconds: WINDOW },
+      ]);
+      if (!attempt) { tooMany(res); return; }
+      let verified: Awaited<ReturnType<typeof verifyStaffLogin>>;
+      let rejected = false;
+      try {
+        const repeats = attempt.counts[1] - 1;
+        if (repeats) await new Promise(resolve => setTimeout(resolve, 100 * 2 ** (repeats - 1)));
+        verified = await verifyStaffLogin(accounts, username, req.body?.password, req.body?.code);
+        if (!verified || !await reserveCode(username, verified.counter)) {
+          rejected = true;
+          console.warn('[STAFF] Rejected sign-in');
+          void db.noteLoginFailure(WINDOW).catch(() => console.warn('[STAFF] Failure telemetry unavailable'));
+          res.status(401).json({ error: 'Incorrect details, or a code that was already used. Wait for a new code and try again.' });
+          return;
+        }
+      } finally {
+        if (!rejected) await attempt.release();
       }
       const token = newSessionToken();
       await store().create(hashToken(token), username, accountFingerprint(verified.account), STAFF_SESSION_SECONDS);

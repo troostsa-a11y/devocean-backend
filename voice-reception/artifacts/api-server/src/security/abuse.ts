@@ -31,6 +31,11 @@ const day = 24 * hour;
 // Atomic upserts in one transaction prevent races across autoscale replicas.
 // A rejected limit rolls back all earlier counters in the same request.
 export async function consumeLimits(limits: Limit[]): Promise<() => Promise<void>> {
+  return (await reserveLimits(limits)).cancel;
+}
+
+async function reserveLimits(limits: Limit[]) {
+  const counts = new Map<string, number>();
   const charged: { key: string; cost: number; expiry: string }[] = [];
   const warnings: string[] = [];
   await db.transaction(async (tx) => {
@@ -53,6 +58,7 @@ export async function consumeLimits(limits: Limit[]): Promise<() => Promise<void
         throw new AbuseLimitError(Math.ceil(limit.windowMs / 1000));
       }
       const { count, expiry: windowEnd } = updated[0];
+      counts.set(limit.key, count);
       charged.push({ key, cost, expiry: windowEnd });
       const threshold = Math.ceil(limit.max * 0.8);
       if (limit.key.startsWith("ai:global:") && count >= threshold && count - cost < threshold) warnings.push(limit.key);
@@ -62,7 +68,7 @@ export async function consumeLimits(limits: Limit[]): Promise<() => Promise<void
   // Only call before upstream work starts. Match the exact PostgreSQL window
   // (including microseconds) so a late cancellation cannot credit a new one.
   let cancelled = false;
-  return async () => {
+  const cancel = async () => {
     if (cancelled) return;
     cancelled = true;
     await db.transaction(async (tx) => {
@@ -72,6 +78,7 @@ export async function consumeLimits(limits: Limit[]): Promise<() => Promise<void
       }
     });
   };
+  return { counts, cancel };
 }
 
 export const creationLimits = (ip: string): Limit[] => [
@@ -81,9 +88,18 @@ export const creationLimits = (ip: string): Limit[] => [
   { key: "create:global:day", max: 2400, windowMs: day },
 ];
 
-export const loginLimits = (ip: string): Limit[] => [
-  { key: `login:ip:${ip}`, max: 5, windowMs: 15 * minute },
-];
+// Reserve in-flight work atomically, but retain charges only for failed
+// credentials (including replayed codes). Never share a budget across IPs.
+export async function reserveLogin(ip: string, username: string) {
+  const pair = `login:pair:${JSON.stringify([ip, username])}`;
+  const { counts, cancel } = await reserveLimits([
+    { key: `login:ip:${ip}`, max: 5, windowMs: 15 * minute },
+    { key: pair, max: 5, windowMs: 15 * minute },
+  ]);
+  const repeats = counts.get(pair)! - 1;
+  if (repeats) await new Promise(resolve => setTimeout(resolve, 100 * 2 ** (repeats - 1)));
+  return cancel;
+}
 
 export const aiLimits = (ip: string, id: number, kind: "text" | "voice" | "realtime"): Limit[] => {
   // A five-minute relay reserves ten units up front, even if it ends early.

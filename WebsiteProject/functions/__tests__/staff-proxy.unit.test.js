@@ -31,3 +31,16 @@ it('rejects cross-site changes and never leaves the admin path', async () => {
   expect((await onRequest({ ...request('/api/admin/cancel', { Origin: 'https://devoceanlodge.com' }), env: {} })).status).toBe(503);
   expect(fetch).not.toHaveBeenCalled();
 });
+
+it('limits login bursts only for the platform-provided address', async () => {
+  const fetch = vi.fn(async () => new Response('{}'));
+  vi.stubGlobal('fetch', fetch);
+  const login = ip => onRequest(request('/api/admin/session/login', {
+    Origin: 'https://devoceanlodge.com', ...(ip && { 'CF-Connecting-IP': ip }),
+  }));
+  expect((await login()).status).toBe(503);
+  for (let i = 0; i < 12; i++) expect((await login(`2001:db8::${i}`)).status).toBe(200);
+  expect((await login('2001:0db8:0:0::ff')).status).toBe(429);
+  expect((await login('2001:db8:0:1::1')).status).toBe(200);
+  expect(fetch).toHaveBeenCalledTimes(13);
+});

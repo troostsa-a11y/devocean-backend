@@ -1,7 +1,7 @@
 import { Router, type Response } from "express";
 import { logger } from "../lib/logger";
 import { adminAuth, staffOf, staffUnavailable } from "../middleware/adminAuth";
-import { AbuseLimitError, consumeLimits, loginLimits, type Limit } from "../security/abuse";
+import { AbuseLimitError, consumeLimits, reserveLogin, type Limit } from "../security/abuse";
 import { clientAddress } from "../security/origins";
 import {
   STEP_UP_SECONDS, accountFingerprint, hashToken, loadStaffAccounts, newSessionToken,
@@ -31,15 +31,24 @@ router.post("/", async (req, res) => {
   try {
     const accounts = loadStaffAccounts();
     const username = normalizeUsername(req.body?.username);
-    if (!await admit([
-      ...loginLimits(clientAddress(req)),
-      { key: `login:account:${username}`, max: 10, windowMs: WINDOW_MS },
-    ])) { tooMany(res); return; }
-    const verified = await verifyStaffLogin(accounts, username, req.body?.password, req.body?.code);
-    if (!verified || !await reserveCode(username, verified.counter)) {
-      logger.warn("Rejected staff sign-in");
-      res.status(401).json({ error: "Incorrect details, or a code that was already used. Wait for a new code and try again." });
-      return;
+    let release: () => Promise<void>;
+    try { release = await reserveLogin(clientAddress(req), username); }
+    catch (error) {
+      if (error instanceof AbuseLimitError) { tooMany(res); return; }
+      throw error;
+    }
+    let verified: Awaited<ReturnType<typeof verifyStaffLogin>>;
+    let rejected = false;
+    try {
+      verified = await verifyStaffLogin(accounts, username, req.body?.password, req.body?.code);
+      if (!verified || !await reserveCode(username, verified.counter)) {
+        rejected = true;
+        logger.warn("Rejected staff sign-in");
+        res.status(401).json({ error: "Incorrect details, or a code that was already used. Wait for a new code and try again." });
+        return;
+      }
+    } finally {
+      if (!rejected) await release();
     }
     const token = newSessionToken();
     await createStaffSession(hashToken(token), username, accountFingerprint(verified.account));

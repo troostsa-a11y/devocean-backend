@@ -14,7 +14,7 @@ vi.mock("@workspace/db", async () => ({
 }));
 import {
   AbuseLimitError, acquireWork, aiLimits, consumeLimits, cleanupAbuseState,
-  creationLimits, enquiryLimits, loginLimits, toolLimits,
+  creationLimits, enquiryLimits, reserveLogin, toolLimits,
 } from "./abuse";
 import { hashSecret } from "./secrets";
 
@@ -97,11 +97,18 @@ describe("shared atomic quotas", () => {
       .where(eq(schema.receptionAbuseBuckets.key, hashSecret("ai:global:day")));
     expect(bucket.count).toBe(3);
   });
-  it("reserves more cost for voice and covers creation, login, tools and notification side effects", () => {
+  it("isolates login reservations by address and refunds successful checks", async () => {
+    const release = await reserveLogin("ip", "ana");
+    await release();
+    const rows = await state.db.select().from(schema.receptionAbuseBuckets);
+    expect(rows.map((r: { count: number }) => r.count)).toEqual([0, 0]);
+    await reserveLogin("other", "ana");
+    expect(await state.db.select().from(schema.receptionAbuseBuckets)).toHaveLength(4);
+  });
+  it("reserves more cost for voice and covers creation, tools and notification side effects", () => {
     expect(aiLimits("ip", 1, "text").every((limit) => limit.cost === 1)).toBe(true);
     expect(aiLimits("ip", 1, "voice").every((limit) => limit.cost === 2)).toBe(true);
     expect(aiLimits("ip", 1, "realtime").every((limit) => limit.cost === 10)).toBe(true);
-    expect(loginLimits("ip").map(limit => limit.key)).toEqual(["login:ip:ip"]);
     for (const limits of [creationLimits("ip"), toolLimits("ip", 1), enquiryLimits("ip", 1)]) {
       expect(limits.some((limit) => limit.key.includes(":global"))).toBe(true);
       expect(limits.every((limit) => limit.max > 0 && limit.windowMs > 0)).toBe(true);

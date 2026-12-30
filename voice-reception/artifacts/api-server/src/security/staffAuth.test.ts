@@ -14,6 +14,7 @@ vi.mock("@workspace/db", async () => ({
   db: new Proxy({}, { get: (_target, property) => state.db[property].bind(state.db) }),
 }));
 vi.mock("../lib/logger", () => ({ logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
+import { hashSecret } from "./secrets";
 import authRouter from "../routes/auth";
 import { adminAuth, requireRecentVerification, resolveStaff } from "../middleware/adminAuth";
 import { hashPassword, loadStaffAccounts, totpCode } from "./staffCredentials";
@@ -50,6 +51,10 @@ it("requires password plus a single-use code, expires, steps up, revokes and thr
   expect((await call("/staff")).status).toBe(401);
   expect((await login("")).status).toBe(401);
   expect((await login(totpCode(secret, step), "wrong")).status).toBe(401);
+  await state.db.insert(schema.receptionAbuseBuckets).values([
+    { key: hashSecret("login:account:ana"), count: 10, expiresAt: sql`now() + interval '15 minutes'` },
+    { key: hashSecret("login:global"), count: 100, expiresAt: sql`now() + interval '15 minutes'` },
+  ]);
   const response = await login(totpCode(secret, step));
   expect(response.status).toBe(200);
   expect(response.headers.get("set-cookie")).toMatch(/HttpOnly; Secure; SameSite=Strict/);
@@ -63,7 +68,8 @@ it("requires password plus a single-use code, expires, steps up, revokes and thr
   expect((await call("/auth/verify", { code: totpCode(secret, step + 1) }, cookie)).status).toBe(200);
   expect((await call("/delete", undefined, cookie)).status).toBe(200);
 
-  expect((await login("")).status).toBe(401); // Fifth attempt from this address.
+  expect((await login("")).status).toBe(401);
+  expect((await login("")).status).toBe(401); // Fifth failure, excluding success.
   expect((await login("")).status).toBe(429);
 
   await state.db.update(schema.receptionStaffSessions).set({ expiresAt: sql`now()` });
