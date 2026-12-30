@@ -554,7 +554,7 @@ app.post('/api/admin/guests/import', asyncHandler(async (req: any, res: any) => 
 }));
 
 // GET /api/admin/guests  — paginated list
-app.get('/api/admin/guests', asyncHandler(async (req: any, res: any) => {
+app.get('/api/admin/guests', requireRecentVerification, asyncHandler(async (req: any, res: any) => {
   if (!guestDb) return res.status(503).json({ error: 'Database not initialised' });
   try {
     const { page, limit, subscribed, source, search, country } = req.query;
