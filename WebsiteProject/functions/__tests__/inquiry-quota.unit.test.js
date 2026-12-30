@@ -8,7 +8,7 @@ import { verifyCaptcha } from '../_lib/captcha.js';
 const env = { AUTOMAILER_URL: 'https://backend.example', AUTOMAILER_SERVICE_KEY: 'test-key', RESEND_API_KEY: 'test-mail-key' };
 const body = {
   name: 'Guest', email: 'Guest@Example.com', message: 'Hello', recaptcha_token: 'valid',
-  operator: 'Gozo Azul Diving', operatorEmail: 'attacker@example.com', experience: 'Diving',
+  operator: 'Gozo Azul Diving', operatorEmail: 'attacker@example.com', experienceKey: 'diving',
 };
 function context(overrides = {}, headers = {}, config = env) {
   return {
@@ -107,5 +107,45 @@ it('does not reserve or send for an unlisted experience operator', async () => {
   const fetchMock = vi.fn();
   vi.stubGlobal('fetch', fetchMock);
   expect((await experience(context({ operator: 'Attacker' }))).status).toBe(400);
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it.each([['contact', contact], ['experience', experience]])(
+  '%s keeps submitted free text out of the guest confirmation', async (kind, handler) => {
+    const emails = [];
+    vi.stubGlobal('fetch', vi.fn(async (url, options) => {
+      if (url.endsWith('/api/inquiry/reserve')) return Response.json({ allowed: true });
+      emails.push(JSON.parse(options.body));
+      return Response.json({ id: 'sent' });
+    }));
+    const text = 'Private note example.invalid';
+    const result = await handler(context({
+      name: text, message: text, phone: text, experience: text,
+      dates: '2028-02-29', guests: '12', lang: 'pt-PT',
+    }));
+    expect(result.status).toBe(200);
+    expect(emails).toHaveLength(2);
+    const [inquiry, reply] = emails;
+    expect(inquiry.html).toContain(text);
+    expect(reply.to).toEqual([body.email]);
+    expect(JSON.stringify(reply)).not.toContain('example.invalid');
+    if (kind === 'experience') {
+      expect(inquiry.subject).toContain('Scuba Diving');
+      expect(reply.html).toContain('Scuba Diving');
+      expect(reply.html).toContain('2028-02-29');
+      expect(reply.html).toContain('Número de Pessoas:</strong> 12');
+    }
+  },
+);
+
+it.each([
+  { experienceKey: undefined, experience: 'Diving' }, { experienceKey: 'unknown' },
+  { experienceKey: 'constructor' }, { experienceKey: 'surfing' },
+  { dates: '2027-02-29' }, { dates: '2028-01-01 extra' }, { dates: ['2028-01-01'] },
+  { guests: 'example.invalid' }, { guests: 0 }, { guests: 100 }, { guests: 1.5 }, { guests: [2] },
+])('rejects invalid confirmation fields before reserving or sending: %j', async overrides => {
+  const fetchMock = vi.fn();
+  vi.stubGlobal('fetch', fetchMock);
+  expect((await experience(context(overrides))).status).toBe(400);
   expect(fetchMock).not.toHaveBeenCalled();
 });

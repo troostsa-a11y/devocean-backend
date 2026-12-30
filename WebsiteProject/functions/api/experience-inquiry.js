@@ -1,3 +1,4 @@
+import { experienceFields } from '../_lib/experience-fields.js';
 /**
  * Standalone Experience Inquiry Cloudflare Worker
  * Sends emails directly via Resend API (no backend needed)
@@ -94,8 +95,8 @@ export async function onRequestPost(context) {
   try {
     const requestBody = await request.json();
     const {
-      name, email, phone, operator, dates, guests, message,
-      experience, experienceKey, lang,
+      name, email, phone, operator, message,
+      experienceKey, lang,
       recaptcha_token, turnstile_token,
     } = requestBody;
 
@@ -115,11 +116,11 @@ export async function onRequestPost(context) {
     }
 
     // Validate required fields
-    if (!name || !email || !operator || !message || !experience) {
-      console.error('MISSING FIELDS:', { name: !!name, email: !!email, operator: !!operator, message: !!message, experience: !!experience });
+    if (!name || !email || !operator || !message || !experienceKey) {
+      console.error('MISSING FIELDS:', { name: !!name, email: !!email, operator: !!operator, message: !!message, experienceKey: !!experienceKey });
       return new Response(JSON.stringify({ 
         error: 'Missing required fields',
-        missing: { name: !name, email: !email, operator: !operator, message: !message, experience: !experience }
+        missing: { name: !name, email: !email, operator: !operator, message: !message, experienceKey: !experienceKey }
       }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -131,11 +132,15 @@ export async function onRequestPost(context) {
     const sanitizedEmail = sanitizeHeader(email).slice(0, 100);
     const sanitizedPhone = phone ? sanitizeHeader(phone).slice(0, 30) : '';
     const sanitizedOperator = sanitizeHeader(operator).slice(0, 100);
-    const sanitizedDates = dates ? sanitizeHeader(dates).slice(0, 100) : '';
-    const sanitizedGuests = guests ? sanitizeHeader(guests).slice(0, 10) : '2';
     const sanitizedMessage = sanitizeMessage(message).slice(0, 2000);
-    const sanitizedExperience = sanitizeHeader(experience).slice(0, 200);
-    const sanitizedLang = lang ? sanitizeHeader(lang).slice(0, 10) : 'en';
+    const fields = experienceFields(requestBody);
+    if (!fields) {
+      return Response.json({ error: 'Invalid experience, operator, date or guest count' }, {
+        status: 400, headers: corsHeaders,
+      });
+    }
+    const { sanitizedExperience, sanitizedDates, sanitizedGuests } = fields;
+    const sanitizedLang = ['pt', 'pt-PT', 'pt-BR'].includes(lang) ? 'pt' : 'en';
 
     // Resolve operator email server-side from the trusted allowlist.
     // The client-submitted operatorEmail field is intentionally ignored — deriving

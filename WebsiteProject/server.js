@@ -1,3 +1,4 @@
+import { experienceFields } from './functions/_lib/experience-fields.js';
 import dotenv from 'dotenv';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
@@ -297,7 +298,7 @@ reCAPTCHA score: ${recaptchaResult.score || 'N/A'}
 <table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#0f172a;max-width:600px">
   <tr>
     <td>
-      <p style="margin:0 0 16px 0;font-size:16px">${escapeHtml(greetings[sanitizedLang] || greetings.en)} ${escapeHtml(sanitizedName)},</p>
+      <p style="margin:0 0 16px 0;font-size:16px">${escapeHtml(greetings[sanitizedLang] || greetings.en)},</p>
     </td>
   </tr>
   <tr>
@@ -335,7 +336,7 @@ reCAPTCHA score: ${recaptchaResult.score || 'N/A'}
 
     // Plain text version
     const autoReplyText = `
-${greetings[sanitizedLang] || greetings.en} ${sanitizedName},
+${greetings[sanitizedLang] || greetings.en},
 
 ${autoReplyMessages[sanitizedLang] || autoReplyMessages.en}
 
@@ -407,7 +408,7 @@ app.get("/api/static-map", async (req, res) => {
 // Experience inquiry endpoint
 app.post("/api/experience-inquiry", async (req, res) => {
   try {
-    const { name, email, phone, operator, dates, guests, message, experience, experienceKey, lang, currency, recaptcha_token } = req.body;
+    const { name, email, phone, operator, message, experienceKey, lang, currency, recaptcha_token } = req.body;
 
     // Verify reCAPTCHA token
     if (!recaptcha_token) {
@@ -438,7 +439,7 @@ app.post("/api/experience-inquiry", async (req, res) => {
     }
 
     // Validate required fields
-    if (!name || !email || !operator || !message || !experience) {
+    if (!name || !email || !operator || !message || !experienceKey) {
       return res.status(400).json({ error: "Missing required fields" });
     }
 
@@ -447,10 +448,12 @@ app.post("/api/experience-inquiry", async (req, res) => {
     const sanitizedEmail = sanitizeHeader(email).slice(0, 100);
     const sanitizedPhone = phone ? sanitizeHeader(phone).slice(0, 30) : "";
     const sanitizedOperator = sanitizeHeader(operator).slice(0, 100);
-    const sanitizedDates = dates ? sanitizeHeader(dates).slice(0, 100) : "";
-    const sanitizedGuests = guests ? sanitizeHeader(guests).slice(0, 10) : "2";
     const sanitizedMessage = sanitizeMessage(message).slice(0, 2000);
-    const sanitizedExperience = sanitizeHeader(experience).slice(0, 200);
+    const fields = experienceFields(req.body);
+    if (!fields) {
+      return res.status(400).json({ error: "Invalid experience, operator, date or guest count" });
+    }
+    const { sanitizedExperience, sanitizedDates, sanitizedGuests } = fields;
     const sanitizedLang = lang ? sanitizeHeader(lang).slice(0, 10) : "en";
 
     if (!sanitizedName || !sanitizedEmail || !sanitizedOperator || !sanitizedMessage || !sanitizedExperience) {

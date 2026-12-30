@@ -25,105 +25,90 @@ const autoReplyContent = {
   en: {
     subject: '✅ Thank you for contacting DEVOCEAN Lodge',
     heading: 'Thank you for contacting us!',
-    greeting: 'Dear',
     body: 'We have received your message and will get back to you as soon as possible.',
     closing: 'Warm regards,'
   },
   pt: {
     subject: '✅ Obrigado por entrar em contato com o DEVOCEAN Lodge',
     heading: 'Obrigado por entrar em contato!',
-    greeting: 'Caro(a)',
     body: 'Recebemos a sua mensagem e entraremos em contato em breve.',
     closing: 'Cumprimentos cordiais,'
   },
   es: {
     subject: '✅ Gracias por contactar a DEVOCEAN Lodge',
     heading: '¡Gracias por contactarnos!',
-    greeting: 'Estimado/a',
     body: 'Hemos recibido su mensaje y nos pondremos en contacto con usted lo antes posible.',
     closing: 'Saludos cordiales,'
   },
   fr: {
     subject: '✅ Merci d\'avoir contacté DEVOCEAN Lodge',
     heading: 'Merci de nous avoir contactés !',
-    greeting: 'Cher/Chère',
     body: 'Nous avons bien reçu votre message et nous vous répondrons dans les plus brefs délais.',
     closing: 'Cordialement,'
   },
   de: {
     subject: '✅ Vielen Dank für Ihre Kontaktaufnahme mit DEVOCEAN Lodge',
     heading: 'Vielen Dank für Ihre Nachricht!',
-    greeting: 'Sehr geehrte/r',
     body: 'Wir haben Ihre Nachricht erhalten und werden uns so schnell wie möglich bei Ihnen melden.',
     closing: 'Mit freundlichen Grüßen,'
   },
   it: {
     subject: '✅ Grazie per aver contattato DEVOCEAN Lodge',
     heading: 'Grazie per averci contattato!',
-    greeting: 'Gentile',
     body: 'Abbiamo ricevuto il suo messaggio e la contatteremo al più presto.',
     closing: 'Cordiali saluti,'
   },
   nl: {
     subject: '✅ Bedankt voor het contact opnemen met DEVOCEAN Lodge',
     heading: 'Bedankt voor uw bericht!',
-    greeting: 'Beste',
     body: 'We hebben uw bericht ontvangen en nemen zo spoedig mogelijk contact met u op.',
     closing: 'Met vriendelijke groet,'
   },
   ru: {
     subject: '✅ Спасибо за обращение в DEVOCEAN Lodge',
     heading: 'Спасибо за ваше обращение!',
-    greeting: 'Уважаемый/ая',
     body: 'Мы получили ваше сообщение и свяжемся с вами в ближайшее время.',
     closing: 'С уважением,'
   },
   zh: {
     subject: '✅ 感谢您联系 DEVOCEAN Lodge',
     heading: '感谢您联系我们！',
-    greeting: '尊敬的',
     body: '我们已收到您的消息，将尽快与您联系。',
     closing: '此致敬礼，'
   },
   ja: {
     subject: '✅ DEVOCEAN Lodgeへのお問い合わせありがとうございます',
     heading: 'お問い合わせありがとうございます！',
-    greeting: '',
     body: 'メッセージを受信いたしました。できるだけ早くご連絡いたします。',
     closing: '敬具、'
   },
   pl: {
     subject: '✅ Dziękujemy za kontakt z DEVOCEAN Lodge',
     heading: 'Dziękujemy za kontakt!',
-    greeting: 'Szanowny/a',
     body: 'Otrzymaliśmy Twoją wiadomość i skontaktujemy się z Tobą tak szybko, jak to możliwe.',
     closing: 'Z poważaniem,'
   },
   sv: {
     subject: '✅ Tack för att du kontaktade DEVOCEAN Lodge',
     heading: 'Tack för ditt meddelande!',
-    greeting: 'Kära',
     body: 'Vi har tagit emot ditt meddelande och återkommer till dig så snart som möjligt.',
     closing: 'Vänliga hälsningar,'
   },
   af: {
     subject: '✅ Dankie dat jy DEVOCEAN Lodge gekontak het',
     heading: 'Dankie vir jou boodskap!',
-    greeting: 'Geagte',
     body: 'Ons het jou boodskap ontvang en sal so gou as moontlik met jou kontak maak.',
     closing: 'Vriendelike groete,'
   },
   zu: {
     subject: '✅ Siyabonga ngokuxhumana ne-DEVOCEAN Lodge',
     heading: 'Siyabonga ngomlayezo wakho!',
-    greeting: 'Sawubona',
     body: 'Sithole umlayezo wakho futhi sizokuxhumana maduze.',
     closing: 'Ozithobayo,'
   },
   sw: {
     subject: '✅ Asante kwa kuwasiliana na DEVOCEAN Lodge',
     heading: 'Asante kwa ujumbe wako!',
-    greeting: 'Mpendwa',
     body: 'Tumepokea ujumbe wako na tutawasiliana nawe hivi karibuni.',
     closing: 'Kwa heshima,'
   }
@@ -295,7 +280,6 @@ export async function onRequestPost(context) {
     const autoReplyHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #9e4b13;">${t.heading}</h2>
-        <p>${t.greeting} ${escapeHtml(sanitizedName)},</p>
         <p>${t.body}</p>
         <p style="margin-top: 20px;">${t.closing}</p>
         

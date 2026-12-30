@@ -59,7 +59,6 @@ export default function ExperienceInquiryForm({ experience, operators, lang, cur
         dates: formData.dates,
         guests: formData.guests,
         message: formData.message,
-        experience: experience.title,
         experienceKey: experience.key,
         lang: lang || 'en',
         currency: currency || 'EUR',
@@ -232,6 +231,7 @@ export default function ExperienceInquiryForm({ experience, operators, lang, cur
               value={formData.guests}
               onChange={handleChange}
               min="1"
+              max="99"
               data-testid="input-inquiry-guests"
               className="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#9e4b13] focus:border-transparent"
             />
