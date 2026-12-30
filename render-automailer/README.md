@@ -29,6 +29,19 @@ In the Render dashboard, go to **Environment** and add:
 | `IMAP_USER` | Email account username | `reservations@devoceanlodge.com` |
 | `IMAP_PASSWORD` | Email account password | `your-password` |
 
+#### Lodge database transport
+
+Use the pooler DNS name, not an IP address. The Automailer requires TLS 1.3,
+prefers `TLS_AES_256_GCM_SHA384`, and verifies the hostname and certificate
+against the bundled Supabase Root 2021 CA. URL TLS options are ignored;
+`sslmode=require` alone would not verify identity in postgres.js. No new
+Render secret is required. Update the bundled CA before rotation or expiry
+(26 April 2031).
+
+For project-wide protection, confirm all Lodge database clients support TLS,
+then enable **Enforce SSL** in the Lodge Supabase project's database settings.
+This is separate from the Automailer policy and will reject plaintext clients.
+
 #### Optional Variables
 
 | Variable | Default | Description |
