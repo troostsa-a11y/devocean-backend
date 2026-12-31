@@ -161,3 +161,17 @@ mtime_ms = 1798697718562
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/cc158420-e404-4045-a5c1-98203f43f7e9/6b8564c0-4779-47fc-b306-1438649337a3"
 storage_version_token = "1798697723212163"
 content_type = "text/csv"
+
+[[outputs]]
+id = "za-GaZ1rlzcRSFgRV5oUA"
+uri = "file://generated-artifacts/Booking-51-unmatched.csv"
+type = "table"
+title = "Booking.com — 51 unresolved reservations"
+description = "Verified against the original Beds24 export. One column of reservation numbers only, ready for the existing Extranet thread."
+logical_id = "ca2ad707-bbec-4459-9894-02b2134eca16"
+content_hash = "sha256:8f0553413234ba2a5103aa90821038b786c04e305b2cde0109088985f3e6d421"
+size = 632
+mtime_ms = 1798733452167
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/ca2ad707-bbec-4459-9894-02b2134eca16/dab42389-40ad-40be-8c7f-40c152680126"
+storage_version_token = "1798733468604591"
+content_type = "text/csv"
