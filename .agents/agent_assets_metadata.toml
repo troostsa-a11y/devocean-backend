@@ -147,3 +147,17 @@ mtime_ms = 1798696869910
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/ccc51df6-b99e-4cca-87c9-d46a3d667023/068b1032-17a7-4c24-a743-4138e372f777"
 storage_version_token = "1798696878328420"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ssxY314CVttkm4zQ1AEN-"
+uri = "file://generated-artifacts/Booking-reservation-numbers.csv"
+type = "table"
+title = "Booking.com reservation numbers (.csv)"
+description = "66 unique reservation numbers in one column. Upload directly to the Booking.com Extranet."
+logical_id = "cc158420-e404-4045-a5c1-98203f43f7e9"
+content_hash = "sha256:0ae4f9ca90787efea441429910b564580af7fd3f1050a2d7bbd74cdc3d994d7a"
+size = 812
+mtime_ms = 1798697718562
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/cc158420-e404-4045-a5c1-98203f43f7e9/6b8564c0-4779-47fc-b306-1438649337a3"
+storage_version_token = "1798697723212163"
+content_type = "text/csv"
