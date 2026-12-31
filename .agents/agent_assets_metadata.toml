@@ -119,3 +119,31 @@ mtime_ms = 1798186755460
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/521b137b-b055-4557-9d9f-9a14ded47e42/0cd7cbd9-efad-4ef4-95e6-512a27e6b307"
 storage_version_token = "1798186761559506"
 content_type = "text/csv"
+
+[[outputs]]
+id = "bdVwdwPb-ZhUjxQgqFcNp"
+uri = "file://generated-artifacts/Booking-reservation-numbers.zip"
+type = "unspecified"
+title = "Booking.com — 66 reservation numbers"
+description = "Extract the text file and paste it into the existing verified Extranet support thread. Numbers only."
+logical_id = "016e0845-42b3-435f-9cd2-bc7475446cf7"
+content_hash = "sha256:7710c754293801d09327d8271d49560d21531c8b2c64826d5eaaf889bce485fa"
+size = 952
+mtime_ms = 1798696863446
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/016e0845-42b3-435f-9cd2-bc7475446cf7/35f8680c-a92c-45ea-88c7-b4d700602a0c"
+storage_version_token = "1798696877655904"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "lldG39Bw6upEhMZuzO0PN"
+uri = "file://generated-artifacts/Lodge-internal-only.zip"
+type = "unspecified"
+title = "Lodge only — 6 current or upcoming room records"
+description = "Internal CSV with Beds24 IDs, dates, channels and data flags as of 31 December. Do not forward to Booking.com."
+logical_id = "ccc51df6-b99e-4cca-87c9-d46a3d667023"
+content_hash = "sha256:2e73ecd981f7eb0153c36f7f9bbfecaa499960fa1ef469ab2a3919dab2b26eba"
+size = 768
+mtime_ms = 1798696869910
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:8467bf21-63db-4d5a-9e41-c084beb5640b/ccc51df6-b99e-4cca-87c9-d46a3d667023/068b1032-17a7-4c24-a743-4138e372f777"
+storage_version_token = "1798696878328420"
+content_type = "application/octet-stream"
